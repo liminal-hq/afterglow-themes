@@ -10,10 +10,15 @@
 #
 # Also redraws the console colour preview from desktop/style/agconsole.py and compares it by pixels with docs/images/afterglow-console-palettes.png.
 #
+# Also synthesizes the sound scheme (desktop/sounds/render.py) and compares the 16 WAV files and the registry file with desktop/sounds/SHA256SUMS.
+#
+# Also renders the Dusk dark smooth wallpaper BMP (desktop/wallpapers/render.py) and compares it with desktop/wallpapers/SHA256SUMS.
+#
 # Also renders the logon banner and bar (desktop/logon/render.py, needs rsvg-convert and Pillow), compares the two BMPs with
 # desktop/logon/SHA256SUMS and the SVG masters with desktop/logon/SHA256SUMS.masters, and checks the docs preview PNG by pixels.
 # Also renders the boot logo (desktop/boot/render.py, needs rsvg-convert and Pillow), compares its two bitmaps with desktop/boot/SHA256SUMS
-# and its master and palette with desktop/boot/SHA256SUMS.masters, and checks the docs preview PNG by pixels.
+# and its master and palette with desktop/boot/SHA256SUMS.masters, and checks the docs preview PNG by pixels. The boot screen's copyright bitmap
+# (desktop/boot/copyright.svg, made by gen_copyright.py) is rendered and checked the same way.
 #
 # Also hashes the dialog art masters (desktop/dialogs), renders the five dialog BMPs (desktop/dialogs/render.py, needs rsvg-convert and Pillow),
 # compares them with desktop/dialogs/SHA256SUMS and checks the docs preview PNG by pixels. The card art (desktop/cards: the back, the
@@ -29,6 +34,8 @@
 # Also renders the Appearance-page preview (desktop/appearance/render.py, needs rsvg-convert and Pillow), compares the BMP with
 # desktop/appearance/SHA256SUMS and the master and renderer with desktop/appearance/SHA256SUMS.masters, and checks the docs preview PNG by pixels.
 #
+# Also builds the two styles through desktop/style/render.py and checks them against desktop/style/SHA256SUMS (and the sources against
+# desktop/style/SHA256SUMS.masters).
 # Builds desktop/style twice into scratch folders (the default build, with classic scroll bars, and the --scrollbars build with the
 # Afterglow ones), then compares afterglow.msstyles and afterglow-scrollbars.msstyles with desktop/SHA256SUMS
 # (the build is reproducible: same sources, same bytes) and each generated .reg file with the one
@@ -73,6 +80,45 @@ if (cd "$out" && sha256sum --check --quiet "$root/desktop/SHA256SUMS"); then
 	echo "afterglow.msstyles and afterglow-scrollbars.msstyles match desktop/SHA256SUMS"
 else
 	echo "afterglow.msstyles or afterglow-scrollbars.msstyles does not match desktop/SHA256SUMS"
+	status=1
+fi
+
+# The same two styles through the entry point desktop/style/render.py (the one a tool that renders art by folder runs), and the sources it reads
+python3 -I desktop/style/render.py "$out/style" >/dev/null
+if (cd "$out/style" && sha256sum --check --quiet "$root/desktop/style/SHA256SUMS") && (cd desktop/style && sha256sum --check --quiet SHA256SUMS.masters); then
+	echo "desktop/style/render.py matches desktop/style/SHA256SUMS and the style sources match SHA256SUMS.masters"
+else
+	echo "desktop/style/render.py or a style source does not match desktop/style/SHA256SUMS or SHA256SUMS.masters: if that is intended, run (cd desktop/style && sha256sum agart.py agconsole.py agdraw.py build.sh gen.py ini/normal.ini ini/scroll-classic.ini render.py > SHA256SUMS.masters), render the styles again and record both in desktop/style/SHA256SUMS and desktop/SHA256SUMS"
+	status=1
+fi
+
+# The sound scheme (desktop/sounds/render.py, standard library only): the script by hash, the 16 WAV files and the registry file by hash
+if (cd desktop/sounds && sha256sum --check --quiet SHA256SUMS.masters); then
+	echo "the sound synthesizer matches desktop/sounds/SHA256SUMS.masters"
+else
+	echo "desktop/sounds/render.py changed: if that is intended, run (cd desktop/sounds && sha256sum render.py > SHA256SUMS.masters) and render the sounds again"
+	status=1
+fi
+python3 -I desktop/sounds/render.py "$out/sounds" >/dev/null
+if (cd "$out/sounds" && sha256sum --check --quiet "$root/desktop/sounds/SHA256SUMS"); then
+	echo "the 16 sounds and the scheme registry file match desktop/sounds/SHA256SUMS"
+else
+	echo "a sound or the scheme registry file does not match desktop/sounds/SHA256SUMS: the synthesizer changed, so listen to $out/sounds, then record the new hashes"
+	status=1
+fi
+
+# The Dusk dark smooth wallpaper BMP (desktop/wallpapers/render.py, needs rsvg-convert, Pillow and numpy): the SVG master and the script by hash, the BMP by hash
+if (cd desktop/wallpapers && sha256sum --check --quiet SHA256SUMS.masters); then
+	echo "the wallpaper master and renderer match desktop/wallpapers/SHA256SUMS.masters"
+else
+	echo "the Dusk wallpaper master or desktop/wallpapers/render.py changed: if that is intended, run (cd desktop/wallpapers && sha256sum ../../assets/wallpapers/afterglow-dusk-dark-smooth.svg render.py > SHA256SUMS.masters) and render the BMP again"
+	status=1
+fi
+python3 -I desktop/wallpapers/render.py "$out/wallpapers" >/dev/null
+if (cd "$out/wallpapers" && sha256sum --check --quiet "$root/desktop/wallpapers/SHA256SUMS"); then
+	echo "the Dusk wallpaper BMP matches desktop/wallpapers/SHA256SUMS"
+else
+	echo "the Dusk wallpaper BMP does not match desktop/wallpapers/SHA256SUMS: the master or the renderer changed, so look at $out/wallpapers, then record the new hash"
 	status=1
 fi
 
@@ -229,16 +275,16 @@ fi
 
 # The boot logo: the master and palette are hashed as they are, and the 4-bit and RLE4 bitmaps are rendered fresh and hashed.
 if (cd desktop/boot && sha256sum --check --quiet SHA256SUMS.masters); then
-	echo "the boot logo master and palette in desktop/boot match desktop/boot/SHA256SUMS.masters"
+	echo "the boot logo and copyright masters and the palette in desktop/boot match desktop/boot/SHA256SUMS.masters"
 else
-	echo "the boot logo master or palette changed: if that is intended, run (cd desktop/boot && sha256sum boot-logo.svg palette.json > SHA256SUMS.masters) and render the bitmaps again"
+	echo "the boot logo or copyright master, the generator or the palette changed: if that is intended, run (cd desktop/boot && sha256sum boot-logo.svg copyright.svg gen_copyright.py palette.json > SHA256SUMS.masters) and render the bitmaps again"
 	status=1
 fi
 python3 desktop/boot/render.py "$out/boot" >/dev/null
 if (cd "$out/boot" && sha256sum --check --quiet "$root/desktop/boot/SHA256SUMS"); then
-	echo "the boot logo bitmaps match desktop/boot/SHA256SUMS"
+	echo "the boot logo and copyright bitmaps match desktop/boot/SHA256SUMS"
 else
-	echo "a boot logo bitmap does not match desktop/boot/SHA256SUMS: the master or the renderer changed, so look at $out/boot, then record the new hashes with (cd OUT_DIR && sha256sum afterglow-logo-4bit.bmp afterglow-logo-rle4.bmp > desktop/boot/SHA256SUMS)"
+	echo "a boot logo bitmap does not match desktop/boot/SHA256SUMS: the master or the renderer changed, so look at $out/boot, then record the new hashes with (cd OUT_DIR && sha256sum afterglow-logo-4bit.bmp afterglow-logo-rle4.bmp afterglow-copyright-rle4.bmp > desktop/boot/SHA256SUMS)"
 	status=1
 fi
 if python3 - "$out/boot/afterglow-logo-2x.png" docs/images/afterglow-boot-logo.png <<'PY'
@@ -251,6 +297,18 @@ then
 	echo "the boot logo preview docs/images/afterglow-boot-logo.png matches the renderer"
 else
 	echo "the boot logo preview docs/images/afterglow-boot-logo.png is out of date: copy afterglow-logo-2x.png from desktop/boot/render.py's output over it"
+	status=1
+fi
+if python3 - "$out/boot/afterglow-copyright-2x.png" docs/images/afterglow-boot-copyright.png <<'PY'
+import sys
+from PIL import Image, ImageChops
+fresh, committed = (Image.open(path).convert("RGB") for path in sys.argv[1:3])
+sys.exit(0 if fresh.size == committed.size and ImageChops.difference(fresh, committed).getbbox() is None else 1)
+PY
+then
+	echo "the boot copyright preview docs/images/afterglow-boot-copyright.png matches the renderer"
+else
+	echo "the boot copyright preview docs/images/afterglow-boot-copyright.png is out of date: copy afterglow-copyright-2x.png from desktop/boot/render.py's output over it"
 	status=1
 fi
 

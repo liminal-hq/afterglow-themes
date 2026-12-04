@@ -52,11 +52,23 @@ The resource is the part of the file from byte 14 on, the DIB without the 14-byt
 
 The renderer fails when the master has a see-through pixel, when the RLE4 stream does not decode back to the bitmap, or when the DIB is larger than the slot. Needs `rsvg-convert` (the `librsvg2-bin` package) and Python 3 with Pillow. `bun run check:desktop` renders into a scratch folder and compares:
 
-- **Masters.** `desktop/boot/SHA256SUMS.masters` holds the SHA-256 of the SVG and `palette.json`.
-- **Renders.** `desktop/boot/SHA256SUMS` holds the SHA-256 of the two BMPs. The BMPs are not in git; the hashes are the record, and the release zip carries the files.
+- **Masters.** `desktop/boot/SHA256SUMS.masters` holds the SHA-256 of the two SVGs, `gen_copyright.py` and `palette.json`.
+- **Renders.** `desktop/boot/SHA256SUMS` holds the SHA-256 of the logo's two BMPs and the copyright's one. The BMPs are not in git; the hashes are the record, and the release zip carries the files.
 - **Preview.** `images/afterglow-boot-logo.png` is compared by pixels with a fresh render, since PNG encoders differ.
 
 `node --test scripts/render-boot.test.mjs` checks the canvas and palette, that the RLE4 stream draws the same pixels as the uncompressed bitmap, that the DIB fits the slot, that the progress box is clear and that two renders give the same bytes.
+
+## Afterglow's copyright line
+
+![Afterglow's copyright line at twice its size: "Afterglow additions © 2026" over "Liminal HQ", right-aligned, in cream on the backdrop.](images/afterglow-boot-copyright.png)
+
+_The line at 2× (306 × 52), through the colours the screen shows._
+
+ReactOS draws its own copyright, `copyright.bmp`, at the bottom left of the boot screen, and it stays as it is. Afterglow's line is a second bitmap for the bottom right, the same height and the same baseline and margin, so the two mirror each other: `afterglow-copyright-rle4.bmp` is 153 × 26, drawn with its right edge 22 px in and its bottom edge 20 px up, which puts it at (465, 434) on the 640 × 480 screen. That clears the logo (which ends at y 388), ReactOS's copyright (x 22 to 207) and the rotating line (from y 474).
+
+`desktop/boot/copyright.svg` is the master, drawn at 4× (612 × 104) by `desktop/boot/gen_copyright.py` on the backdrop (index 0) in the cream of index 15, with the type outlined from DejaVu Sans through `desktop/dialogs/outline.py`, so rendering needs no font. The wording is "Afterglow additions © 2026" over "Liminal HQ": "additions" says what is Afterglow's, and the line names no licence and never says "All rights reserved", because the changes to ReactOS's files are under the GPL. To change the holder or the year, edit `LINES` in `gen_copyright.py`.
+
+`render.py` draws it with the same box filter as the logo, then takes each pixel as index 15 where the type covers at least 43% of it and index 0 elsewhere. It uses only those two indices because the palette has no ramp between the backdrop and the cream, so a nearest-colour fringe would come out purple or gold. It writes `afterglow-copyright-rle4.bmp` (RLE4, 1,628 bytes of DIB, the logo's 16-entry palette; the screen shows every boot bitmap through the logo's palette), `afterglow-copyright-2x.png` and `afterglow-copyright-report.txt`. The kernel patch that draws it is not made here.
 
 ## Changing the master
 
@@ -64,9 +76,10 @@ Edit the SVG, keeping every fill on a palette entry and the progress box empty, 
 
 ```sh
 python3 desktop/boot/render.py desktop/build/boot
-(cd desktop/boot && sha256sum boot-logo.svg palette.json > SHA256SUMS.masters)
-(cd desktop/build/boot && sha256sum afterglow-logo-4bit.bmp afterglow-logo-rle4.bmp > ../../boot/SHA256SUMS)
+(cd desktop/boot && sha256sum boot-logo.svg copyright.svg gen_copyright.py palette.json > SHA256SUMS.masters)
+(cd desktop/build/boot && sha256sum afterglow-logo-4bit.bmp afterglow-logo-rle4.bmp afterglow-copyright-rle4.bmp > ../../boot/SHA256SUMS)
 cp desktop/build/boot/afterglow-logo-2x.png docs/images/afterglow-boot-logo.png
+cp desktop/build/boot/afterglow-copyright-2x.png docs/images/afterglow-boot-copyright.png
 ```
 
 Changing a palette entry changes the whole screen, so check the bar frame, the copyright text and the scrolling line against the roles above before you do.

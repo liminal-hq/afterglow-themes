@@ -15,11 +15,18 @@
 # afterglow-logo-2x.png (through the colours the screen shows), and afterglow-logo-report.txt (the sizes against the slot).
 # Needs rsvg-convert and Pillow.
 #
+# It also draws Afterglow's own copyright line from copyright.svg (153 x 26, made by gen_copyright.py): the same 4 x 4 box filter, then each
+# pixel is index 15 where the type covers at least 43% of it and index 0 elsewhere. Only those two indices are used, because the palette has
+# no ramp between the backdrop and the cream, and the nearest colour for a half-covered pixel would be a purple or a gold fringe. It writes
+# afterglow-copyright-rle4.bmp (RLE4 like the logo, the file the kernel resource is made from), afterglow-copyright-2x.png and
+# afterglow-copyright-report.txt. The kernel draws it at the bottom right (right edge 22 px in, bottom edge 20 px up), mirroring ReactOS's own.
+#
 # (c) Copyright 2026 Liminal HQ, Scott Morris
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 import io
 import json
 import os
+import re
 import struct
 import subprocess
 import sys
@@ -28,6 +35,8 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MASTER = "boot-logo.svg"
+COPYRIGHT_MASTER = "copyright.svg"
+COPYRIGHT_THRESHOLD = 0.43  # the share of a pixel the type must cover for the cream index
 SCALE = 4
 
 
@@ -41,11 +50,11 @@ def load_palette():
 	return spec, colours, (box["x"], box["y"], box["x"] + box["width"], box["y"] + box["height"])
 
 
-def rasterise(width, height):
+def rasterise(width, height, master=MASTER):
 	"""The master at its own size as 8-bit RGB. Fails when any pixel is see-through: a bitmap has nothing to blend it with."""
 	try:
 		result = subprocess.run(
-			["rsvg-convert", "--format", "png", "--width", str(width), "--height", str(height), os.path.join(HERE, MASTER)],
+			["rsvg-convert", "--format", "png", "--width", str(width), "--height", str(height), os.path.join(HERE, master)],
 			check=True,
 			stdout=subprocess.PIPE,
 		)
@@ -53,7 +62,7 @@ def rasterise(width, height):
 		sys.exit("render.py: rsvg-convert is required (the librsvg2-bin package)")
 	image = Image.open(io.BytesIO(result.stdout)).convert("RGBA")
 	if image.getchannel("A").getextrema() != (255, 255):
-		sys.exit(f"render.py: {MASTER} has transparent pixels, and the boot logo cannot")
+		sys.exit(f"render.py: {master} has transparent pixels, and a boot bitmap cannot")
 	return image.convert("RGB")
 
 
@@ -77,6 +86,14 @@ def quantise(image, colours, box):
 			row.append(0 if box[0] <= x < box[2] and box[1] <= y < box[3] else nearest(pixels[x, y]))
 		rows.append(row)
 	return rows
+
+
+def threshold(image, colours):
+	"""Palette indices (0 and 15 only), row by row, for an RGB image of the cream type on the backdrop."""
+	back, ink = colours[0][1], colours[15][1]  # the green channel separates the two best
+	pixels = image.load()
+	width, height = image.size
+	return [[15 if (pixels[x, y][1] - back) / (ink - back) >= COPYRIGHT_THRESHOLD else 0 for x in range(width)] for y in range(height)]
 
 
 def palette_bytes(colours):
@@ -150,6 +167,32 @@ def display(colours):
 	return [tuple((c >> 2 << 2) | (3 if (c >> 2) & 1 else 0) for c in rgb) for rgb in colours]
 
 
+def render_copyright(out_dir, colours):
+	"""Afterglow's copyright bitmap, its preview and its report; returns the report text."""
+	with open(os.path.join(HERE, COPYRIGHT_MASTER), encoding="utf-8") as f:
+		head = f.read(2000)
+	big_width, big_height = (int(v) for v in re.search(r'<svg[^>]* width="(\d+)" height="(\d+)"', head).groups())
+	width, height = big_width // SCALE, big_height // SCALE
+	rows = threshold(rasterise(big_width, big_height, COPYRIGHT_MASTER).resize((width, height), Image.BOX), colours)
+	compressed = rle4(rows)
+	assert rle4_decode(compressed, width, height) == rows, "the RLE4 stream does not decode to the copyright bitmap"
+	data = bmp(width, height, colours, compressed, 2)
+	with open(os.path.join(out_dir, "afterglow-copyright-rle4.bmp"), "wb") as f:
+		f.write(data)
+	shown = Image.new("RGB", (width, height))
+	shown.putdata([display(colours)[i] for row in rows for i in row])
+	shown.resize((width * 2, height * 2), Image.NEAREST).save(os.path.join(out_dir, "afterglow-copyright-2x.png"), optimize=False)
+	report = (
+		f"copyright canvas {width} x {height}\n"
+		f"palette indices used: {' '.join(map(str, sorted({i for row in rows for i in row})))}\n"
+		f"RLE4 DIB (header, palette and runs): {len(data) - 14} bytes\n"
+		f"drawn at x {640 - 22 - width}, y {480 - 20 - height} on the 640 x 480 screen (bottom right, mirroring ReactOS's own)\n"
+	)
+	with open(os.path.join(out_dir, "afterglow-copyright-report.txt"), "w", encoding="utf-8") as f:
+		f.write(report)
+	return report
+
+
 def render(out_dir):
 	spec, colours, box = load_palette()
 	width, height = spec["size"]
@@ -181,7 +224,7 @@ def render(out_dir):
 		f.write(report)
 	if dib > spec["slot"]:
 		sys.exit(f"render.py: the RLE4 DIB is {dib} bytes and the slot holds {spec['slot']}")
-	return report
+	return report + render_copyright(out_dir, colours)
 
 
 if __name__ == "__main__":

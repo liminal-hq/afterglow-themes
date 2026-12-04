@@ -211,6 +211,10 @@ def logoff_strip():
 # ---- the About banner (413 x 72, shell32.dll 131) ----------------------------------------------------------------------------------------------
 SUBTITLE = "for ReactOS · unofficial remaster, not endorsed by the ReactOS project"
 COPYRIGHT = "Copyright © 1996-2026 ReactOS Team & Contributors"
+# Afterglow's own line, after ReactOS's and in the same type and colour, right-aligned in the dark band. "Additions" says what is ours; the
+# line never says "All rights reserved" or names a licence, because the changes to ReactOS files are GPL.
+AFTERGLOW_COPYRIGHT = "Afterglow additions © 2026 Liminal HQ"
+AFTERGLOW_RIGHT = 1600  # the line ends here at 4x (400 of 413 px)
 
 
 def find_font_dir(argument):
@@ -222,8 +226,8 @@ def find_font_dir(argument):
 
 
 def about_banner(font_dir):
-	"""Banner A's sky, halo, sun, dark band, gold ink line and Afterglow wordmark at 4x, with the subtitle that says what it is and is not and
-	the ReactOS copyright line in the dark band, both outlined from DejaVu Sans."""
+	"""Banner A's sky, halo, sun, dark band, gold ink line and Afterglow wordmark at 4x, with the subtitle that says what it is and is not, the
+	ReactOS copyright line at the left of the dark band and Afterglow's own line at its right, all outlined from DejaVu Sans."""
 	source = open(os.path.join(DESKTOP, "logon", "banner-a.svg")).read()
 	defs = re.search(r"<defs>(.*?)</defs>", source, re.S).group(1)
 	scene = re.search(r"</defs>\s*(<rect.*?)\s*<path", source, re.S).group(1)
@@ -231,11 +235,13 @@ def about_banner(font_dir):
 	regular = OUTLINE.Font(os.path.join(font_dir, "DejaVuSans.ttf"))
 	subtitle, subtitle_width = OUTLINE.text_path(regular, SUBTITLE, 30, 100, 214)
 	copyright_line, copyright_width = OUTLINE.text_path(regular, COPYRIGHT, 30, 100, 274)
-	if subtitle_width > 1220 or copyright_width > 1452:
+	_, afterglow_width = OUTLINE.text_path(regular, AFTERGLOW_COPYRIGHT, 30, 0, 0)
+	afterglow_line, _ = OUTLINE.text_path(regular, AFTERGLOW_COPYRIGHT, 30, AFTERGLOW_RIGHT - afterglow_width, 274)
+	if subtitle_width > 1220 or 100 + copyright_width + 60 > AFTERGLOW_RIGHT - afterglow_width:
 		sys.exit("gen_dialogs.py: the banner text no longer fits")
-	body = "\n".join([scene, wordmark, '<path d="%s" fill="%s"/>' % (subtitle, BRAND_GOLD), '<path d="%s" fill="%s"/>' % (copyright_line, VOIDN[300])])
-	title = "Afterglow About banner: Afterglow for ReactOS, unofficial, with the ReactOS copyright"
-	note = ("Master at 4x (1652 x 288); render down to 413 x 72 for shell32.dll bitmap 131 (IDB_REACTOS), the banner of\nthe About box (ShellAbout). The sky, sun and wordmark are logon banner A's; the subtitle and the copyright line are outlined from\nDejaVu Sans (Bitstream Vera / DejaVu font licence, which allows embedding outlines), so no font is needed to render it.")
+	body = "\n".join([scene, wordmark, '<path d="%s" fill="%s"/>' % (subtitle, BRAND_GOLD), '<path d="%s" fill="%s"/>' % (copyright_line, VOIDN[300]), '<path d="%s" fill="%s"/>' % (afterglow_line, VOIDN[300])])
+	title = "Afterglow About banner: Afterglow for ReactOS, unofficial, with the ReactOS copyright and Afterglow's own"
+	note = ("Master at 4x (1652 x 288); render down to 413 x 72 for shell32.dll bitmap 131 (IDB_REACTOS), the banner of\nthe About box (ShellAbout). The sky, sun and wordmark are logon banner A's; the subtitle and the two copyright lines (ReactOS's, unchanged, and Afterglow's) are outlined from\nDejaVu Sans (Bitstream Vera / DejaVu font licence, which allows embedding outlines), so no font is needed to render it.")
 	return HEAD % (title, note) + '<svg xmlns="http://www.w3.org/2000/svg" width="1652" height="288" viewBox="0 0 1652 288">\n<title>%s</title>\n<defs>%s</defs>\n%s\n</svg>\n' % (title, defs, body)
 
 
