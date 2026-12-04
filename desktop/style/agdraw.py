@@ -109,6 +109,18 @@ SCHEMES = {
 		"close": "#b5473f", "close_mid": "#963a33", "close_deep": "#652621", "close_light": "#e0948d",
 		"muted": "#858a91", "text2": "#bfc2c7", "start_text": "#050507",
 	},
+	# Indigo and Indigo Light: written here on the same slots, for the fifth palette (the Indigo wallpaper). The dark ramp runs from
+	# the indigo-black ramp of scripts/palette.mjs (indigo 900 to 700) through violet to the blue of afterglow-dark; the accent is the
+	# wallpaper's setting sun, a shade peachier than Dusk's gold so the two Start buttons tell apart. Not on the canvas.
+	"Indigo": {
+		"ramp": ("#1a1838", "#242052", "#2e2866", "#3a2f78", "#47388a", "#44469a", "#3d58a6"),
+		"accent": "#ffa05c", "accent_down": "#e88a45", "accent_light": "#ffc896", "accent_pale": "#ffe3cc", "accent_deep": "#b87a46",
+		"ink": "#f09a4a",
+		"night": "#08070f", "panel": "#0f0e1a", "panel2": "#151424", "raised": "#1a1828", "raised2": "#222035", "raised3": "#2f2c48",
+		"horizon": "#5a55a0",
+		"close": "#e5546b", "close_mid": "#bd4258", "close_deep": "#82283a", "close_light": "#f59aab",
+		"muted": "#8f8da6", "text2": "#b8b6c8", "start_text": "#0f0e1a",
+	},
 	# Light schemes: not on the design canvas; written here on the same slots. Each has a pale caption ramp in the hue family of
 	# its dark scheme, dark title text (gen.py checks 4.5:1 or better on every ramp step), light surfaces for the taskbar, tray,
 	# scroll track and inactive caption, a deeper ink line, dark caption and scroll glyphs, and its dark scheme's ramp for the
@@ -160,6 +172,18 @@ SCHEMES = {
 		"title_text": "#1e2126", "title_shadow": "#fafafa", "text": "#1e2126",
 		"glyph": "#2a2d31", "glyph_pressed": "#8a5a10", "grip_pressed": "#8a5a10",
 		"ctl": "Graphite",
+	},
+	"Indigo Light": {
+		"ramp": ("#ece6fb", "#e8e4fb", "#e3e3fb", "#dde3fa", "#d7e3f8", "#d2e3f6", "#cde2f5"),
+		"accent": "#ffa05c", "accent_down": "#e88a45", "accent_light": "#ffc896", "accent_pale": "#ffe3cc", "accent_deep": "#b87a46",
+		"ink": "#e08a1e",
+		"night": "#66628a", "panel": "#e4e2f0", "panel2": "#efeef7", "raised": "#e6e4ee", "raised2": "#f4f2f8", "raised3": "#dad7e8",
+		"horizon": "#9a96c0",
+		"close": "#d94f6e", "close_mid": "#bb3f5b", "close_deep": "#8a2840", "close_light": "#f5a3b4",
+		"muted": "#55527a", "text2": "#403e62", "start_text": "#0f0e1a",
+		"title_text": "#1a1838", "title_shadow": "#f7f5fd", "text": "#1f1d33",
+		"glyph": "#26244a", "glyph_pressed": "#8a4a10", "grip_pressed": "#8a4a10",
+		"ctl": "Indigo",
 	},
 }
 SCHEME_NOTES = (

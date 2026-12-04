@@ -26,6 +26,10 @@ CONSOLE_HUES = {
 		"red": ("#e8605a", "#ff9a94"), "blue": ("#7f98d8", "#a8bcf0"), "green": ("#8ec97a", "#b4e6a2"),
 		"cyan": ("#5fc3c9", "#94e2e6"), "magenta": ("#c58ac4", "#e2b0e0"),
 	},
+	"Indigo": {
+		"red": ("#ee6a82", "#ff9fb0"), "blue": ("#7f9cf2", "#aabcff"), "green": ("#86cf9a", "#b0efc0"),
+		"cyan": ("#62c6d6", "#98e6f0"), "magenta": ("#c08cf0", "#dcb8fa"),
+	},
 	"Dusk Light": {
 		"red": ("#a8203c", "#c42a4a"), "yellow": ("#8a5a10", "#946412"), "blue": ("#2c46b0", "#3a58c8"), "green": ("#1f6e3c", "#257a49"),
 		"cyan": ("#14687c", "#1a7489"), "magenta": ("#8a3a9e", "#a048b8"),
@@ -41,6 +45,10 @@ CONSOLE_HUES = {
 	"Graphite Light": {
 		"red": ("#a8322c", "#c03c36"), "yellow": ("#7a5410", "#8e6414"), "blue": ("#34489c", "#4458b4"), "green": ("#2e6a24", "#3a7e30"),
 		"cyan": ("#186a74", "#1c7882"), "magenta": ("#82388a", "#9848a2"),
+	},
+	"Indigo Light": {
+		"red": ("#a8284a", "#c23458"), "yellow": ("#80500c", "#946010"), "blue": ("#3040b0", "#4052c8"), "green": ("#1f6e44", "#25784e"),
+		"cyan": ("#146a80", "#1a7690"), "magenta": ("#7a3aa8", "#9048c0"),
 	},
 }
 ORDER = ("black", "blue", "green", "cyan", "red", "magenta", "yellow", "white")
