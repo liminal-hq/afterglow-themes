@@ -6,7 +6,7 @@ Afterglow Appearance-page preview: a miniature Dusk desktop with one window, as 
 SPDX-License-Identifier: Apache-2.0 OR MIT
 
 Master at 4x (720 x 652) of the 180 x 163 bitmap that ReactOS Setup's Appearance page draws for a style. The picture is a Dusk sky
-desktop with one icon, a window (caption bar in the active title gradient, a menu strip, text lines and one gold button) and the
+desktop with one icon, a window (caption bar in the active title gradient over the classic cream client area: menu strip, a white text well and a push button) and the
 taskbar with the Start orb. Nothing in it is text, so no font is needed; the lines stand for the words. It is fully opaque and has no
 magenta, as the stock previews have none. Every colour is an Afterglow desktop token (see desktop/schemes/dusk.reg and desktop/boot/palette.json).
 -->
@@ -32,7 +32,7 @@ magenta, as the stock previews have none. Every colour is an Afterglow desktop t
 <g id="window">
 <rect x="45" y="38" width="124" height="103" fill="#0a1230"/>
 <rect x="46" y="39" width="122" height="101" fill="#42396c"/>
-<rect x="47" y="40" width="120" height="99" fill="#14183a"/>
+<rect x="47" y="40" width="120" height="99" fill="#d4d0c8"/>
 <rect x="47" y="40" width="120" height="15" fill="url(#caption)"/>
 <rect x="51" y="43" width="9" height="9" fill="#ffaa40"/>
 <rect x="53" y="45" width="5" height="3" fill="#ffd08e"/>
@@ -51,24 +51,26 @@ magenta, as the stock previews have none. Every colour is an Afterglow desktop t
 <rect x="159" y="46" width="1" height="1" fill="#ffffff"/>
 <rect x="157" y="48" width="1" height="1" fill="#ffffff"/>
 <rect x="156" y="49" width="1" height="1" fill="#ffffff"/>
-<rect x="47" y="55" width="120" height="9" fill="#1f2554"/>
-<rect x="52" y="58" width="12" height="3" fill="#eaf7ff"/>
-<rect x="70" y="58" width="12" height="3" fill="#eaf7ff"/>
-<rect x="88" y="58" width="14" height="3" fill="#eaf7ff"/>
-<rect x="47" y="64" width="120" height="1" fill="#42396c"/>
-<rect x="53" y="72" width="82" height="3" fill="#d8e2e9"/>
-<rect x="53" y="80" width="96" height="3" fill="#96877c"/>
-<rect x="53" y="88" width="70" height="3" fill="#96877c"/>
-<rect x="53" y="96" width="88" height="3" fill="#96877c"/>
-<rect x="53" y="104" width="58" height="3" fill="#96877c"/>
-<rect x="131" y="116" width="30" height="17" fill="#0a1230"/>
-<rect x="132" y="117" width="28" height="15" fill="#ffaa40"/>
-<rect x="132" y="117" width="28" height="1" fill="#ffd08e"/>
-<rect x="132" y="117" width="1" height="15" fill="#ffd08e"/>
-<rect x="132" y="131" width="28" height="1" fill="#c07a2c"/>
-<rect x="159" y="117" width="1" height="15" fill="#c07a2c"/>
-<rect x="139" y="123" width="14" height="3" fill="#0a1230"/>
-<rect x="53" y="123" width="32" height="3" fill="#523d6c"/>
+<rect x="47" y="55" width="120" height="9" fill="#d4d0c8"/>
+<rect x="52" y="58" width="12" height="3" fill="#000000"/>
+<rect x="70" y="58" width="12" height="3" fill="#000000"/>
+<rect x="88" y="58" width="14" height="3" fill="#000000"/>
+<rect x="47" y="64" width="120" height="1" fill="#808080"/>
+<rect x="50" y="67" width="114" height="52" fill="#808080"/>
+<rect x="51" y="68" width="112" height="50" fill="#ffffff"/>
+<rect x="53" y="72" width="82" height="3" fill="#000000"/>
+<rect x="53" y="80" width="96" height="3" fill="#808080"/>
+<rect x="53" y="88" width="70" height="3" fill="#808080"/>
+<rect x="53" y="96" width="88" height="3" fill="#808080"/>
+<rect x="53" y="104" width="58" height="3" fill="#808080"/>
+<rect x="131" y="120" width="30" height="17" fill="#000000"/>
+<rect x="132" y="121" width="28" height="15" fill="#ece9e2"/>
+<rect x="132" y="121" width="28" height="1" fill="#ffffff"/>
+<rect x="132" y="121" width="1" height="15" fill="#ffffff"/>
+<rect x="132" y="135" width="28" height="1" fill="#808080"/>
+<rect x="159" y="121" width="1" height="15" fill="#808080"/>
+<rect x="139" y="127" width="14" height="3" fill="#000000"/>
+<rect x="53" y="127" width="32" height="3" fill="#808080"/>
 </g>
 <g id="taskbar">
 <rect x="0" y="147" width="180" height="16" fill="url(#task)"/>
