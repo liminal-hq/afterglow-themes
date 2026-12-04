@@ -22,6 +22,7 @@ The generator for the Afterglow visual style for ReactOS 0.4.16: dusk captions, 
 | `boot/boot-logo.svg`, `boot/palette.json`, `boot/render.py`, `boot/SHA256SUMS`, `SHA256SUMS.masters`                                     | The boot logo master and its 16-colour palette, the renderer that makes the 414 × 366 bitmaps, and the hashes of the master and the bitmaps                                                                        |
 | `start/*.svg`, `start/render.py`, `start/SHA256SUMS`, `start/SHA256SUMS.masters`                                                         | The Start orb and menu banner masters, the renderer that makes the 25 × 20 and 21 × 233 DIBs, and the hashes of the masters and the DIBs                                                                           |
 | `dialogs/gen_dialogs.py`, `dialogs/outline.py`, `dialogs/*.svg`, `dialogs/render.py`, `dialogs/SHA256SUMS`, `dialogs/SHA256SUMS.masters` | The About banner and the Shut Down and Log Off dialogs' background, mark and button strips: the generator (and its font outliner), the masters, the renderer that makes the 24-bit BMPs, and the hashes            |
+| `setup/gen_setup.py`, `setup/*.svg`, `setup/render.py`, `setup/test_setup.py`, `setup/SHA256SUMS`, `setup/SHA256SUMS.masters`            | The Setup watermark, the Setup header mark and the live first-page logo: the generator, the three masters, the renderer that makes the five bitmaps, the tests and the hashes                                      |
 | `cards/gen_cards.py`, `cards/*.svg`, `cards/faces/`, `cards/render.py`, `cards/SHA256SUMS`, `cards/SHA256SUMS.masters`                   | The card back, the empty-pile marks and the faces for `cards.dll`: the generators, the masters (with two review-only backs and two review-only face sets), the renderer that makes the 24-bit BMPs, and the hashes |
 | `SHA256SUMS`                                                                                                                             | The hashes of the default build (654,848 bytes) and of the `--scrollbars` build (747,008 bytes)                                                                                                                    |
 
@@ -111,6 +112,16 @@ _The vector masters, rendered by your browser (not the shipped raster)._
 
 ```sh
 python3 desktop/dialogs/render.py desktop/build/dialogs
+```
+
+## Setup art
+
+`setup/gen_setup.py` draws the masters of the Setup watermark (164 × 400), the Setup header mark (49 × 49) and the live first-page logo (320 × 159), and `setup/render.py` renders them to the exact bitmaps (the live logo as a colour bitmap and an 8-bit alpha mask). See [docs/reactos-desktop-setup.md](../docs/reactos-desktop-setup.md).
+
+![The Afterglow Setup watermark, header mark and live logo at 1× and 2×.](../docs/images/afterglow-setup.png)
+
+```sh
+python3 desktop/setup/render.py desktop/build/setup
 ```
 
 ## Card art

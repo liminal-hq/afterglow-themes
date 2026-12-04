@@ -25,6 +25,10 @@
 
 `boot/boot-logo.svg` is original Liminal HQ art, drawn as a vector from the geometry of a spike that drew the same design in palette indices, with its text outlined from Noto Sans (Light and Medium; the font licence allows embedding outlines). No ReactOS bitmap or wordmark was copied, traced or recoloured. `boot/palette.json` is the 16-colour palette, each entry exact in six bits. `boot/render.py` renders the bitmaps, recorded in `boot/SHA256SUMS`.
 
+## Setup art
+
+`setup/setup-watermark.svg`, `setup/setup-header.svg` and `setup/live-logo.svg` are original Liminal HQ art, drawn as vectors from the brief with their text outlined from DejaVu Sans and DejaVu Sans ExtraLight (the DejaVu font licence allows embedding outlines). The stock ReactOS Setup bitmaps were viewed for size and placement only and were not traced or recoloured, and no ReactOS logo, orb or wordmark appears in them. `setup/render.py` renders them to the exact bitmaps (checked by `bun run check:desktop`).
+
 ## Start orb and menu banner
 
 `start/orb.svg` and `start/banner.svg` are original Liminal HQ art, drawn as vectors from the geometry of a spike that drew the same dusk badge and strip in pixels, with the banner's wordmark outlined from Noto Sans Light (the font licence allows embedding outlines). No ReactOS bitmap or wordmark was copied, traced or recoloured. `start/render.py` renders them to the two DIBs, recorded in `start/SHA256SUMS`.

@@ -19,6 +19,10 @@
 # compares them with desktop/dialogs/SHA256SUMS and checks the docs preview PNG by pixels. The card art (desktop/cards: the back, the
 # empty-pile marks and the faces) is checked the same way, and the faces and the review-only face sets are also written again and compared.
 #
+# Also hashes the Setup art masters (desktop/setup), renders the Setup watermark, header mark and live logo (desktop/setup/render.py, needs
+# rsvg-convert and Pillow), compares the five BMPs with desktop/setup/SHA256SUMS, runs desktop/setup/test_setup.py and checks the docs preview
+# PNG by pixels.
+#
 # Also renders the Start orb and the Start menu banner (desktop/start/render.py, needs rsvg-convert and Pillow), compares the two DIBs with
 # desktop/start/SHA256SUMS and the SVG masters with desktop/start/SHA256SUMS.masters, and checks the docs preview PNG by pixels.
 #
@@ -266,6 +270,41 @@ else
 	status=1
 fi
 
+# The Setup art: the SVG masters and the scripts are hashed as they are (gen_setup.py writes the masters and needs DejaVu Sans), the five BMPs
+# (the Setup watermark in 24 and 8 bits, the header mark, the live logo and its mask) are rendered fresh and hashed, test_setup.py checks the
+# bitmaps against the briefs, and the docs contact sheet is compared by pixels.
+if (cd desktop/setup && sha256sum --check --quiet SHA256SUMS.masters); then
+	echo "the Setup art masters in desktop/setup match desktop/setup/SHA256SUMS.masters"
+else
+	echo "a Setup art master or script in desktop/setup changed: if that is intended, run desktop/setup/gen_setup.py desktop/setup and record the hashes (see docs/reactos-desktop-setup.md)"
+	status=1
+fi
+python3 desktop/setup/render.py "$out/setup"
+if (cd "$out/setup" && sha256sum --check --quiet "$root/desktop/setup/SHA256SUMS"); then
+	echo "the Setup art BMPs match desktop/setup/SHA256SUMS"
+else
+	echo "a Setup art BMP does not match desktop/setup/SHA256SUMS: a master or the renderer changed, so look at $out/setup, then record the new hashes (see docs/reactos-desktop-setup.md)"
+	status=1
+fi
+if python3 -I -B desktop/setup/test_setup.py; then
+	echo "the Setup art bitmaps pass desktop/setup/test_setup.py"
+else
+	echo "the Setup art bitmaps fail desktop/setup/test_setup.py"
+	status=1
+fi
+if python3 - "$out/setup/afterglow-setup-preview.png" docs/images/afterglow-setup.png <<'PY'
+import sys
+from PIL import Image, ImageChops
+fresh, committed = (Image.open(path).convert("RGB") for path in sys.argv[1:3])
+sys.exit(0 if fresh.size == committed.size and ImageChops.difference(fresh, committed).getbbox() is None else 1)
+PY
+then
+	echo "the Setup art preview docs/images/afterglow-setup.png matches the renderer"
+else
+	echo "the Setup art preview docs/images/afterglow-setup.png is out of date: copy afterglow-setup-preview.png from desktop/setup/render.py's output over it"
+	status=1
+fi
+
 # The card art: the SVG masters are hashed as they are (gen_cards.py writes the back and the marks, faces/gen_faces.py the faces), the faces
 # are written again and compared with the committed ones, the two review-only face sets are written again and compared with their hashes,
 # and the BMPs (the back, the marks and the 54 faces) are rendered fresh and hashed.
@@ -309,5 +348,5 @@ else
 	status=1
 fi
 
-[ "$status" -eq 0 ] && echo "Desktop style, pointers, logon, boot, Start, icon, dialog and card art are reproducible."
+[ "$status" -eq 0 ] && echo "Desktop style, pointers, logon, boot, Start, icon, dialog, Setup and card art are reproducible."
 exit "$status"

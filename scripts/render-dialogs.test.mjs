@@ -78,10 +78,12 @@ test('the dialog masters match their recorded hashes, keep their licence header 
 test('map.json names each dialog bitmap with its stock resource, size and depth', () => {
 	const map = JSON.parse(readFileSync(join(root, 'desktop', 'icons', 'map.json'), 'utf8'));
 	const claimed = new Set();
-	// the card bitmaps are render-cards.test.mjs's and the Go button render-icons.test.mjs's
+	// the card bitmaps are render-cards.test.mjs's, the Go button render-icons.test.mjs's and the Setup and live-disc ones render-setup.test.mjs's
 	for (const entry of map.bitmaps.filter(
 		(bitmap) =>
-			!bitmap.file.startsWith('desktop/cards/') && !bitmap.file.startsWith('desktop/icons/'),
+			!bitmap.file.startsWith('desktop/cards/') &&
+			!bitmap.file.startsWith('desktop/icons/') &&
+			!['syssetup.dll', 'userinit.exe'].includes(bitmap.module),
 	)) {
 		assert.ok(existsSync(join(root, entry.file)), entry.file);
 		assert.match(entry.module, /^[a-z0-9]+\.(dll|exe)$/, entry.id);

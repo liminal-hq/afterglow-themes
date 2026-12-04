@@ -6472,6 +6472,78 @@
 			"bits": 24,
 			"evidence": ["source", "binary"],
 			"use": "the image viewer's toolbar (masked with white)"
+		},
+		{
+			"id": "setup-watermark",
+			"file": "desktop/setup/setup-watermark.svg",
+			"bitmap": "setup-watermark.bmp",
+			"module": "syssetup.dll",
+			"resource": 100,
+			"name": "IDB_WATERMARK",
+			"size": [164, 400],
+			"bits": 24,
+			"evidence": ["source", "binary"],
+			"use": "the watermark of Setup's Welcome and Finish pages; reactos.exe bitmap 100 is the same bitmap for the first stage (copied from the image)"
+		},
+		{
+			"id": "setup-header",
+			"file": "desktop/setup/setup-header.svg",
+			"bitmap": "setup-header.bmp",
+			"module": "syssetup.dll",
+			"resource": 101,
+			"name": "IDB_HEADER",
+			"size": [49, 49],
+			"bits": 24,
+			"evidence": ["source", "binary"],
+			"use": "the mark at the top right of every interior Setup page, in place of the ReactOS orb; reactos.exe bitmap 101 is the same bitmap"
+		},
+		{
+			"id": "setup-status-banner",
+			"file": "desktop/dialogs/about-banner.svg",
+			"bitmap": "about-banner.bmp",
+			"module": "syssetup.dll",
+			"resource": 106,
+			"name": "IDB_REACTOS",
+			"size": [413, 72],
+			"bits": 24,
+			"evidence": ["source", "binary"],
+			"use": "the banner of the Please wait status box; byte for byte the stock msgina.dll 20000 twin, so the About banner fits"
+		},
+		{
+			"id": "setup-status-bar",
+			"file": "desktop/logon/bar.svg",
+			"bitmap": "afterglow-bar.bmp",
+			"module": "syssetup.dll",
+			"resource": 107,
+			"name": "IDB_LINE",
+			"size": [413, 5],
+			"bits": 24,
+			"evidence": ["source", "binary"],
+			"use": "the animated bar under the status banner; byte for byte the stock msgina.dll 20001 twin"
+		},
+		{
+			"id": "live-logo",
+			"file": "desktop/setup/live-logo.svg",
+			"bitmap": "live-logo.bmp",
+			"module": "userinit.exe",
+			"resource": 100,
+			"name": "IDB_ROSLOGO",
+			"size": [320, 159],
+			"bits": 24,
+			"evidence": ["source", "binary"],
+			"use": "the logo on the live locale and start pages, centred and alpha-blended; the colour is not premultiplied, because InitLogo does that with bitmap 101"
+		},
+		{
+			"id": "live-logo-mask",
+			"file": "desktop/setup/live-logo.svg",
+			"bitmap": "live-logo-mask.bmp",
+			"module": "userinit.exe",
+			"resource": 101,
+			"name": "IDB_ROSMASK",
+			"size": [320, 159],
+			"bits": 8,
+			"evidence": ["source", "binary"],
+			"use": "the alpha of bitmap 100: InitLogo reads the red byte of each pixel as alpha; an exact grey ramp palette"
 		}
 	],
 	"colours": [
