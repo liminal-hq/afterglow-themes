@@ -23,7 +23,7 @@
 # rsvg-convert and Pillow), compares the five BMPs with desktop/setup/SHA256SUMS, runs desktop/setup/test_setup.py and checks the docs preview
 # PNG by pixels.
 #
-# Also renders the Start orb and the Start menu banner (desktop/start/render.py, needs rsvg-convert and Pillow), compares the two DIBs with
+# Also renders the Start orb and the Start menu banner (desktop/start/render.py, needs rsvg-convert and Pillow), compares the two DIBs and the two BMPs with
 # desktop/start/SHA256SUMS and the SVG masters with desktop/start/SHA256SUMS.masters, and checks the docs preview PNG by pixels.
 #
 # Also renders the Appearance-page preview (desktop/appearance/render.py, needs rsvg-convert and Pillow), compares the BMP with
@@ -146,7 +146,7 @@ else
 	echo "the logon preview docs/images/afterglow-logon-banner.png is out of date: copy afterglow-logon-preview.png from desktop/logon/render.py's output over it"
 	status=1
 fi
-# The Start orb and the Start menu banner: the SVG masters are hashed as they are, and the 25 x 20 orb and 21 x 233 banner DIBs are rendered fresh and hashed.
+# The Start orb and the Start menu banner: the SVG masters are hashed as they are, and the 25 x 20 orb and 21 x 233 banner DIBs and BMPs are rendered fresh and hashed.
 if (cd desktop/start && sha256sum --check --quiet SHA256SUMS.masters); then
 	echo "the Start masters in desktop/start match desktop/start/SHA256SUMS.masters"
 else
@@ -155,9 +155,9 @@ else
 fi
 python3 desktop/start/render.py "$out/start"
 if (cd "$out/start" && sha256sum --check --quiet "$root/desktop/start/SHA256SUMS"); then
-	echo "the Start orb and banner DIBs match desktop/start/SHA256SUMS"
+	echo "the Start orb and banner DIBs and BMPs match desktop/start/SHA256SUMS"
 else
-	echo "the Start orb or banner DIB does not match desktop/start/SHA256SUMS: a master or the renderer changed, so look at $out/start, then record the new hashes with (cd OUT_DIR && sha256sum start-banner.dib start-orb.dib > desktop/start/SHA256SUMS)"
+	echo "the Start orb or banner DIB or BMP does not match desktop/start/SHA256SUMS: a master or the renderer changed, so look at $out/start, then record the new hashes with (cd OUT_DIR && sha256sum start-banner.bmp start-banner.dib start-orb.bmp start-orb.dib > desktop/start/SHA256SUMS)"
 	status=1
 fi
 if python3 - "$out/start/afterglow-start-preview.png" docs/images/afterglow-start.png <<'PY'

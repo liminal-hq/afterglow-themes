@@ -19,7 +19,7 @@ The art for the Start button and the strip down the left of the Start menu in th
 - **One image, three states.** The orb is not redrawn for hot or pressed: the button draws its own frame around it. Keep the orb readable on both the gold of the button and the darker pressed state.
 - **Straight alpha.** The 32-bit pixels are not premultiplied, and fully transparent pixels are zero. The renderer averages the edge pixels weighted by alpha so the rim keeps its colour.
 - **The banner's top matches the menu.** The strip sits flush with the top of the menu, so its first row is the menu's navy, `#090e2a`, and the dusk warms toward the foot. A test asserts the top row.
-- **Bottom-up, no file header.** Both outputs are resource-ready DIBs (a `BITMAPINFOHEADER` and the bits), the form the resource holds, not `.bmp` files.
+- **Bottom-up.** The `.dib` outputs are resource-ready DIBs (a `BITMAPINFOHEADER` and the bits, no file header), the form the compiled resource holds. The `.bmp` outputs are the same bytes behind a 14-byte file header, the form an RC `BITMAP` statement reads and a tool that copies files whole needs.
 
 ## The masters
 
@@ -40,13 +40,15 @@ The depth language is the house one: light comes from the upper left (the sun's 
 | ----------------------------------- | ---------------------------------------------------------------------------------------- |
 | `start-orb.dib`                     | 2,040 bytes: the 40-byte header and the 25 × 20 bits. For bitmap 143                     |
 | `start-banner.dib`                  | 14,954 bytes: the header and the 21 × 233 bits with the stock size field. For bitmap 158 |
+| `start-orb.bmp`                     | 2,054 bytes: the orb DIB behind a 14-byte file header (the size of the stock `143.bmp`)  |
+| `start-banner.bmp`                  | 14,968 bytes: the banner DIB behind a file header (the size of the stock `158.bmp`)      |
 | `start-orb.png`, `start-banner.png` | The two images at their own size, for review                                             |
 | `afterglow-start-preview.png`       | The picture at the top of this page                                                      |
 
 The same masters give the same bytes on every run. Needs `rsvg-convert` (the `librsvg2-bin` package) and Python 3 with Pillow. `bun run check:desktop` renders into a scratch folder and compares:
 
 - **Masters.** `desktop/start/SHA256SUMS.masters` holds the SHA-256 of the two SVG files.
-- **Renders.** `desktop/start/SHA256SUMS` holds the SHA-256 of the two DIBs. The DIBs themselves are not in git; the hashes are the record, and the release zip carries the files.
+- **Renders.** `desktop/start/SHA256SUMS` holds the SHA-256 of the two DIBs and the two BMPs. The bitmaps themselves are not in git; the hashes are the record, and the release zip carries the files.
 - **Preview.** `images/afterglow-start.png` is compared by pixels with a fresh render.
 
 ## How it compares with the preview
@@ -60,13 +62,13 @@ Edit the SVG, then render and record the new hashes:
 ```sh
 python3 desktop/start/render.py desktop/build/start
 (cd desktop/start && sha256sum banner.svg orb.svg > SHA256SUMS.masters)
-(cd desktop/build/start && sha256sum start-banner.dib start-orb.dib > ../../start/SHA256SUMS)
+(cd desktop/build/start && sha256sum start-banner.bmp start-banner.dib start-orb.bmp start-orb.dib > ../../start/SHA256SUMS)
 cp desktop/build/start/afterglow-start-preview.png docs/images/afterglow-start.png
 ```
 
 ## Patching it in
 
-Nothing here changes a ReactOS file, and this render has not been patched into `explorer.exe` here. Replacing bitmaps 143 and 158 in the explorer (renamed `agexplorer.exe` in the remaster) happens in the `reactos-liminal` build, which owns the patched binaries and checks the input file against the ReactOS 0.4.16 hashes first. The release zip carries the DIBs and their hashes so that build can fetch them.
+Nothing here changes a ReactOS file, and this render has not been patched into `explorer.exe` here. Replacing bitmaps 143 and 158 in the explorer (renamed `agexplorer.exe` in the remaster) happens in the `reactos-liminal` build, which owns the patched binaries and checks the input file against the ReactOS 0.4.16 hashes first. The release zip carries the DIBs and their hashes (the `.bmp` files are for the fork's art sync, which copies files whole) so that build can fetch them.
 
 ## Branding
 
