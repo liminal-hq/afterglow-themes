@@ -30,7 +30,7 @@ INK = (10, 12, 26)
 CREAM = (255, 244, 214)
 WHITE = (255, 255, 255)
 BLACK = (0, 0, 0)
-TRACK_GREY = (150, 150, 150)
+TRACK_GREY = (100, 100, 100)  # the busy ring in the white set: dark enough to read against the white disc, still lighter than the black arc
 
 # The colour roles of a pointer, by set. The shapes never change between sets, and neither does any alpha value: only these colours do.
 # `fill` and `rim` are the body, `hi` the highlight along its upper left, `halo` the faint dark glow round it (the same alpha in every
