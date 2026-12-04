@@ -8,68 +8,55 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="256" height="256" role="img" data-hotspot="15,15">
 	<title>Afterglow pointer: Grab</title>
 	<desc>Hot spot at pixel (15, 15) of the 32 x 32 grid.</desc>
-	<defs>
-		<mask id="core" maskUnits="userSpaceOnUse" x="-8" y="-8" width="48" height="48">
-			<rect x="8.3" y="12.8" width="15.3" height="11.7" rx="3.6" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
-			<circle cx="11" cy="12.8" r="2.52" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
-			<circle cx="14.78" cy="11.54" r="2.52" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
-			<circle cx="18.56" cy="11.54" r="2.52" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
-			<circle cx="21.8" cy="12.98" r="2.34" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
-			<path d="M8.84 18.2L4.88 15.86L5.96 13.52L9.74 15.14Z" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
-			<rect x="10.55" y="23.6" width="10.8" height="4.05" rx="1.35" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
-		</mask>
-		<mask id="upper-left" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">
-			<rect width="32" height="32" fill="#000"/>
-			<g mask="url(#core)"><rect x="-8" y="-8" width="48" height="48" fill="#fff"/></g>
-			<g transform="translate(0.875 0.875)"><g mask="url(#core)"><rect x="-8" y="-8" width="48" height="48" fill="#000"/></g></g>
-		</mask>
-	</defs>
 	<g id="halo" fill="#0a0c1a">
 		<g opacity="0.12">
-			<rect x="6.55" y="11.05" width="18.8" height="15.2" rx="5.35" fill="#0a0c1a"/>
-			<circle cx="11" cy="12.8" r="4.27" fill="#0a0c1a"/>
-			<circle cx="14.78" cy="11.54" r="4.27" fill="#0a0c1a"/>
-			<circle cx="18.56" cy="11.54" r="4.27" fill="#0a0c1a"/>
-			<circle cx="21.8" cy="12.98" r="4.09" fill="#0a0c1a"/>
-			<path d="M8.84 18.2L4.88 15.86L5.96 13.52L9.74 15.14Z" fill="#0a0c1a" stroke="#0a0c1a" stroke-width="3.5" stroke-linejoin="round"/>
-			<rect x="8.8" y="21.85" width="14.3" height="7.55" rx="3.1" fill="#0a0c1a"/>
+			<circle cx="10.46" cy="11.9" r="4.45" fill="#0a0c1a"/>
+			<circle cx="14.51" cy="10.82" r="4.45" fill="#0a0c1a"/>
+			<circle cx="18.56" cy="10.82" r="4.45" fill="#0a0c1a"/>
+			<circle cx="22.34" cy="12.08" r="4.27" fill="#0a0c1a"/>
+			<rect x="6.19" y="10.15" width="20.06" height="15.65" rx="5.53" fill="#0a0c1a"/>
+			<rect x="3.31" y="15.37" width="15.29" height="8.36" rx="4.18" fill="#0a0c1a"/>
+			<rect x="8.8" y="21.85" width="14.75" height="7.55" rx="3.1" fill="#0a0c1a"/>
 		</g>
 		<g opacity="0.12">
-			<rect x="6.9" y="11.4" width="18.1" height="14.5" rx="5" fill="#0a0c1a"/>
-			<circle cx="11" cy="12.8" r="3.92" fill="#0a0c1a"/>
-			<circle cx="14.78" cy="11.54" r="3.92" fill="#0a0c1a"/>
-			<circle cx="18.56" cy="11.54" r="3.92" fill="#0a0c1a"/>
-			<circle cx="21.8" cy="12.98" r="3.74" fill="#0a0c1a"/>
-			<path d="M8.84 18.2L4.88 15.86L5.96 13.52L9.74 15.14Z" fill="#0a0c1a" stroke="#0a0c1a" stroke-width="2.8" stroke-linejoin="round"/>
-			<rect x="9.15" y="22.2" width="13.6" height="6.85" rx="2.75" fill="#0a0c1a"/>
+			<circle cx="10.46" cy="11.9" r="4.1" fill="#0a0c1a"/>
+			<circle cx="14.51" cy="10.82" r="4.1" fill="#0a0c1a"/>
+			<circle cx="18.56" cy="10.82" r="4.1" fill="#0a0c1a"/>
+			<circle cx="22.34" cy="12.08" r="3.92" fill="#0a0c1a"/>
+			<rect x="6.54" y="10.5" width="19.36" height="14.95" rx="5.18" fill="#0a0c1a"/>
+			<rect x="3.66" y="15.72" width="14.59" height="7.66" rx="3.83" fill="#0a0c1a"/>
+			<rect x="9.15" y="22.2" width="14.05" height="6.85" rx="2.75" fill="#0a0c1a"/>
 		</g>
 		<g opacity="0.12">
-			<rect x="7.2" y="11.7" width="17.5" height="13.9" rx="4.7" fill="#0a0c1a"/>
-			<circle cx="11" cy="12.8" r="3.62" fill="#0a0c1a"/>
-			<circle cx="14.78" cy="11.54" r="3.62" fill="#0a0c1a"/>
-			<circle cx="18.56" cy="11.54" r="3.62" fill="#0a0c1a"/>
-			<circle cx="21.8" cy="12.98" r="3.44" fill="#0a0c1a"/>
-			<path d="M8.84 18.2L4.88 15.86L5.96 13.52L9.74 15.14Z" fill="#0a0c1a" stroke="#0a0c1a" stroke-width="2.2" stroke-linejoin="round"/>
-			<rect x="9.45" y="22.5" width="13" height="6.25" rx="2.45" fill="#0a0c1a"/>
+			<circle cx="10.46" cy="11.9" r="3.8" fill="#0a0c1a"/>
+			<circle cx="14.51" cy="10.82" r="3.8" fill="#0a0c1a"/>
+			<circle cx="18.56" cy="10.82" r="3.8" fill="#0a0c1a"/>
+			<circle cx="22.34" cy="12.08" r="3.62" fill="#0a0c1a"/>
+			<rect x="6.84" y="10.8" width="18.76" height="14.35" rx="4.88" fill="#0a0c1a"/>
+			<rect x="3.96" y="16.02" width="13.99" height="7.06" rx="3.53" fill="#0a0c1a"/>
+			<rect x="9.45" y="22.5" width="13.45" height="6.25" rx="2.45" fill="#0a0c1a"/>
 		</g>
 	</g>
 	<g id="rim">
-		<rect x="7.3" y="11.8" width="17.3" height="13.7" rx="4.6" fill="#ffaa40"/>
-		<circle cx="11" cy="12.8" r="3.52" fill="#ffaa40"/>
-		<circle cx="14.78" cy="11.54" r="3.52" fill="#ffaa40"/>
-		<circle cx="18.56" cy="11.54" r="3.52" fill="#ffaa40"/>
-		<circle cx="21.8" cy="12.98" r="3.34" fill="#ffaa40"/>
-		<path d="M8.84 18.2L4.88 15.86L5.96 13.52L9.74 15.14Z" fill="#ffaa40" stroke="#ffaa40" stroke-width="2" stroke-linejoin="round"/>
-		<rect x="9.55" y="22.6" width="12.8" height="6.05" rx="2.35" fill="#ffaa40"/>
+		<circle cx="10.46" cy="11.9" r="3.7" fill="#ffaa40"/>
+		<circle cx="14.51" cy="10.82" r="3.7" fill="#ffaa40"/>
+		<circle cx="18.56" cy="10.82" r="3.7" fill="#ffaa40"/>
+		<circle cx="22.34" cy="12.08" r="3.52" fill="#ffaa40"/>
+		<rect x="6.94" y="10.9" width="18.56" height="14.15" rx="4.78" fill="#ffaa40"/>
+		<rect x="4.06" y="16.12" width="13.79" height="6.86" rx="3.43" fill="#ffaa40"/>
+		<rect x="9.55" y="22.6" width="13.25" height="6.05" rx="2.35" fill="#ffaa40"/>
 	</g>
 	<g id="body">
-		<rect x="8.3" y="12.8" width="15.3" height="11.7" rx="3.6" fill="#1f2554"/>
-		<circle cx="11" cy="12.8" r="2.52" fill="#1f2554"/>
-		<circle cx="14.78" cy="11.54" r="2.52" fill="#1f2554"/>
-		<circle cx="18.56" cy="11.54" r="2.52" fill="#1f2554"/>
-		<circle cx="21.8" cy="12.98" r="2.34" fill="#1f2554"/>
-		<path d="M8.84 18.2L4.88 15.86L5.96 13.52L9.74 15.14Z" fill="#1f2554"/>
-		<rect x="10.55" y="23.6" width="10.8" height="4.05" rx="1.35" fill="#1f2554"/>
+		<circle cx="10.46" cy="11.9" r="2.7" fill="#1f2554"/>
+		<circle cx="14.51" cy="10.82" r="2.7" fill="#1f2554"/>
+		<circle cx="18.56" cy="10.82" r="2.7" fill="#1f2554"/>
+		<circle cx="22.34" cy="12.08" r="2.52" fill="#1f2554"/>
+		<rect x="7.94" y="11.9" width="16.56" height="12.15" rx="3.78" fill="#1f2554"/>
+		<rect x="5.06" y="17.12" width="11.79" height="4.86" rx="2.43" fill="#1f2554"/>
+		<rect x="10.55" y="23.6" width="11.25" height="4.05" rx="1.35" fill="#1f2554"/>
 	</g>
-	<rect id="highlight" width="32" height="32" fill="#585e96" opacity="0.9" mask="url(#upper-left)"/>
+	<polyline points="12.485 10.28 12.485 15.14" fill="none" stroke="#0a0c1a" stroke-width="0.81" stroke-linecap="round" stroke-linejoin="round"/>
+	<polyline points="16.535 9.38 16.535 14.78" fill="none" stroke="#0a0c1a" stroke-width="0.81" stroke-linecap="round" stroke-linejoin="round"/>
+	<polyline points="20.45 10.1 20.45 15.14" fill="none" stroke="#0a0c1a" stroke-width="0.81" stroke-linecap="round" stroke-linejoin="round"/>
+	<polyline points="7.58 16.76 14.24 16.76 16.76 18.74 14.24 22.16" fill="none" stroke="#0a0c1a" stroke-width="0.81" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

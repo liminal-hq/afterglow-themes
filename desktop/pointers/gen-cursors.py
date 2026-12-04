@@ -462,16 +462,16 @@ def zoom_spec():
 
 
 def grab_spec():
+	# A closed hand: four curled fingers as a row of knuckles with a crease down from each notch, the thumb lying across the front with its
+	# edge drawn, and the back of the hand below. The hot spot is the middle of the hand.
 	placement = (0.9, 16, 16, 15.5, 15.5)
-	shapes = [
-		("rrect", 8, 13, 25, 26, 4.0),  # palm
-		("circle", 11, 13, 2.8), ("circle", 15.2, 11.6, 2.8), ("circle", 19.4, 11.6, 2.8), ("circle", 23, 13.2, 2.6),  # knuckles
-		[(8.6, 19), (4.2, 16.4), (5.4, 13.8), (9.6, 15.6)],  # thumb
-		("rrect", 10.5, 25, 22.5, 29.5, 1.5),  # wrist
-	]
-	return spec(placement, shapes, (15, 15), highlight=True)
-
-
+	knuckles = [("circle", 10.4, 12.0, 3.0), ("circle", 14.9, 10.8, 3.0), ("circle", 19.4, 10.8, 3.0), ("circle", 23.6, 12.2, 2.8)]
+	hand = ("rrect", 7.6, 12.0, 26.0, 25.5, 4.2)
+	thumb = ("rrect", 4.4, 17.8, 17.5, 23.2, 2.7)
+	wrist = ("rrect", 10.5, 25.0, 23.0, 29.5, 1.5)
+	creases = [("line", [(12.65, 10.2), (12.65, 15.6)], 0.9), ("line", [(17.15, 9.2), (17.15, 15.2)], 0.9), ("line", [(21.5, 10.0), (21.5, 15.6)], 0.9)]
+	thumb_edge = [("line", [(7.2, 17.4), (14.6, 17.4), (17.4, 19.6), (14.6, 23.4)], 0.9)]
+	return spec(placement, knuckles + [hand, thumb, wrist], (15, 15), highlight=False, extras=[layer(placement, creases + thumb_edge, PAL["edge"])])
 def drawn(spec_function):
 	return lambda *phase: draw(spec_function(*phase))
 
