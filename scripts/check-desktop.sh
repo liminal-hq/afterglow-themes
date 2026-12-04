@@ -5,7 +5,7 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 
 # Also checks the README pointer preview PNG and the SVG pointer masters against the generator, and draws the pointer set (desktop/pointers/gen-cursors.py, needs Pillow) and compares the 16 files with
-# desktop/pointers/SHA256SUMS. With USER32=PATH (a ReactOS 0.4.16 i386 user32.dll, your own copy), it also patches a scratch copy and
+# desktop/pointers/SHA256SUMS, also through the entry point desktop/pointers/render.py. With USER32=PATH (a ReactOS 0.4.16 i386 user32.dll, your own copy), it also patches a scratch copy and
 # checks the result against the patched hash in desktop/pointers/SHA256SUMS.user32.
 #
 # Also redraws the console colour preview from desktop/style/agconsole.py and compares it by pixels with docs/images/afterglow-console-palettes.png.
@@ -81,6 +81,21 @@ if (cd "$out/pointers" && sha256sum --check --quiet "$root/desktop/pointers/SHA2
 	echo "the 16 Afterglow pointers match desktop/pointers/SHA256SUMS"
 else
 	echo "the Afterglow pointers do not match desktop/pointers/SHA256SUMS"
+	status=1
+fi
+# The fork's art sync runs desktop/pointers/render.py (python3 -I render.py OUT_DIR): it must write the same 16 files, and the generator and
+# the entry point are hashed as they are.
+if (cd desktop/pointers && sha256sum --check --quiet SHA256SUMS.masters); then
+	echo "the pointer generator and renderer in desktop/pointers match desktop/pointers/SHA256SUMS.masters"
+else
+	echo "the pointer generator or renderer in desktop/pointers changed: if that is intended, run (cd desktop/pointers && sha256sum gen-cursors.py render.py > SHA256SUMS.masters)"
+	status=1
+fi
+python3 -I desktop/pointers/render.py "$out/pointers-render" >/dev/null
+if (cd "$out/pointers-render" && sha256sum --check --quiet "$root/desktop/pointers/SHA256SUMS"); then
+	echo "desktop/pointers/render.py writes the 16 pointers that desktop/pointers/SHA256SUMS records"
+else
+	echo "desktop/pointers/render.py does not write the pointers that desktop/pointers/SHA256SUMS records"
 	status=1
 fi
 python3 desktop/pointers/gen-cursors.py "$out/pointers-scratch" --svg "$out/pointers-svg" >/dev/null
