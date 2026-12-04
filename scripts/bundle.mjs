@@ -278,6 +278,23 @@ function buildReactosDesktop() {
 			copyFileSync(join(desktop, 'dialogs', file), join(dialogs, file));
 		}
 
+		// The Setup art: the Setup watermark, the Setup header mark and the live first-page logo as SVG masters, the BMPs rendered from them
+		// and the hash lists. The patches into syssetup.dll, reactos.exe and userinit.exe happen in the reactos-liminal build.
+		const setupArt = join(stage, 'setup');
+		execFileSync('python3', [join(desktop, 'setup', 'render.py'), setupArt], { stdio: 'ignore' });
+		for (const preview of readdirSync(setupArt).filter((file) => file.endsWith('.png'))) {
+			rmSync(join(setupArt, preview));
+		}
+		for (const file of [
+			'setup-watermark.svg',
+			'setup-header.svg',
+			'live-logo.svg',
+			'SHA256SUMS',
+			'SHA256SUMS.masters',
+		]) {
+			copyFileSync(join(desktop, 'setup', file), join(setupArt, file));
+		}
+
 		// The card art: the card back, the empty-pile marks and the 54 faces for cards.dll, as SVG masters (with the two review-only backs), the BMPs
 		// rendered from them and the hash lists. The patches into cards.dll and the felt colour in sol.exe and spider.exe happen in the
 		// reactos-liminal build.
@@ -348,6 +365,10 @@ function buildReactosDesktop() {
 			join(stage, 'docs', 'images', 'afterglow-dialogs.png'),
 		);
 		copyFileSync(
+			join(root, 'docs', 'images', 'afterglow-setup.png'),
+			join(stage, 'docs', 'images', 'afterglow-setup.png'),
+		);
+		copyFileSync(
 			join(root, 'docs', 'images', 'afterglow-cards.png'),
 			join(stage, 'docs', 'images', 'afterglow-cards.png'),
 		);
@@ -376,6 +397,7 @@ function buildReactosDesktop() {
 			'reactos-desktop-start.md',
 			'reactos-desktop-icons.md',
 			'reactos-desktop-dialogs.md',
+			'reactos-desktop-setup.md',
 			'reactos-desktop-cards.md',
 			'reactos-stock-art-survey.md',
 		]) {
