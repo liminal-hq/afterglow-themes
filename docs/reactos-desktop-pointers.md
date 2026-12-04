@@ -8,7 +8,7 @@ The boot logo is in [reactos-desktop-boot.md](reactos-desktop-boot.md).
 
 `desktop/pointers/render-preview.py` draws this sheet from the same generator code.
 
-The Afterglow mouse pointers for ReactOS 0.4.16: 14 pointers at the standard size (32 × 32 images, with the footprint and hot spot of the stock ReactOS pointer each one replaces, not enlarged), drawn procedurally by `desktop/pointers/gen-cursors.py`. Each has a dusk-navy body with a soft gold rim, a light highlight and a faint dark halo, so it reads on a dark desktop and on a white page.
+The Afterglow mouse pointers for ReactOS 0.4.16: 14 pointers at the standard size (and 16 more for the other slots, in three sets: see below) (32 × 32 images, with the footprint and hot spot of the stock ReactOS pointer each one replaces, not enlarged), drawn procedurally by `desktop/pointers/gen-cursors.py`. Each has a dusk-navy body with a soft gold rim, a light highlight and a faint dark halo, so it reads on a dark desktop and on a white page.
 
 | File                                             | Pointer                                        |
 | ------------------------------------------------ | ---------------------------------------------- |
@@ -25,6 +25,22 @@ The Afterglow mouse pointers for ReactOS 0.4.16: 14 pointers at the standard siz
 | `afterglow-hand.cur`                             | Link select                                    |
 
 The generator also writes an 8-frame `afterglow-working.ani` and `afterglow-busy.ani`, for systems that play animated pointers.
+
+## The other slots and the three sets
+
+ReactOS draws more pointers than the 14 above. `gen-cursors.py` draws 16 more from the same specs, in the same grid and colour roles, for the slots that still show a stock pointer: `afterglow-pen.cur` (Mouse Properties' Handwriting row), `afterglow-icon.cur` and `afterglow-autostart.cur` (system slots), `afterglow-drag-move.cur`, `afterglow-drag-copy.cur` and `afterglow-drag-link.cur` (OLE and list drags), `afterglow-move-button.cur` (toolbar customizing), `afterglow-divider.cur` and `afterglow-divider-open.cur` (column headers), `afterglow-arrow-reverse.cur` (the rich edit margin), `afterglow-paint-pencil.cur`, `afterglow-paint-airbrush.cur`, `afterglow-paint-fill.cur`, `afterglow-paint-picker.cur` and `afterglow-zoom.cur` (Paint and WordPad) and `afterglow-grab.cur` (Paint and the image viewer). The 24 slots that take them are listed in the header of `desktop/pointers/render.py`; the stock `nodrop`, `ocr_size` and `idc_copy` pointers reuse `afterglow-no`, `afterglow-move` and `afterglow-drag-copy`.
+
+Every pointer is drawn in three sets from one set of specs, so a set can change colours and size and nothing else:
+
+| Set               | Files                                | What it is                                                                                                                                                                                                                                                         |
+| ----------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Afterglow         | `afterglow-NAME.cur`                 | The colourful default: navy body, gold rim, 32 × 32                                                                                                                                                                                                                |
+| Afterglow Outline | `outline/afterglow-outline-NAME.cur` | The same shapes, hot spots and alpha masks, in white with a black edge and no colour: the busy ring is grey and its arc black. The faint halo keeps Afterglow's alpha, so the silhouettes are identical; no extra shadow is drawn (the shadow is drawn at runtime) |
+| Afterglow Large   | `large/afterglow-large-NAME.cur`     | The same drawing at 1.5 times the size on a 48 × 48 canvas, in the Afterglow colours, with each hot spot scaled and rounded: the accessibility set                                                                                                                 |
+
+Each set has 30 `.cur` files and the two animated `.ani` files. `desktop/pointers/test_pointers.py` asserts that every Outline pointer, and every frame of its animated ones, has exactly the alpha mask and hot spot of the Afterglow pointer, has only grey pixels and differs from it in colour, and that every Large pointer has a 48 × 48 canvas, the scaled hot spot and a silhouette 1.5 times the size. `python3 desktop/pointers/gen-cursors.py OUT_DIR --variant outline` (or `large`) writes one set into OUT_DIR, and `--variant all` writes the three, the other two below `outline/` and `large/`.
+
+Not verified: none of the new pointers has been seen in a running ReactOS, and the Large set's 48 × 48 canvas has not been drawn through ReactOS's pointer path.
 
 ## Icons
 
@@ -58,9 +74,9 @@ python3 desktop/pointers/gen-cursors.py desktop/build/pointers                  
 python3 desktop/pointers/gen-cursors.py desktop/build/pointers --sheet sheet.png  # also a contact sheet on three backgrounds
 ```
 
-`python3 desktop/pointers/render.py OUT_DIR` is the entry point for tools that render art by folder (the ReactOS fork's art sync runs it as `python3 -I render.py OUT_DIR`): it runs the generator and writes the same 16 files. Its header lists which ReactOS `ocr_*.cur` resource each file replaces (the static `afterglow-busy.cur` and `afterglow-working.cur` take the `ocr_wait.cur` and `ocr_appstarting.cur` slots); `ocr_pen`, `ocr_icon`, `ocr_size`, `ocr_cdautostart` and `ocr_dragobject` have no Afterglow pointer. `desktop/pointers/SHA256SUMS.masters` hashes the generator and the entry point.
+`python3 desktop/pointers/render.py OUT_DIR` is the entry point for tools that render art by folder (the ReactOS fork's art sync runs it as `python3 -I render.py OUT_DIR`): it runs the generator and writes the three sets, 96 files. Its header lists which ReactOS `ocr_*.cur` resource each file replaces (the static `afterglow-busy.cur` and `afterglow-working.cur` take the `ocr_wait.cur` and `ocr_appstarting.cur` slots); `ocr_pen`, `ocr_icon`, `ocr_size` and `ocr_cdautostart` take the pointers of [the other slots](#the-other-slots-and-the-three-sets); `ocr_dragobject` is in no resource file. `desktop/pointers/SHA256SUMS.masters` hashes the generator and the entry point.
 
-The output is deterministic: `desktop/pointers/SHA256SUMS` records the hash of all 16 files and `bun run check:desktop` redraws them and compares. The hashes were recorded with Pillow 13.0.0; a different Pillow can resample differently, in which case regenerate the sums after looking at the contact sheet.
+The output is deterministic: `desktop/pointers/SHA256SUMS` records the hash of all 96 files and `bun run check:desktop` redraws them and compares. The hashes were recorded with Pillow 13.0.0; a different Pillow can resample differently, in which case regenerate the sums after looking at the contact sheet.
 
 ## The pointer scheme in the Mouse control panel
 
