@@ -19,7 +19,7 @@ import agdraw  # noqa: E402  (needs numpy; it holds the colour scheme table)
 PALETTES = ("Dusk", "Ember", "Aurora", "Graphite", "Indigo")
 STYLE_PATH = r"%WINDIR%\Resources\Themes\Afterglow\afterglow.msstyles"
 WALLPAPER_DIR = r"%SystemRoot%\Web\Wallpaper"
-CURSOR_SCHEME = "Afterglow"
+CURSOR_SCHEME = "Afterglow Default"
 SIZE = "Normal"
 
 
