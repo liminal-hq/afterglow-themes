@@ -1,6 +1,6 @@
 # ReactOS desktop colour schemes
 
-The Afterglow visual style for ReactOS 0.4.16 (`afterglow.msstyles`) holds ten colour schemes in one size (Normal), the five Afterglow palettes each in a dark and a light mode. **Dusk** is the default, then **Ember**, **Aurora**, **Graphite** and **Indigo**, and a light version of each: **Dusk Light**, **Ember Light**, **Aurora Light**, **Graphite Light** and **Indigo Light**. Indigo matches the `indigo` wallpaper (see [desktop-wallpapers.md](desktop-wallpapers.md)). The generator and its sources are in `desktop/`; see `desktop/README.md` to build the style.
+The Afterglow visual style for ReactOS 0.4.16 (`afterglow.msstyles`) holds ten colour schemes in one size (Normal), the five Afterglow palettes each in a dark and a light mode. **Dusk** is the default, then **Ember**, **Aurora**, **Graphite** and **Indigo**, and a light version of each: **Dusk Light**, **Ember Light**, **Aurora Light**, **Graphite Light** and **Indigo Light**. Indigo matches the `indigo` wallpaper. The generator and its sources are in `desktop/`; see `desktop/README.md` to build the style.
 
 ## The schemes
 
