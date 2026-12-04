@@ -347,8 +347,22 @@ function buildReactosDesktop() {
 		for (const preview of readdirSync(appearance).filter((file) => file.endsWith('.png'))) {
 			rmSync(join(appearance, preview));
 		}
-		for (const file of ['theme-preview.svg', 'SHA256SUMS', 'SHA256SUMS.masters']) {
+		for (const file of [
+			'theme-preview.svg',
+			'preview-template.svg',
+			'SHA256SUMS',
+			'SHA256SUMS.masters',
+		]) {
 			copyFileSync(join(desktop, 'appearance', file), join(appearance, file));
+		}
+
+		// The ten .theme files (five palettes in a dark and a light mode) and the hash lists
+		const themes = join(stage, 'themes');
+		execFileSync('python3', ['-I', join(desktop, 'themes', 'render.py'), themes], {
+			stdio: 'ignore',
+		});
+		for (const file of ['SHA256SUMS', 'SHA256SUMS.masters']) {
+			copyFileSync(join(desktop, 'themes', file), join(themes, file));
 		}
 
 		// The sound scheme: the 16 synthesized WAV files and the registry file that adds the scheme, with the script that makes them (the

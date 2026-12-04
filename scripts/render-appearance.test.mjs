@@ -42,7 +42,12 @@ function render() {
 
 test('the master and renderer match their recorded hashes', () => {
 	const recorded = sums('SHA256SUMS.masters');
-	assert.deepEqual(Object.keys(recorded).sort(), ['render.py', 'theme-preview.svg']);
+	assert.deepEqual(Object.keys(recorded).sort(), [
+		'gen_previews.py',
+		'preview-template.svg',
+		'render.py',
+		'theme-preview.svg',
+	]);
 	for (const [name, hash] of Object.entries(recorded)) {
 		assert.equal(sha256(readFileSync(join(appearance, name))), hash, `${name} changed`);
 	}
@@ -102,3 +107,44 @@ test('rendering twice gives the same bytes', needTools, () => {
 		rmSync(second, { recursive: true, force: true });
 	}
 });
+
+const palettes = ['dusk', 'ember', 'aurora', 'graphite', 'indigo'];
+const stems = palettes.flatMap((name) => [name, `${name}-light`]);
+
+test('the template is self-contained, licensed and tokenised', () => {
+	const svg = readFileSync(join(appearance, 'preview-template.svg'), 'utf8');
+	assert.match(svg, /SPDX-License-Identifier: Apache-2\.0 OR MIT/);
+	assert.ok(svg.includes('width="720" height="652" viewBox="0 0 180 163"'));
+	assert.ok(!/<text[\s>]/.test(svg) && !/<script|font-family|href=|<image|@import/.test(svg));
+	const body = svg.slice(svg.indexOf('-->'));
+	assert.ok(!/#[0-9a-f]{6}/i.test(body), 'every colour in the template is a token');
+});
+
+test(
+	'the ten palette previews are 180 x 163 BMPs with the recorded hashes, no key colour, and differ',
+	needTools,
+	() => {
+		const out = render();
+		try {
+			const recorded = sums('SHA256SUMS');
+			const seen = new Set();
+			for (const stem of stems) {
+				const name = `afterglow-preview-${stem}.bmp`;
+				const bmp = readFileSync(join(out, name));
+				assert.equal(bmp.length, 54 + 540 * 163, name);
+				assert.equal(bmp.readInt32LE(18), 180);
+				assert.equal(bmp.readInt32LE(22), 163);
+				assert.equal(bmp.readUInt16LE(28), 24);
+				assert.equal(sha256(bmp), recorded[name], `${name} drifted`);
+				for (let offset = 54; offset < bmp.length; offset += 3) {
+					const key = bmp[offset] === 255 && bmp[offset + 1] === 0 && bmp[offset + 2] === 255;
+					assert.ok(!key, `${name}: a #ff00ff pixel at byte ${offset}`);
+				}
+				seen.add(sha256(bmp));
+			}
+			assert.equal(seen.size, 10, 'every palette and mode has its own picture');
+		} finally {
+			rmSync(out, { recursive: true, force: true });
+		}
+	},
+);

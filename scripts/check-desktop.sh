@@ -31,7 +31,10 @@
 # Also renders the Start orb and the Start menu banner (desktop/start/render.py, needs rsvg-convert and Pillow), compares the two DIBs and the two BMPs with
 # desktop/start/SHA256SUMS and the SVG masters with desktop/start/SHA256SUMS.masters, and checks the docs preview PNG by pixels.
 #
-# Also renders the Appearance-page preview (desktop/appearance/render.py, needs rsvg-convert and Pillow), compares the BMP with
+# Also writes the ten .theme files (desktop/themes/render.py, needs numpy) and compares them with desktop/themes/SHA256SUMS and the generator with
+# desktop/themes/SHA256SUMS.masters.
+#
+# Also renders the Appearance-page previews (desktop/appearance/render.py, needs rsvg-convert and Pillow: the Dusk one and the ten palette ones), compares the BMPs with
 # desktop/appearance/SHA256SUMS and the master and renderer with desktop/appearance/SHA256SUMS.masters, and checks the docs preview PNG by pixels.
 #
 # Also builds the two styles through desktop/style/render.py and checks them against desktop/style/SHA256SUMS (and the sources against
@@ -233,18 +236,33 @@ else
 	echo "the Start preview docs/images/afterglow-start.png is out of date: copy afterglow-start-preview.png from desktop/start/render.py's output over it"
 	status=1
 fi
+# The .theme files: the generator is hashed as it is, and the ten files are written fresh and hashed.
+if (cd desktop/themes && sha256sum --check --quiet SHA256SUMS.masters); then
+	echo "the theme generator in desktop/themes matches desktop/themes/SHA256SUMS.masters"
+else
+	echo "the theme generator in desktop/themes changed: if that is intended, run (cd desktop/themes && sha256sum gen_themes.py render.py > SHA256SUMS.masters) and render the themes again"
+	status=1
+fi
+python3 desktop/themes/render.py "$out/themes" >/dev/null
+if (cd "$out/themes" && sha256sum --check --quiet "$root/desktop/themes/SHA256SUMS"); then
+	echo "the ten .theme files match desktop/themes/SHA256SUMS"
+else
+	echo "the .theme files do not match desktop/themes/SHA256SUMS: look at $out/themes, then record the new hashes with (cd OUT_DIR && sha256sum *.theme > desktop/themes/SHA256SUMS)"
+	status=1
+fi
+
 # The Appearance-page preview: the master and renderer are hashed as they are, and the 180 x 163 BMP is rendered fresh and hashed.
 if (cd desktop/appearance && sha256sum --check --quiet SHA256SUMS.masters); then
 	echo "the Appearance masters in desktop/appearance match desktop/appearance/SHA256SUMS.masters"
 else
-	echo "an Appearance master in desktop/appearance changed: if that is intended, run (cd desktop/appearance && sha256sum theme-preview.svg render.py > SHA256SUMS.masters) and render the BMP again"
+	echo "an Appearance master in desktop/appearance changed: if that is intended, run (cd desktop/appearance && sha256sum theme-preview.svg preview-template.svg gen_previews.py render.py > SHA256SUMS.masters) and render the BMP again"
 	status=1
 fi
 python3 desktop/appearance/render.py "$out/appearance"
 if (cd "$out/appearance" && sha256sum --check --quiet "$root/desktop/appearance/SHA256SUMS"); then
 	echo "the Appearance preview BMP matches desktop/appearance/SHA256SUMS"
 else
-	echo "the Appearance preview BMP does not match desktop/appearance/SHA256SUMS: the master or the renderer changed, so look at $out/appearance, then record the new hash with (cd OUT_DIR && sha256sum afterglow-preview.bmp > desktop/appearance/SHA256SUMS)"
+	echo "the Appearance preview BMP does not match desktop/appearance/SHA256SUMS: the master or the renderer changed, so look at $out/appearance, then record the new hash with (cd OUT_DIR && sha256sum afterglow-preview*.bmp > desktop/appearance/SHA256SUMS)"
 	status=1
 fi
 if python3 - "$out/appearance/afterglow-appearance-preview.png" docs/images/afterglow-appearance.png <<'PY'

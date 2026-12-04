@@ -30,10 +30,15 @@ FACE = (212, 208, 200)
 
 
 def rasterise(master, width, height):
+	return rasterise_file(os.path.join(HERE, master), width, height)
+
+
+def rasterise_file(path, width, height):
 	"""The master at the given size as 8-bit RGB. Fails when any pixel is see-through: a BMP has nothing to blend it with."""
+	master = os.path.basename(path)
 	try:
 		result = subprocess.run(
-			["rsvg-convert", "--format", "png", "--width", str(width), "--height", str(height), os.path.join(HERE, master)],
+			["rsvg-convert", "--format", "png", "--width", str(width), "--height", str(height), path],
 			check=True,
 			stdout=subprocess.PIPE,
 		)
@@ -61,6 +66,26 @@ def bmp24(image):
 	return header + info + data
 
 
+def write_palettes(out_dir):
+	"""The ten palette previews, afterglow-preview-<palette>[-light].bmp, each drawn from preview-template.svg (see gen_previews.py)."""
+	import tempfile
+
+	sys.path.insert(0, HERE)
+	import gen_previews
+
+	for colour in gen_previews.colours():
+		with tempfile.TemporaryDirectory() as scratch:
+			path = os.path.join(scratch, "preview.svg")
+			with open(path, "w", encoding="utf-8") as f:
+				f.write(gen_previews.svg_for(colour))
+			big = rasterise_file(path, SIZE[0] * SCALE, SIZE[1] * SCALE)
+		small = big.resize(SIZE, Image.BOX)
+		if any(c == KEY for _, c in small.getcolors(SIZE[0] * SIZE[1])):
+			sys.exit(f"render.py: the {colour} preview contains #ff00ff, which the Appearance page would key out")
+		with open(os.path.join(out_dir, f"afterglow-preview-{gen_previews.name_for(colour)}.bmp"), "wb") as f:
+			f.write(bmp24(small))
+
+
 def render(out_dir):
 	os.makedirs(out_dir, exist_ok=True)
 	big = rasterise(MASTER, SIZE[0] * SCALE, SIZE[1] * SCALE)
@@ -71,6 +96,7 @@ def render(out_dir):
 		f.write(bmp24(small))
 	small.resize((SIZE[0] * 2, SIZE[1] * 2), Image.NEAREST).save(os.path.join(out_dir, "afterglow-preview-2x.png"), optimize=False)
 	small.resize((SIZE[0] * 4, SIZE[1] * 4), Image.NEAREST).save(os.path.join(out_dir, "afterglow-preview-4x.png"), optimize=False)
+	write_palettes(out_dir)
 	pad = 12
 	sheet = Image.new("RGB", (pad * 3 + SIZE[0] * 3, pad * 2 + SIZE[1] * 2), FACE)
 	sheet.paste(small, (pad, pad))

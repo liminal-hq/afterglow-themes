@@ -20,12 +20,20 @@ The stock previews are 180 × 163, 24-bit and fully opaque: every pixel is the d
 
 `bun run check:desktop` renders into a scratch folder and compares `desktop/appearance/SHA256SUMS` (the BMP), `desktop/appearance/SHA256SUMS.masters` (the master and the renderer) and the docs preview by pixels. `scripts/render-appearance.test.mjs` checks the size, the depth, the missing key colour and that two renders match.
 
+## The palette previews and the theme files
+
+Setup's Appearance page can offer each palette in a dark and a light mode. `desktop/appearance/render.py` therefore also writes ten more bitmaps, `afterglow-preview-<palette>[-light].bmp` (Dusk, Ember, Aurora, Graphite and Indigo, each dark and light), in the same 180 × 163 form. They come from one template, `preview-template.svg`, whose `{tokens}` `gen_previews.py` fills: the sky is sampled from the palette's smooth wallpaper (`assets/wallpapers/`), and the window, taskbar, Start button and sun colours come from the palette's colour scheme in `desktop/style/agdraw.py`, resolved the way `gen.py` resolves it, so a preview cannot drift from the style. The original `afterglow-preview.bmp` (the Dusk master above) is still written, unchanged.
+
+Each palette and mode is also a Windows-format `.theme` file in `desktop/themes/` (`render.py OUT_DIR` writes `dusk.theme`, `dusk-light.theme`, `ember.theme` and so on). A file has `[VisualStyles]` (`Path` is `%WINDIR%\Resources\Themes\Afterglow\afterglow.msstyles`, `ColorStyle` is the scheme's name such as `Ember Light`, `Size` is `Normal`), `[Control Panel\Desktop]` (the wallpaper `%SystemRoot%\Web\Wallpaper\Ember Light.bmp`, centred fill: `TileWallpaper=0`, `WallpaperStyle=10`) and `[Control Panel\Cursors]` (`DefaultValue=Afterglow`, the colourful default scheme by name, because ReactOS keeps its pointer schemes in the registry). The wallpaper names are the ones `desktop/wallpapers/render.py` writes. `scripts/render-themes.test.mjs` checks that every `ColorStyle` is a scheme the style has.
+
+Not verified here: nothing has been seen in a running ReactOS. The previews were checked on a contact sheet only, and whether the Appearance page's code accepts the extra `.theme` sections is for the fork to confirm.
+
 ## Changing the master
 
 ```sh
 python3 desktop/appearance/render.py desktop/build/appearance
-(cd desktop/build/appearance && sha256sum afterglow-preview.bmp > ../../appearance/SHA256SUMS)
-(cd desktop/appearance && sha256sum theme-preview.svg render.py > SHA256SUMS.masters)
+(cd desktop/build/appearance && sha256sum afterglow-preview*.bmp > ../../appearance/SHA256SUMS)
+(cd desktop/appearance && sha256sum theme-preview.svg preview-template.svg gen_previews.py render.py > SHA256SUMS.masters)
 cp desktop/build/appearance/afterglow-appearance-preview.png docs/images/afterglow-appearance.png
 ```
 
