@@ -442,8 +442,13 @@ def paint_picker_spec():
 
 
 def zoom_spec():
-	lens_mark = [("line", [(4.6, 7.5), (10.4, 7.5)], 1.3), ("line", [(7.5, 4.6), (7.5, 10.4)], 1.3)]
-	return spec(IDENTITY, [("ring", 7.5, 7.5, 6.4, 2.6), ("line", [(12.0, 12.0), (24.5, 24.5)], 3.8)], (7, 7), highlight=False, extras=[badge(lens_mark)])
+	# A magnifying glass: a round lens ring, clear inside with a glint on its upper left, and a thick handle at 45 degrees down and to
+	# the right, with a collar where it meets the ring. The hot spot is the lens centre, as in Windows' Paint.
+	centre = 11.5
+	collar = toward(centre, centre, 45, [(8.2, -3.0), (10.4, -3.0), (10.4, 3.0), (8.2, 3.0)])
+	handle = ("line", [(centre + 11.0 * math.cos(math.radians(45)), centre + 11.0 * math.sin(math.radians(45))), (26.2, 26.2)], 4.4)
+	glint = [("arc", centre, centre, 3.3, 1.4, 195, 255)]
+	return spec(IDENTITY, [("ring", centre, centre, 8.6, 2.8), collar, handle], (11, 11), highlight=False, halo_cut=layer(IDENTITY, [("circle", centre, centre, 5.6)]), extras=[badge(glint)])
 
 
 def grab_spec():
