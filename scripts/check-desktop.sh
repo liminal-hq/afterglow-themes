@@ -4,7 +4,7 @@
 # (c) Copyright 2026 Liminal HQ, Scott Morris
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 
-# Also checks the README pointer preview PNG and the SVG pointer masters against the generator, and draws the pointer set (desktop/pointers/gen-cursors.py, needs Pillow) and compares the 16 files with
+# Also checks the README pointer preview PNG and the SVG pointer masters against the generator, and draws the pointer set (desktop/pointers/gen-cursors.py, needs Pillow) and compares the 96 files with
 # desktop/pointers/SHA256SUMS, also through the entry point desktop/pointers/render.py. With USER32=PATH (a ReactOS 0.4.16 i386 user32.dll, your own copy), it also patches a scratch copy and
 # checks the result against the patched hash in desktop/pointers/SHA256SUMS.user32.
 #
@@ -122,14 +122,14 @@ else
 	status=1
 fi
 
-python3 desktop/pointers/gen-cursors.py "$out/pointers" >/dev/null
+python3 desktop/pointers/gen-cursors.py "$out/pointers" --variant all >/dev/null
 if (cd "$out/pointers" && sha256sum --check --quiet "$root/desktop/pointers/SHA256SUMS"); then
-	echo "the 16 Afterglow pointers match desktop/pointers/SHA256SUMS"
+	echo "the 96 pointer files (30 pointers and 2 animated in the Afterglow, Outline and Large sets) match desktop/pointers/SHA256SUMS"
 else
-	echo "the Afterglow pointers do not match desktop/pointers/SHA256SUMS"
+	echo "the pointers do not match desktop/pointers/SHA256SUMS"
 	status=1
 fi
-# The fork's art sync runs desktop/pointers/render.py (python3 -I render.py OUT_DIR): it must write the same 16 files, and the generator and
+# The fork's art sync runs desktop/pointers/render.py (python3 -I render.py OUT_DIR): it must write the same 96 files, and the generator and
 # the entry point are hashed as they are.
 if (cd desktop/pointers && sha256sum --check --quiet SHA256SUMS.masters); then
 	echo "the pointer generator and renderer in desktop/pointers match desktop/pointers/SHA256SUMS.masters"
@@ -139,9 +139,15 @@ else
 fi
 python3 -I desktop/pointers/render.py "$out/pointers-render" >/dev/null
 if (cd "$out/pointers-render" && sha256sum --check --quiet "$root/desktop/pointers/SHA256SUMS"); then
-	echo "desktop/pointers/render.py writes the 16 pointers that desktop/pointers/SHA256SUMS records"
+	echo "desktop/pointers/render.py writes the 96 pointer files that desktop/pointers/SHA256SUMS records"
 else
 	echo "desktop/pointers/render.py does not write the pointers that desktop/pointers/SHA256SUMS records"
+	status=1
+fi
+if python3 -m unittest discover -s desktop/pointers -p 'test_pointers.py' >/dev/null 2>&1; then
+	echo "Afterglow Outline and Large are the Afterglow pointers recoloured and scaled: desktop/pointers/test_pointers.py passes"
+else
+	echo "desktop/pointers/test_pointers.py fails: the Outline or Large set no longer matches the Afterglow pointers"
 	status=1
 fi
 python3 desktop/pointers/gen-cursors.py "$out/pointers-scratch" --svg "$out/pointers-svg" >/dev/null

@@ -217,9 +217,11 @@ function buildReactosDesktop() {
 
 		// The pointers are drawn here, not committed. The user32.dll patch tool ships; a patched binary never does.
 		const pointers = join(stage, 'pointers');
-		execFileSync('python3', [join(desktop, 'pointers', 'gen-cursors.py'), pointers], {
-			stdio: 'ignore',
-		});
+		execFileSync(
+			'python3',
+			[join(desktop, 'pointers', 'gen-cursors.py'), pointers, '--variant', 'all'],
+			{ stdio: 'ignore' },
+		);
 		for (const file of [
 			'afterglow-pointers.reg',
 			'patch-user32.py',

@@ -17,6 +17,7 @@ DARK_BACKGROUND = (5, 5, 7)  # #050507
 CREAM_BACKGROUND = (255, 244, 214)
 ZOOM = 4
 COLUMNS = 8
+STANDARD_COUNT = 14  # the pointers of the standard slots; CURSORS holds them first
 SECOND_FRAME = 3  # the animated pointers' second frame, a quarter turn on from the first
 PADDING = 8
 
@@ -31,8 +32,10 @@ def load_generator():
 
 
 def draw_pointers(generator):
-	"""Each pointer as 32 x 32 RGBA pixels, in the order of CURSORS, followed by the second frame of each animated pointer."""
-	pointers = [generator.downsample(draw_cursor()[0]) for draw_cursor, _ in generator.CURSORS.values()]
+	"""The 14 standard pointers as 32 x 32 RGBA pixels, in the order of CURSORS, followed by the second frame of each animated pointer. The
+	pointers for the other slots come after them in CURSORS and are left off this sheet."""
+	standard = list(generator.CURSORS.values())[:STANDARD_COUNT]
+	pointers = [generator.downsample(draw_cursor()[0]) for draw_cursor, _ in standard]
 	pointers.append(generator.downsample(generator.working(SECOND_FRAME)[0]))
 	pointers.append(generator.downsample(generator.busy(SECOND_FRAME)[0]))
 	return pointers
