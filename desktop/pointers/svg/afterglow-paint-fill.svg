@@ -10,40 +10,40 @@
 	<desc>Hot spot at pixel (5, 27) of the 32 x 32 grid.</desc>
 	<g id="halo" fill="#0a0c1a">
 		<g opacity="0.12">
-			<path d="M8.285 10.947L20.886 2.447L26.891 15.284L17.938 21.323Z" fill="#0a0c1a" stroke="#0a0c1a" stroke-width="3.5" stroke-linejoin="round"/>
-			<polyline points="9.719 9.497 9.005 7.833 8.936 5.993 9.522 4.197 10.692 2.663 12.305 1.576 14.165 1.066 16.049 1.195 17.73 1.948 19.005 3.234" fill="none" stroke="#0a0c1a" stroke-width="5.1" stroke-linecap="round" stroke-linejoin="round"/>
-			<polyline points="7.485 12.147 6.085 15.947" fill="none" stroke="#0a0c1a" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
-			<circle cx="5.4" cy="24.4" r="4.25" fill="#0a0c1a"/>
-			<path d="M5.4 20L3.2 23.6L7.6 23.6Z" fill="#0a0c1a" stroke="#0a0c1a" stroke-width="3.5" stroke-linejoin="round"/>
+			<path d="M7.898 13.079L22.823 3.752L29.097 18.699L18.581 25.27Z" fill="#0a0c1a" stroke="#0a0c1a" stroke-width="3.5" stroke-linejoin="round"/>
+			<polyline points="10.06 11.256 9.389 9.498 9.411 7.568 10.126 5.7 11.447 4.119 13.214 3.014 15.215 2.521 17.207 2.697 18.951 3.522 20.237 4.897" fill="none" stroke="#0a0c1a" stroke-width="5.3" stroke-linecap="round" stroke-linejoin="round"/>
+			<polyline points="7.298 14.479 5.898 18.079" fill="none" stroke="#0a0c1a" stroke-width="5.7" stroke-linecap="round" stroke-linejoin="round"/>
+			<circle cx="5.4" cy="25" r="4.45" fill="#0a0c1a"/>
+			<path d="M5.4 20.6L3 24.2L7.8 24.2Z" fill="#0a0c1a" stroke="#0a0c1a" stroke-width="3.5" stroke-linejoin="round"/>
 		</g>
 		<g opacity="0.12">
-			<path d="M8.285 10.947L20.886 2.447L26.891 15.284L17.938 21.323Z" fill="#0a0c1a" stroke="#0a0c1a" stroke-width="2.8" stroke-linejoin="round"/>
-			<polyline points="9.719 9.497 9.005 7.833 8.936 5.993 9.522 4.197 10.692 2.663 12.305 1.576 14.165 1.066 16.049 1.195 17.73 1.948 19.005 3.234" fill="none" stroke="#0a0c1a" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
-			<polyline points="7.485 12.147 6.085 15.947" fill="none" stroke="#0a0c1a" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round"/>
-			<circle cx="5.4" cy="24.4" r="3.9" fill="#0a0c1a"/>
-			<path d="M5.4 20L3.2 23.6L7.6 23.6Z" fill="#0a0c1a" stroke="#0a0c1a" stroke-width="2.8" stroke-linejoin="round"/>
+			<path d="M7.898 13.079L22.823 3.752L29.097 18.699L18.581 25.27Z" fill="#0a0c1a" stroke="#0a0c1a" stroke-width="2.8" stroke-linejoin="round"/>
+			<polyline points="10.06 11.256 9.389 9.498 9.411 7.568 10.126 5.7 11.447 4.119 13.214 3.014 15.215 2.521 17.207 2.697 18.951 3.522 20.237 4.897" fill="none" stroke="#0a0c1a" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+			<polyline points="7.298 14.479 5.898 18.079" fill="none" stroke="#0a0c1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+			<circle cx="5.4" cy="25" r="4.1" fill="#0a0c1a"/>
+			<path d="M5.4 20.6L3 24.2L7.8 24.2Z" fill="#0a0c1a" stroke="#0a0c1a" stroke-width="2.8" stroke-linejoin="round"/>
 		</g>
 		<g opacity="0.12">
-			<path d="M8.285 10.947L20.886 2.447L26.891 15.284L17.938 21.323Z" fill="#0a0c1a" stroke="#0a0c1a" stroke-width="2.2" stroke-linejoin="round"/>
-			<polyline points="9.719 9.497 9.005 7.833 8.936 5.993 9.522 4.197 10.692 2.663 12.305 1.576 14.165 1.066 16.049 1.195 17.73 1.948 19.005 3.234" fill="none" stroke="#0a0c1a" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
-			<polyline points="7.485 12.147 6.085 15.947" fill="none" stroke="#0a0c1a" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/>
-			<circle cx="5.4" cy="24.4" r="3.6" fill="#0a0c1a"/>
-			<path d="M5.4 20L3.2 23.6L7.6 23.6Z" fill="#0a0c1a" stroke="#0a0c1a" stroke-width="2.2" stroke-linejoin="round"/>
+			<path d="M7.898 13.079L22.823 3.752L29.097 18.699L18.581 25.27Z" fill="#0a0c1a" stroke="#0a0c1a" stroke-width="2.2" stroke-linejoin="round"/>
+			<polyline points="10.06 11.256 9.389 9.498 9.411 7.568 10.126 5.7 11.447 4.119 13.214 3.014 15.215 2.521 17.207 2.697 18.951 3.522 20.237 4.897" fill="none" stroke="#0a0c1a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+			<polyline points="7.298 14.479 5.898 18.079" fill="none" stroke="#0a0c1a" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+			<circle cx="5.4" cy="25" r="3.8" fill="#0a0c1a"/>
+			<path d="M5.4 20.6L3 24.2L7.8 24.2Z" fill="#0a0c1a" stroke="#0a0c1a" stroke-width="2.2" stroke-linejoin="round"/>
 		</g>
 	</g>
 	<g id="rim">
-		<path d="M8.285 10.947L20.886 2.447L26.891 15.284L17.938 21.323Z" fill="#ffaa40" stroke="#ffaa40" stroke-width="2" stroke-linejoin="round"/>
-		<polyline points="9.719 9.497 9.005 7.833 8.936 5.993 9.522 4.197 10.692 2.663 12.305 1.576 14.165 1.066 16.049 1.195 17.73 1.948 19.005 3.234" fill="none" stroke="#ffaa40" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-		<polyline points="7.485 12.147 6.085 15.947" fill="none" stroke="#ffaa40" stroke-width="3.9" stroke-linecap="round" stroke-linejoin="round"/>
-		<circle cx="5.4" cy="24.4" r="3.5" fill="#ffaa40"/>
-		<path d="M5.4 20L3.2 23.6L7.6 23.6Z" fill="#ffaa40" stroke="#ffaa40" stroke-width="2" stroke-linejoin="round"/>
+		<path d="M7.898 13.079L22.823 3.752L29.097 18.699L18.581 25.27Z" fill="#ffaa40" stroke="#ffaa40" stroke-width="2" stroke-linejoin="round"/>
+		<polyline points="10.06 11.256 9.389 9.498 9.411 7.568 10.126 5.7 11.447 4.119 13.214 3.014 15.215 2.521 17.207 2.697 18.951 3.522 20.237 4.897" fill="none" stroke="#ffaa40" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+		<polyline points="7.298 14.479 5.898 18.079" fill="none" stroke="#ffaa40" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+		<circle cx="5.4" cy="25" r="3.7" fill="#ffaa40"/>
+		<path d="M5.4 20.6L3 24.2L7.8 24.2Z" fill="#ffaa40" stroke="#ffaa40" stroke-width="2" stroke-linejoin="round"/>
 	</g>
 	<g id="body">
-		<path d="M8.285 10.947L20.886 2.447L26.891 15.284L17.938 21.323Z" fill="#1f2554"/>
-		<polyline points="9.719 9.497 9.005 7.833 8.936 5.993 9.522 4.197 10.692 2.663 12.305 1.576 14.165 1.066 16.049 1.195 17.73 1.948 19.005 3.234" fill="none" stroke="#1f2554" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-		<polyline points="7.485 12.147 6.085 15.947" fill="none" stroke="#1f2554" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-		<circle cx="5.4" cy="24.4" r="2.5" fill="#1f2554"/>
-		<path d="M5.4 20L3.2 23.6L7.6 23.6Z" fill="#1f2554"/>
+		<path d="M7.898 13.079L22.823 3.752L29.097 18.699L18.581 25.27Z" fill="#1f2554"/>
+		<polyline points="10.06 11.256 9.389 9.498 9.411 7.568 10.126 5.7 11.447 4.119 13.214 3.014 15.215 2.521 17.207 2.697 18.951 3.522 20.237 4.897" fill="none" stroke="#1f2554" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+		<polyline points="7.298 14.479 5.898 18.079" fill="none" stroke="#1f2554" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+		<circle cx="5.4" cy="25" r="2.7" fill="#1f2554"/>
+		<path d="M5.4 20.6L3 24.2L7.8 24.2Z" fill="#1f2554"/>
 	</g>
-	<polyline points="11.621 12.315 20.906 6.052" fill="none" stroke="#ffaa40" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+	<polyline points="11.735 14.69 22.59 7.907" fill="none" stroke="#ffaa40" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

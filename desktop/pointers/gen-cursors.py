@@ -447,22 +447,23 @@ def paint_airbrush_spec():
 			dots.append(("circle", origin[0] + distance * math.cos(angle), origin[1] + distance * math.sin(angle), 0.8))
 	return spec(IDENTITY, [can, nozzle, button] + dots, (7, 25), highlight=False)
 def paint_fill_spec():
-	# A paint bucket tipped to pour: the bucket with a bail handle arching over it, a stream from the lip and a drop landing at the hot spot
-	# (the drop's foot, where the paint goes).
-	centre, degrees = (18.5, 12.5), -34
+	# A paint bucket tipped to pour, filling the canvas: a large tilted bucket from the middle to the right with a bail handle over it and a
+	# paint line inside, a stream from the lip down the left side, and a drop landing at the hot spot (the drop's foot, where the paint
+	# goes), clear of the stream.
+	centre, degrees = (19.6, 15.2), -32
 	radians = math.radians(degrees)
 
 	def tilt(points):
 		return [(centre[0] + (x - centre[0]) * math.cos(radians) - (y - centre[1]) * math.sin(radians), centre[1] + (x - centre[0]) * math.sin(radians) + (y - centre[1]) * math.cos(radians)) for x, y in points]
 
-	top, bottom, wide, narrow = centre[1] - 7.0, centre[1] + 7.0, 7.6, 5.4
+	top, bottom, wide, narrow = centre[1] - 8.0, centre[1] + 8.0, 8.8, 6.2
 	bucket = tilt([(centre[0] - wide, top), (centre[0] + wide, top), (centre[0] + narrow, bottom), (centre[0] - narrow, bottom)])
-	bail = tilt([(centre[0] + 5.6 * math.cos(math.radians(a)), top - 0.4 + 5.2 * math.sin(math.radians(a))) for a in range(180, 361, 20)])
+	bail = tilt([(centre[0] + 6.0 * math.cos(math.radians(a)), top - 0.4 + 5.4 * math.sin(math.radians(a))) for a in range(180, 361, 20)])
 	lip = tilt([(centre[0] - wide, top)])[0]
-	stream = ("line", [(lip[0] - 0.8, lip[1] + 1.2), (lip[0] - 2.2, lip[1] + 5.0)], 1.9)
-	drop = [("circle", 5.4, 24.4, 2.5), [(5.4, 20.0), (3.2, 23.6), (7.6, 23.6)]]
-	surface = tilt([(centre[0] - wide + 2.0, top + 3.0), (centre[0] + wide - 2.0, top + 3.0)])
-	return spec(IDENTITY, [bucket, ("line", bail, 1.6), stream] + drop, (5, 27), highlight=False, extras=[layer(IDENTITY, [("line", surface, 1.0)], PAL["dot"])])
+	stream = ("line", [(lip[0] - 0.6, lip[1] + 1.4), (lip[0] - 2.0, lip[1] + 5.0)], 2.2)
+	drop = [("circle", 5.4, 25.0, 2.7), [(5.4, 20.6), (3.0, 24.2), (7.8, 24.2)]]
+	surface = tilt([(centre[0] - wide + 2.4, top + 3.4), (centre[0] + wide - 2.4, top + 3.4)])
+	return spec(IDENTITY, [bucket, ("line", bail, 1.8), stream] + drop, (5, 27), highlight=False, extras=[layer(IDENTITY, [("line", surface, 1.2)], PAL["dot"])])
 def paint_picker_spec():
 	# An eyedropper: a glass tube that tapers to the tip, a collar and a rubber bulb, along a 45 degree diagonal. The hot spot is the tip.
 	tip = (3.5, 28.5)
