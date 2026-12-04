@@ -483,16 +483,23 @@ def zoom_spec():
 
 
 def grab_spec():
-	# A closed hand: four curled fingers as a row of knuckles with a crease down from each notch, the thumb lying across the front with its
-	# edge drawn, and the back of the hand below. The hot spot is the middle of the hand.
+	# A closed fist: four curled fingers side by side and the thumb across the front, each drawn on its own with a clear edge line in the
+	# rim colour (the arrow's outline), so every finger and the thumb stand apart; the back of the hand and the wrist are below. The
+	# boundaries between the fingers fall on pixel centres, so each is one whole dark pixel wide. The hot spot is the middle of the hand.
 	placement = (0.9, 16, 16, 15.5, 15.5)
-	knuckles = [("circle", 10.4, 12.0, 3.0), ("circle", 14.9, 10.8, 3.0), ("circle", 19.4, 10.8, 3.0), ("circle", 23.6, 12.2, 2.8)]
-	hand = ("rrect", 7.6, 12.0, 26.0, 25.5, 4.2)
-	thumb = ("rrect", 4.4, 17.8, 17.5, 23.2, 2.7)
-	wrist = ("rrect", 10.5, 25.0, 23.0, 29.5, 1.5)
-	creases = [("line", [(12.65, 10.2), (12.65, 15.6)], 0.9), ("line", [(17.15, 9.2), (17.15, 15.2)], 0.9), ("line", [(21.5, 10.0), (21.5, 15.6)], 0.9)]
-	thumb_edge = [("line", [(7.2, 17.4), (14.6, 17.4), (17.4, 19.6), (14.6, 23.4)], 0.9)]
-	return spec(placement, knuckles + [hand, thumb, wrist], (15, 15), highlight=False, extras=[layer(placement, creases + thumb_edge, PAL["edge"])])
+	palm = ("rrect", 7.11, 14.0, 24.89, 26.0, 4.2)
+	wrist = ("rrect", 10.5, 25.0, 22.5, 29.5, 1.5)
+	fingers = [
+		("rrect", 7.11, 10.6, 11.56, 18.8, 2.3),
+		("rrect", 11.56, 8.6, 16.0, 19.4, 2.3),
+		("rrect", 16.0, 8.6, 20.44, 19.4, 2.3),
+		("rrect", 20.44, 10.6, 24.89, 18.8, 2.1),
+	]
+	thumb = ("rrect", 4.4, 18.22, 17.6, 24.89, 2.8)
+	extras = []
+	for piece in fingers + [thumb]:
+		extras += [layer(placement, [piece], PAL["rim"], grow=0.6), layer(placement, [piece], PAL["fill"], grow=-0.3)]
+	return spec(placement, [palm, wrist] + fingers + [thumb], (15, 15), highlight=False, extras=extras)
 def drawn(spec_function):
 	return lambda *phase: draw(spec_function(*phase))
 
