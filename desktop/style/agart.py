@@ -12,7 +12,7 @@ from agdraw import CTL, DUSK, KEY, P, canvas, dusk_at, gloss_rows, inner_edge, m
 CAP_MARGIN = 8
 CAP_MID = 48
 CAP_W = CAP_MARGIN * 2 + CAP_MID
-CAP_H = 29  # 4 px frame + SM_CYCAPTION 25 (CaptionHeight 24 in the registry), drawn 1:1
+CAP_H = 30  # 4 px frame + SM_CYCAPTION 26 (CaptionHeight 25 in the registry), drawn 1:1
 CAP_R = 6
 STEPPED = False
 GOLD_FRAME = 0.4  # how much gold the active frame's inner line carries (0 = none)  # True: seven flat steps (the spike's look); False: a smooth ramp through the same seven stops
@@ -123,23 +123,28 @@ def _btn(fill_top, fill_bottom, border, size=16, r=3, shine=None):
 	return a
 
 
+def _cap_face(*a, **k):
+	return _btn(*a, size=BTN_FACE, **k)
+
+
 def caption_button_bg(close):
-	dark = _btn(mix(P["raised3"], P["white"], 0.04), P["raised2"], P["horizon"], shine=mix(P["raised3"], P["white"], 0.14))
-	hot = _btn(mix(DUSK[4], P["white"], 0.18), DUSK[3], mix(P["horizon"], P["white"], 0.35), shine=mix(DUSK[4], P["white"], 0.4))
-	pressed = _btn(P["panel"], P["raised2"], P["gold"])
-	disabled = _btn(P["raised2"], P["raised2"], P["raised3"])
-	inactive = _btn(P["raised2"], P["raised2"], P["raised3"])
+	dark = _cap_face(mix(P["raised3"], P["white"], 0.04), P["raised2"], P["horizon"], shine=mix(P["raised3"], P["white"], 0.14))
+	hot = _cap_face(mix(DUSK[4], P["white"], 0.18), DUSK[3], mix(P["horizon"], P["white"], 0.35), shine=mix(DUSK[4], P["white"], 0.4))
+	pressed = _cap_face(P["panel"], P["raised2"], P["gold"])
+	disabled = _cap_face(P["raised2"], P["raised2"], P["raised3"])
+	inactive = _cap_face(P["raised2"], P["raised2"], P["raised3"])
 	if close:
-		normal = _btn(mix(P["rose"], P["white"], 0.12), P["rose_mid"], mix(P["rose_deep"], P["night"], 0.3), shine=P["rose_light"])
-		hot = _btn(mix(P["rose"], P["white"], 0.3), P["rose"], P["rose_deep"], shine=mix(P["rose_light"], P["white"], 0.5))
-		pressed = _btn(P["rose_deep"], P["rose_mid"], P["gold"])
-		disabled = _btn(mix(P["rose_deep"], P["raised2"], 0.6), mix(P["rose_deep"], P["raised2"], 0.6), P["raised3"])
+		normal = _cap_face(mix(P["rose"], P["white"], 0.12), P["rose_mid"], mix(P["rose_deep"], P["night"], 0.3), shine=P["rose_light"])
+		hot = _cap_face(mix(P["rose"], P["white"], 0.3), P["rose"], P["rose_deep"], shine=mix(P["rose_light"], P["white"], 0.5))
+		pressed = _cap_face(P["rose_deep"], P["rose_mid"], P["gold"])
+		disabled = _cap_face(mix(P["rose_deep"], P["raised2"], 0.6), mix(P["rose_deep"], P["raised2"], 0.6), P["raised3"])
 	else:
 		normal = dark
 	return stack([inset(f) for f in (normal, hot, pressed, disabled, inactive, hot, pressed, disabled)])
 
 
-BTN_INSET = 2  # the engine gives each caption button SM_CYSIZE - 4 = 20 px; the visible face is 16 px with a clear ring
+BTN_FACE = 17  # the visible face: the 21 px box less a 2 px clear ring all round, so the 9 px glyph sits exactly in the middle
+BTN_INSET = 2  # the engine gives each caption button SM_CYSIZE - 4 = 21 px (SM_CYSIZE is CaptionWidth, 25)
 
 
 def inset(f):
