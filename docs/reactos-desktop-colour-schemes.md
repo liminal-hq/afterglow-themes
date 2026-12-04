@@ -19,7 +19,7 @@ The Afterglow visual style for ReactOS 0.4.16 (`afterglow.msstyles`) holds ten c
 
 Indigo's ramp starts from the `indigo` neutral of the shared palette (`#1a1838` is between its 800 and 700 steps) and ends on the blue of `afterglow-dark`, the two hues of the Indigo wallpaper's sky; its accent is the wallpaper's setting sun, a little peachier than Dusk's gold so the two Start buttons tell apart. Indigo Light keeps the dark scheme's ramp for the dialog controls and the selection, as the other light schemes do.
 
-Title text meets 4.5:1 on every caption ramp step in all ten schemes; the generator refuses to build otherwise. In every scheme the system colours an application paints with stay the classic cream scheme, so application client areas do not change.
+Title text meets 4.5:1 on every caption ramp step in all ten schemes; the generator refuses to build otherwise. In every scheme the system colours an application paints with stay the classic cream scheme, so application client areas do not change. The caption is 30 px tall in every scheme (a 4 px frame and `SM_CYCAPTION` 26): `afterglow-original.reg` sets `CaptionHeight` and `CaptionWidth` to `-375` twips (25 px), so the caption buttons get a 21 px box in which the 17 px face and its 2 px clear ring sit centred; small captions stay at 23 px.
 
 ## Applying a scheme
 
