@@ -377,15 +377,17 @@ function buildReactosDesktop() {
 			copyFileSync(join(desktop, 'sounds', file), join(sounds, file));
 		}
 
-		// The Dusk dark smooth wallpaper's 1024 x 768 BMP, the SVG master it is rendered from and the hash lists
+		// The twenty wallpapers' 1024 x 768 BMPs (five palettes, dark and light, smooth and stepped), the SVG masters they are rendered
+		// from and the hash lists
 		const wallpapers = join(stage, 'wallpapers');
 		execFileSync('python3', ['-I', join(desktop, 'wallpapers', 'render.py'), wallpapers], {
 			stdio: 'ignore',
 		});
-		copyFileSync(
-			join(root, 'assets', 'wallpapers', 'afterglow-dusk-dark-smooth.svg'),
-			join(wallpapers, 'afterglow-dusk-dark-smooth.svg'),
-		);
+		for (const file of readdirSync(join(root, 'assets', 'wallpapers')).filter((name) =>
+			name.endsWith('.svg'),
+		)) {
+			copyFileSync(join(root, 'assets', 'wallpapers', file), join(wallpapers, file));
+		}
 		for (const file of ['SHA256SUMS', 'SHA256SUMS.masters']) {
 			copyFileSync(join(desktop, 'wallpapers', file), join(wallpapers, file));
 		}
