@@ -116,7 +116,7 @@ test(
 				);
 				assert.equal(ini['Control Panel\\Desktop'].WallpaperStyle, '10');
 				assert.equal(ini['Control Panel\\Desktop'].TileWallpaper, '0');
-				assert.equal(ini['Control Panel\\Cursors'].DefaultValue, 'Afterglow');
+				assert.equal(ini['Control Panel\\Cursors'].DefaultValue, 'Afterglow Default');
 			}
 		} finally {
 			rmSync(out, { recursive: true, force: true });
