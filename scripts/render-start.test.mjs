@@ -132,11 +132,33 @@ test(
 	},
 );
 
+test('each .bmp is its DIB behind a 14-byte file header with the recorded hash', needTools, () => {
+	const out = render();
+	try {
+		for (const [name, fileSize] of [
+			['start-orb', 2054],
+			['start-banner', 14968],
+		]) {
+			const dib = readFileSync(join(out, `${name}.dib`));
+			const bmp = readFileSync(join(out, `${name}.bmp`));
+			assert.equal(bmp.toString('latin1', 0, 2), 'BM');
+			assert.equal(bmp.length, fileSize, 'the size of the stock bitmap file');
+			assert.equal(bmp.readUInt32LE(2), bmp.length);
+			assert.equal(bmp.readUInt32LE(6), 0);
+			assert.equal(bmp.readUInt32LE(10), 54);
+			assert.ok(bmp.subarray(14).equals(dib), `${name}.bmp is not the DIB behind a file header`);
+			assert.equal(sha256(bmp), sums('SHA256SUMS')[`${name}.bmp`], `${name}.bmp drifted`);
+		}
+	} finally {
+		rmSync(out, { recursive: true, force: true });
+	}
+});
+
 test('rendering twice gives the same bytes', needTools, () => {
 	const first = render();
 	const second = render();
 	try {
-		for (const name of ['start-orb.dib', 'start-banner.dib']) {
+		for (const name of ['start-orb.dib', 'start-banner.dib', 'start-orb.bmp', 'start-banner.bmp']) {
 			assert.ok(readFileSync(join(first, name)).equals(readFileSync(join(second, name))), name);
 		}
 	} finally {

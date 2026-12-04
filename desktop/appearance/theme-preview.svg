@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Afterglow Appearance-page preview: a miniature Dusk desktop with one window, as the four stock previews show their styles
+
+(c) Copyright 2026 Liminal HQ, Scott Morris
+SPDX-License-Identifier: Apache-2.0 OR MIT
+
+Master at 4x (720 x 652) of the 180 x 163 bitmap that ReactOS Setup's Appearance page draws for a style. The picture is a Dusk sky
+desktop with one icon, a window (caption bar in the active title gradient, a menu strip, text lines and one gold button) and the
+taskbar with the Start orb. Nothing in it is text, so no font is needed; the lines stand for the words. It is fully opaque and has no
+magenta, as the stock previews have none. Every colour is an Afterglow desktop token (see desktop/schemes/dusk.reg and desktop/boot/palette.json).
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="652" viewBox="0 0 180 163">
+<title>Afterglow Appearance preview</title>
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="147" gradientUnits="userSpaceOnUse"><stop offset="0.0000" stop-color="#1f2554"/><stop offset="0.3000" stop-color="#2a3164"/><stop offset="0.5500" stop-color="#42396c"/><stop offset="0.8000" stop-color="#643f68"/><stop offset="1.0000" stop-color="#7a4562"/></linearGradient>
+<linearGradient id="caption" x1="38" y1="0" x2="168" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1f2554"/><stop offset="1" stop-color="#7a4562"/></linearGradient>
+<linearGradient id="task" x1="0" y1="147" x2="0" y2="163" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1f2554"/><stop offset="1" stop-color="#0a1230"/></linearGradient>
+<clipPath id="disc"><circle cx="10" cy="155" r="6.4"/></clipPath>
+</defs>
+<rect x="0" y="0" width="180" height="163" fill="url(#sky)"/>
+<g id="icon">
+<rect x="14" y="10" width="18" height="14" fill="#0a1230"/>
+<rect x="15" y="11" width="16" height="12" fill="#42396c"/>
+<rect x="16" y="12" width="14" height="9" fill="#ffd08e"/>
+<rect x="16" y="17" width="14" height="4" fill="#ffaa40"/>
+<rect x="20" y="24" width="6" height="2" fill="#0a1230"/>
+<rect x="17" y="26" width="12" height="2" fill="#0a1230"/>
+<rect x="12" y="31" width="22" height="2" fill="#eaf7ff"/>
+<rect x="15" y="35" width="16" height="2" fill="#eaf7ff"/>
+</g>
+<g id="window">
+<rect x="45" y="38" width="124" height="103" fill="#0a1230"/>
+<rect x="46" y="39" width="122" height="101" fill="#42396c"/>
+<rect x="47" y="40" width="120" height="99" fill="#14183a"/>
+<rect x="47" y="40" width="120" height="15" fill="url(#caption)"/>
+<rect x="51" y="43" width="9" height="9" fill="#ffaa40"/>
+<rect x="53" y="45" width="5" height="3" fill="#ffd08e"/>
+<rect x="64" y="46" width="34" height="3" fill="#ffffff"/>
+<rect x="134" y="43" width="9" height="9" fill="#2a3164"/>
+<rect x="144" y="43" width="9" height="9" fill="#2a3164"/>
+<rect x="154" y="43" width="9" height="9" fill="#a8323f"/>
+<rect x="136" y="49" width="5" height="1" fill="#ffffff"/>
+<rect x="146.5" y="45.5" width="4" height="4" fill="none" stroke="#ffffff" stroke-width="1"/>
+<rect x="156" y="45" width="1" height="1" fill="#ffffff"/>
+<rect x="157" y="46" width="1" height="1" fill="#ffffff"/>
+<rect x="158" y="47" width="1" height="1" fill="#ffffff"/>
+<rect x="159" y="48" width="1" height="1" fill="#ffffff"/>
+<rect x="160" y="49" width="1" height="1" fill="#ffffff"/>
+<rect x="160" y="45" width="1" height="1" fill="#ffffff"/>
+<rect x="159" y="46" width="1" height="1" fill="#ffffff"/>
+<rect x="157" y="48" width="1" height="1" fill="#ffffff"/>
+<rect x="156" y="49" width="1" height="1" fill="#ffffff"/>
+<rect x="47" y="55" width="120" height="9" fill="#1f2554"/>
+<rect x="52" y="58" width="12" height="3" fill="#eaf7ff"/>
+<rect x="70" y="58" width="12" height="3" fill="#eaf7ff"/>
+<rect x="88" y="58" width="14" height="3" fill="#eaf7ff"/>
+<rect x="47" y="64" width="120" height="1" fill="#42396c"/>
+<rect x="53" y="72" width="82" height="3" fill="#d8e2e9"/>
+<rect x="53" y="80" width="96" height="3" fill="#96877c"/>
+<rect x="53" y="88" width="70" height="3" fill="#96877c"/>
+<rect x="53" y="96" width="88" height="3" fill="#96877c"/>
+<rect x="53" y="104" width="58" height="3" fill="#96877c"/>
+<rect x="131" y="116" width="30" height="17" fill="#0a1230"/>
+<rect x="132" y="117" width="28" height="15" fill="#ffaa40"/>
+<rect x="132" y="117" width="28" height="1" fill="#ffd08e"/>
+<rect x="132" y="117" width="1" height="15" fill="#ffd08e"/>
+<rect x="132" y="131" width="28" height="1" fill="#c07a2c"/>
+<rect x="159" y="117" width="1" height="15" fill="#c07a2c"/>
+<rect x="139" y="123" width="14" height="3" fill="#0a1230"/>
+<rect x="53" y="123" width="32" height="3" fill="#523d6c"/>
+</g>
+<g id="taskbar">
+<rect x="0" y="147" width="180" height="16" fill="url(#task)"/>
+<rect x="0" y="147" width="180" height="1" fill="#42396c"/>
+<g clip-path="url(#disc)">
+<rect x="0" y="148" width="20" height="9" fill="#42396c"/>
+<rect x="0" y="157" width="20" height="6" fill="#090e2a"/>
+<circle cx="10" cy="157" r="3.4" fill="#ffaa40"/>
+</g>
+<circle cx="10" cy="155" r="6.4" fill="none" stroke="#0a1230" stroke-width="0.8"/>
+<rect x="22" y="150" width="52" height="11" fill="#2a3164"/>
+<rect x="22" y="150" width="52" height="1" fill="#523d6c"/>
+<rect x="25" y="153" width="7" height="5" fill="#ffaa40"/>
+<rect x="35" y="154" width="32" height="3" fill="#eaf7ff"/>
+<rect x="150" y="151" width="24" height="9" fill="#14183a"/>
+<rect x="154" y="154" width="16" height="3" fill="#96877c"/>
+</g>
+</svg>

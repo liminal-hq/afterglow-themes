@@ -5,7 +5,7 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 
 # Also checks the README pointer preview PNG and the SVG pointer masters against the generator, and draws the pointer set (desktop/pointers/gen-cursors.py, needs Pillow) and compares the 16 files with
-# desktop/pointers/SHA256SUMS. With USER32=PATH (a ReactOS 0.4.16 i386 user32.dll, your own copy), it also patches a scratch copy and
+# desktop/pointers/SHA256SUMS, also through the entry point desktop/pointers/render.py. With USER32=PATH (a ReactOS 0.4.16 i386 user32.dll, your own copy), it also patches a scratch copy and
 # checks the result against the patched hash in desktop/pointers/SHA256SUMS.user32.
 #
 # Also redraws the console colour preview from desktop/style/agconsole.py and compares it by pixels with docs/images/afterglow-console-palettes.png.
@@ -23,8 +23,11 @@
 # rsvg-convert and Pillow), compares the five BMPs with desktop/setup/SHA256SUMS, runs desktop/setup/test_setup.py and checks the docs preview
 # PNG by pixels.
 #
-# Also renders the Start orb and the Start menu banner (desktop/start/render.py, needs rsvg-convert and Pillow), compares the two DIBs with
+# Also renders the Start orb and the Start menu banner (desktop/start/render.py, needs rsvg-convert and Pillow), compares the two DIBs and the two BMPs with
 # desktop/start/SHA256SUMS and the SVG masters with desktop/start/SHA256SUMS.masters, and checks the docs preview PNG by pixels.
+#
+# Also renders the Appearance-page preview (desktop/appearance/render.py, needs rsvg-convert and Pillow), compares the BMP with
+# desktop/appearance/SHA256SUMS and the master and renderer with desktop/appearance/SHA256SUMS.masters, and checks the docs preview PNG by pixels.
 #
 # Builds desktop/style twice into scratch folders (the default build, with classic scroll bars, and the --scrollbars build with the
 # Afterglow ones), then compares afterglow.msstyles and afterglow-scrollbars.msstyles with desktop/SHA256SUMS
@@ -78,6 +81,21 @@ if (cd "$out/pointers" && sha256sum --check --quiet "$root/desktop/pointers/SHA2
 	echo "the 16 Afterglow pointers match desktop/pointers/SHA256SUMS"
 else
 	echo "the Afterglow pointers do not match desktop/pointers/SHA256SUMS"
+	status=1
+fi
+# The fork's art sync runs desktop/pointers/render.py (python3 -I render.py OUT_DIR): it must write the same 16 files, and the generator and
+# the entry point are hashed as they are.
+if (cd desktop/pointers && sha256sum --check --quiet SHA256SUMS.masters); then
+	echo "the pointer generator and renderer in desktop/pointers match desktop/pointers/SHA256SUMS.masters"
+else
+	echo "the pointer generator or renderer in desktop/pointers changed: if that is intended, run (cd desktop/pointers && sha256sum gen-cursors.py render.py > SHA256SUMS.masters)"
+	status=1
+fi
+python3 -I desktop/pointers/render.py "$out/pointers-render" >/dev/null
+if (cd "$out/pointers-render" && sha256sum --check --quiet "$root/desktop/pointers/SHA256SUMS"); then
+	echo "desktop/pointers/render.py writes the 16 pointers that desktop/pointers/SHA256SUMS records"
+else
+	echo "desktop/pointers/render.py does not write the pointers that desktop/pointers/SHA256SUMS records"
 	status=1
 fi
 python3 desktop/pointers/gen-cursors.py "$out/pointers-scratch" --svg "$out/pointers-svg" >/dev/null
@@ -143,7 +161,7 @@ else
 	echo "the logon preview docs/images/afterglow-logon-banner.png is out of date: copy afterglow-logon-preview.png from desktop/logon/render.py's output over it"
 	status=1
 fi
-# The Start orb and the Start menu banner: the SVG masters are hashed as they are, and the 25 x 20 orb and 21 x 233 banner DIBs are rendered fresh and hashed.
+# The Start orb and the Start menu banner: the SVG masters are hashed as they are, and the 25 x 20 orb and 21 x 233 banner DIBs and BMPs are rendered fresh and hashed.
 if (cd desktop/start && sha256sum --check --quiet SHA256SUMS.masters); then
 	echo "the Start masters in desktop/start match desktop/start/SHA256SUMS.masters"
 else
@@ -152,9 +170,9 @@ else
 fi
 python3 desktop/start/render.py "$out/start"
 if (cd "$out/start" && sha256sum --check --quiet "$root/desktop/start/SHA256SUMS"); then
-	echo "the Start orb and banner DIBs match desktop/start/SHA256SUMS"
+	echo "the Start orb and banner DIBs and BMPs match desktop/start/SHA256SUMS"
 else
-	echo "the Start orb or banner DIB does not match desktop/start/SHA256SUMS: a master or the renderer changed, so look at $out/start, then record the new hashes with (cd OUT_DIR && sha256sum start-banner.dib start-orb.dib > desktop/start/SHA256SUMS)"
+	echo "the Start orb or banner DIB or BMP does not match desktop/start/SHA256SUMS: a master or the renderer changed, so look at $out/start, then record the new hashes with (cd OUT_DIR && sha256sum start-banner.bmp start-banner.dib start-orb.bmp start-orb.dib > desktop/start/SHA256SUMS)"
 	status=1
 fi
 if python3 - "$out/start/afterglow-start-preview.png" docs/images/afterglow-start.png <<'PY'
@@ -167,6 +185,32 @@ then
 	echo "the Start preview docs/images/afterglow-start.png matches the renderer"
 else
 	echo "the Start preview docs/images/afterglow-start.png is out of date: copy afterglow-start-preview.png from desktop/start/render.py's output over it"
+	status=1
+fi
+# The Appearance-page preview: the master and renderer are hashed as they are, and the 180 x 163 BMP is rendered fresh and hashed.
+if (cd desktop/appearance && sha256sum --check --quiet SHA256SUMS.masters); then
+	echo "the Appearance masters in desktop/appearance match desktop/appearance/SHA256SUMS.masters"
+else
+	echo "an Appearance master in desktop/appearance changed: if that is intended, run (cd desktop/appearance && sha256sum theme-preview.svg render.py > SHA256SUMS.masters) and render the BMP again"
+	status=1
+fi
+python3 desktop/appearance/render.py "$out/appearance"
+if (cd "$out/appearance" && sha256sum --check --quiet "$root/desktop/appearance/SHA256SUMS"); then
+	echo "the Appearance preview BMP matches desktop/appearance/SHA256SUMS"
+else
+	echo "the Appearance preview BMP does not match desktop/appearance/SHA256SUMS: the master or the renderer changed, so look at $out/appearance, then record the new hash with (cd OUT_DIR && sha256sum afterglow-preview.bmp > desktop/appearance/SHA256SUMS)"
+	status=1
+fi
+if python3 - "$out/appearance/afterglow-appearance-preview.png" docs/images/afterglow-appearance.png <<'PY'
+import sys
+from PIL import Image, ImageChops
+fresh, committed = (Image.open(path).convert("RGB") for path in sys.argv[1:3])
+sys.exit(0 if fresh.size == committed.size and ImageChops.difference(fresh, committed).getbbox() is None else 1)
+PY
+then
+	echo "the Appearance preview docs/images/afterglow-appearance.png matches the renderer"
+else
+	echo "the Appearance preview docs/images/afterglow-appearance.png is out of date: copy afterglow-appearance-preview.png from desktop/appearance/render.py's output over it"
 	status=1
 fi
 if [ -n "${USER32:-}" ]; then
@@ -348,5 +392,5 @@ else
 	status=1
 fi
 
-[ "$status" -eq 0 ] && echo "Desktop style, pointers, logon, boot, Start, icon, dialog, Setup and card art are reproducible."
+[ "$status" -eq 0 ] && echo "Desktop style, pointers, logon, boot, Start, Appearance preview, icon, dialog, Setup and card art are reproducible."
 exit "$status"

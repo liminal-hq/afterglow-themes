@@ -58,6 +58,8 @@ python3 desktop/pointers/gen-cursors.py desktop/build/pointers                  
 python3 desktop/pointers/gen-cursors.py desktop/build/pointers --sheet sheet.png  # also a contact sheet on three backgrounds
 ```
 
+`python3 desktop/pointers/render.py OUT_DIR` is the entry point for tools that render art by folder (the ReactOS fork's art sync runs it as `python3 -I render.py OUT_DIR`): it runs the generator and writes the same 16 files. Its header lists which ReactOS `ocr_*.cur` resource each file replaces (the static `afterglow-busy.cur` and `afterglow-working.cur` take the `ocr_wait.cur` and `ocr_appstarting.cur` slots); `ocr_pen`, `ocr_icon`, `ocr_size`, `ocr_cdautostart` and `ocr_dragobject` have no Afterglow pointer. `desktop/pointers/SHA256SUMS.masters` hashes the generator and the entry point.
+
 The output is deterministic: `desktop/pointers/SHA256SUMS` records the hash of all 16 files and `bun run check:desktop` redraws them and compares. The hashes were recorded with Pillow 13.0.0; a different Pillow can resample differently, in which case regenerate the sums after looking at the contact sheet.
 
 ## The pointer scheme in the Mouse control panel

@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+# Render the Afterglow Appearance-page preview master to the exact bitmap ReactOS Setup loads, plus PNG previews for the docs.
+# Usage: render.py OUT_DIR
+#
+# theme-preview.svg (720 x 652) becomes afterglow-preview.bmp, 180 x 163: the picture syssetup.dll's Appearance page shows for a style
+# (the stock ones are thmclassic.bmp, thmlautus.bmp, thmlunar.bmp and thmmizu.bmp). It is a 24-bit uncompressed BMP, bottom-up, with
+# a zeroed pixel density and no colour profile, so the same master gives the same bytes. The master is four times the target, so
+# rsvg-convert draws it at 720 x 652 and a box filter averages every 4 x 4 block into one pixel. The page adds its bitmaps to an image
+# list with ImageList_AddMasked and RGB(255, 0, 255) as the key colour, so the render stops if any pixel is exactly that colour (the
+# stock previews have none): the picture is opaque. The PNGs are the bitmap at 2x and 4x, and afterglow-appearance-preview.png shows
+# the bitmap at 1x and 2x on the dialog face. Needs rsvg-convert and Pillow.
+#
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+import io
+import os
+import struct
+import subprocess
+import sys
+
+from PIL import Image
+
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__))
+SCALE = 4
+SIZE = (180, 163)
+MASTER = "theme-preview.svg"
+KEY = (255, 0, 255)
+FACE = (212, 208, 200)
+
+
+def rasterise(master, width, height):
+	"""The master at the given size as 8-bit RGB. Fails when any pixel is see-through: a BMP has nothing to blend it with."""
+	try:
+		result = subprocess.run(
+			["rsvg-convert", "--format", "png", "--width", str(width), "--height", str(height), os.path.join(HERE, master)],
+			check=True,
+			stdout=subprocess.PIPE,
+		)
+	except FileNotFoundError:
+		sys.exit("render.py: rsvg-convert is required (the librsvg2-bin package)")
+	image = Image.open(io.BytesIO(result.stdout)).convert("RGBA")
+	if image.getchannel("A").getextrema() != (255, 255):
+		sys.exit(f"render.py: {master} has transparent pixels, and this bitmap cannot")
+	return image.convert("RGB")
+
+
+def bmp24(image):
+	"""A 24-bit BI_RGB BMP, rows bottom-up and padded to four bytes, with a zeroed pixel density and no colour table."""
+	width, height = image.size
+	pad = b"\0" * (-width * 3 % 4)
+	pixels = image.tobytes()
+	rows = []
+	for y in range(height - 1, -1, -1):
+		row = pixels[y * width * 3 : (y + 1) * width * 3]
+		rows.append(b"".join(row[x : x + 3][::-1] for x in range(0, len(row), 3)) + pad)
+	data = b"".join(rows)
+	offset = 14 + 40
+	header = struct.pack("<2sIHHI", b"BM", offset + len(data), 0, 0, offset)
+	info = struct.pack("<IiiHHIIiiII", 40, width, height, 1, 24, 0, len(data), 0, 0, 0, 0)
+	return header + info + data
+
+
+def render(out_dir):
+	os.makedirs(out_dir, exist_ok=True)
+	big = rasterise(MASTER, SIZE[0] * SCALE, SIZE[1] * SCALE)
+	small = big.resize(SIZE, Image.BOX)
+	if any(colour == KEY for _, colour in small.getcolors(SIZE[0] * SIZE[1])):
+		sys.exit("render.py: the preview contains #ff00ff, which the Appearance page would key out")
+	with open(os.path.join(out_dir, "afterglow-preview.bmp"), "wb") as f:
+		f.write(bmp24(small))
+	small.resize((SIZE[0] * 2, SIZE[1] * 2), Image.NEAREST).save(os.path.join(out_dir, "afterglow-preview-2x.png"), optimize=False)
+	small.resize((SIZE[0] * 4, SIZE[1] * 4), Image.NEAREST).save(os.path.join(out_dir, "afterglow-preview-4x.png"), optimize=False)
+	pad = 12
+	sheet = Image.new("RGB", (pad * 3 + SIZE[0] * 3, pad * 2 + SIZE[1] * 2), FACE)
+	sheet.paste(small, (pad, pad))
+	sheet.paste(small.resize((SIZE[0] * 2, SIZE[1] * 2), Image.NEAREST), (pad * 2 + SIZE[0], pad))
+	sheet.save(os.path.join(out_dir, "afterglow-appearance-preview.png"), optimize=False)
+
+
+if __name__ == "__main__":
+	if len(sys.argv) != 2:
+		sys.exit("usage: render.py OUT_DIR")
+	render(sys.argv[1])

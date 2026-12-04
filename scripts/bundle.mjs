@@ -332,6 +332,19 @@ function buildReactosDesktop() {
 			copyFileSync(join(desktop, 'icons', file), join(icons, file));
 		}
 
+		// The Appearance-page preview: the SVG master, the 180 x 163 24-bit BMP rendered from it and the hash lists. The patch that adds
+		// it to syssetup.dll's Appearance page happens in the reactos-liminal build.
+		const appearance = join(stage, 'appearance');
+		execFileSync('python3', [join(desktop, 'appearance', 'render.py'), appearance], {
+			stdio: 'ignore',
+		});
+		for (const preview of readdirSync(appearance).filter((file) => file.endsWith('.png'))) {
+			rmSync(join(appearance, preview));
+		}
+		for (const file of ['theme-preview.svg', 'SHA256SUMS', 'SHA256SUMS.masters']) {
+			copyFileSync(join(desktop, 'appearance', file), join(appearance, file));
+		}
+
 		mkdirSync(join(stage, 'docs'));
 		// desktop/SHA256SUMS names the two builds for the check script; here they sit in folders
 		const styleSums = ['style', 'style-scrollbars'].map(
@@ -372,6 +385,10 @@ function buildReactosDesktop() {
 			join(root, 'docs', 'images', 'afterglow-cards.png'),
 			join(stage, 'docs', 'images', 'afterglow-cards.png'),
 		);
+		copyFileSync(
+			join(root, 'docs', 'images', 'afterglow-appearance.png'),
+			join(stage, 'docs', 'images', 'afterglow-appearance.png'),
+		);
 		for (const image of [
 			'afterglow-icons.png',
 			'afterglow-icons-contact.png',
@@ -399,6 +416,7 @@ function buildReactosDesktop() {
 			'reactos-desktop-dialogs.md',
 			'reactos-desktop-setup.md',
 			'reactos-desktop-cards.md',
+			'reactos-desktop-appearance.md',
 			'reactos-stock-art-survey.md',
 		]) {
 			const text = readFileSync(join(root, 'docs', doc), 'utf8').replaceAll(

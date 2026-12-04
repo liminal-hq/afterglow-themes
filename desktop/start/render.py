@@ -6,7 +6,9 @@
 # banner.svg (168 x 1864) becomes start-banner.dib, the 21 x 233 24-bit image that is bitmap 158. Both are resource-ready DIBs: a
 # BITMAPINFOHEADER and the bits, with no file header, rows bottom-up. The masters are eight times the target, so rsvg-convert draws
 # each at its own size and every 8 x 8 block is averaged into one pixel in integer arithmetic (for the orb, weighted by alpha so the
-# edge keeps its colour). The same masters give the same bytes. Needs rsvg-convert and Pillow.
+# edge keeps its colour). The same masters give the same bytes. Each DIB is also written as a .bmp (start-orb.bmp and
+# start-banner.bmp): the same bytes behind a 14-byte BITMAPFILEHEADER, which is the form an RC BITMAP statement and a tool that copies
+# files whole need. The DIBs stay as they were. Needs rsvg-convert and Pillow.
 #
 # explorer.exe draws bitmap 143 with ImageList_LoadImage(cx = 0), so each cell is 20 x 20 (the image height) and only columns 0 to 19
 # show, for every Start button state: the disc keeps a transparent margin of at least 1 px inside that square, and columns 20 to 24
@@ -128,6 +130,11 @@ def dib24(image, size_image):
 	return struct.pack("<IiiHHIIiiII", 40, width, height, 1, 24, 0, size_image, 0, 0, 0, 0) + bits
 
 
+def bmp_file(dib):
+	"""The same DIB behind a BITMAPFILEHEADER: "BM", the file size, two zero words and the offset of the bits (14 + 40)."""
+	return struct.pack("<2sIHHI", b"BM", 14 + len(dib), 0, 0, 14 + 40) + dib
+
+
 def preview(orb, banner):
 	"""The orb at 10x on the Start button's gold (as it sits in the button) beside the banner at 3x, on a dark stage."""
 	glass = Image.new("RGBA", ORB, GOLD + (255,))
@@ -147,10 +154,11 @@ def render(out_dir):
 	orb = reduce_straight(rasterise("orb.svg", ORB[0] * SCALE, ORB[1] * SCALE), *ORB)
 	check_orb(orb)
 	banner = reduce_opaque(rasterise("banner.svg", BANNER[0] * SCALE, BANNER[1] * SCALE), *BANNER)
-	with open(os.path.join(out_dir, "start-orb.dib"), "wb") as f:
-		f.write(dib32(orb))
-	with open(os.path.join(out_dir, "start-banner.dib"), "wb") as f:
-		f.write(dib24(banner, BANNER_SIZE_IMAGE))
+	for name, dib in (("start-orb", dib32(orb)), ("start-banner", dib24(banner, BANNER_SIZE_IMAGE))):
+		with open(os.path.join(out_dir, f"{name}.dib"), "wb") as f:
+			f.write(dib)
+		with open(os.path.join(out_dir, f"{name}.bmp"), "wb") as f:
+			f.write(bmp_file(dib))
 	orb.save(os.path.join(out_dir, "start-orb.png"), optimize=False)
 	banner.save(os.path.join(out_dir, "start-banner.png"), optimize=False)
 	preview(orb, banner).save(os.path.join(out_dir, "afterglow-start-preview.png"), optimize=False)

@@ -21,6 +21,7 @@ The generator for the Afterglow visual style for ReactOS 0.4.16: dusk captions, 
 | `logon/*.svg`, `logon/render.py`, `logon/SHA256SUMS`, `SHA256SUMS.masters`                                                               | The logon banner and bar masters, the renderer that makes the 413 × 72 and 413 × 5 BMPs, and the hashes of the masters and the BMPs                                                                                |
 | `boot/boot-logo.svg`, `boot/palette.json`, `boot/render.py`, `boot/SHA256SUMS`, `SHA256SUMS.masters`                                     | The boot logo master and its 16-colour palette, the renderer that makes the 414 × 366 bitmaps, and the hashes of the master and the bitmaps                                                                        |
 | `start/*.svg`, `start/render.py`, `start/SHA256SUMS`, `start/SHA256SUMS.masters`                                                         | The Start orb and menu banner masters, the renderer that makes the 25 × 20 and 21 × 233 DIBs, and the hashes of the masters and the DIBs                                                                           |
+| `appearance/theme-preview.svg`, `appearance/render.py`, `appearance/SHA256SUMS`, `appearance/SHA256SUMS.masters`                         | The Appearance-page preview master, the renderer that makes the 180 × 163 24-bit BMP, and the hashes of the master, the renderer and the BMP                                                                       |
 | `dialogs/gen_dialogs.py`, `dialogs/outline.py`, `dialogs/*.svg`, `dialogs/render.py`, `dialogs/SHA256SUMS`, `dialogs/SHA256SUMS.masters` | The About banner and the Shut Down and Log Off dialogs' background, mark and button strips: the generator (and its font outliner), the masters, the renderer that makes the 24-bit BMPs, and the hashes            |
 | `setup/gen_setup.py`, `setup/*.svg`, `setup/render.py`, `setup/test_setup.py`, `setup/SHA256SUMS`, `setup/SHA256SUMS.masters`            | The Setup watermark, the Setup header mark and the live first-page logo: the generator, the three masters, the renderer that makes the five bitmaps, the tests and the hashes                                      |
 | `cards/gen_cards.py`, `cards/*.svg`, `cards/faces/`, `cards/render.py`, `cards/SHA256SUMS`, `cards/SHA256SUMS.masters`                   | The card back, the empty-pile marks and the faces for `cards.dll`: the generators, the masters (with two review-only backs and two review-only face sets), the renderer that makes the 24-bit BMPs, and the hashes |
@@ -45,7 +46,7 @@ The default style draws classic Windows scroll bars; `--scrollbars` builds the A
 
 ## Pointers
 
-`pointers/gen-cursors.py` draws the 14 Afterglow mouse pointers at the standard size (generated, not in git; `pointers/SHA256SUMS` is the record), `pointers/afterglow-pointers.reg` adds the "Afterglow" scheme to Control Panel, Mouse, and `pointers/patch-user32.py` makes them the system pointers by patching a copy of ReactOS 0.4.16's `user32.dll` (ReactOS ignores pointer schemes). The tool never ships a patched binary. See `docs/reactos-desktop-pointers.md`.
+`pointers/gen-cursors.py` draws the 14 Afterglow mouse pointers at the standard size (generated, not in git; `pointers/SHA256SUMS` is the record), `pointers/render.py OUT_DIR` runs it for tools that render art by folder, `pointers/afterglow-pointers.reg` adds the "Afterglow" scheme to Control Panel, Mouse, and `pointers/patch-user32.py` makes them the system pointers by patching a copy of ReactOS 0.4.16's `user32.dll` (ReactOS ignores pointer schemes). The tool never ships a patched binary. See `docs/reactos-desktop-pointers.md`.
 
 ![The Afterglow pointers on a dark and on a cream background: enlarged four times, then at true size. In order: arrow, help, working, busy, crosshair, text, unavailable, vertical resize, horizontal resize, two diagonal resizes, move, up arrow, hand, then a second frame of working and of busy.](../docs/images/afterglow-pointers.png)
 
@@ -84,6 +85,12 @@ python3 desktop/icons/contact.py desktop/build/icons docs/images/afterglow-icons
 `start/orb.svg` and `start/banner.svg` are the vector masters of the Start button orb (bitmap 143) and the Start menu banner (bitmap 158) in `explorer.exe`, and `start/render.py` renders them to the resource-ready DIBs (needs `rsvg-convert` and Pillow). The orb keeps a margin inside the 20 × 20 square explorer shows. The patch into the explorer is not made here. See `docs/reactos-desktop-start.md`.
 
 ![The Afterglow Start orb and menu banner.](../docs/images/afterglow-start.png)
+
+## Appearance-page preview
+
+`appearance/theme-preview.svg` is the vector master of the picture the Setup Appearance page shows for the Afterglow style (180 × 163, in the place of the stock `thm*.bmp` previews), and `appearance/render.py` renders it to a 24-bit BMP (needs `rsvg-convert` and Pillow). See `docs/reactos-desktop-appearance.md`.
+
+![The Afterglow Appearance preview at 1x and 2x.](../docs/images/afterglow-appearance.png)
 
 ## SVG masters
 
