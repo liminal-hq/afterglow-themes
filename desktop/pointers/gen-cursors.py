@@ -275,12 +275,11 @@ def ibeam_spec():
 
 
 def unavailable_spec():
-	# A ring and a slash with a clear gap between them (about 1.5 px of clear space once both edges are drawn), so the slash never merges into
-	# the ring in the white set. The hot spot is the middle.
-	placement = (0.9, 16, 16, 13, 13)  # 23 x 23, hot spot in the middle
-	slash = toward(16, 16, -45, [(-6.8, -1.7), (6.8, -1.7), (6.8, 1.7), (-6.8, 1.7)])
-	body = [("ring", 16, 16, 12.5, 2.4), slash]
-	return spec(placement, body, (13, 13), rim=PAL["edge"], fill=PAL["danger"], highlight=False, halo_cut=layer(placement, [("circle", 16, 16, 9.5)], grow=-0.5))
+	placement = (0.75, 16, 16, 12.5, 12.5)  # 20 x 20, hot spot in the middle
+	body = [("ring", 16, 16, 11, 3.4), [(8.6, 21.3), (21.3, 8.6), (23.4, 10.7), (10.7, 23.4)]]  # the ring and the slash
+	return spec(placement, body, (12, 12), rim=PAL["edge"], fill=PAL["danger"], highlight=False, halo_cut=layer(placement, [("circle", 16, 16, 9.3)], grow=-0.5))
+
+
 def double_arrow_spec(angle):
 	"""A two-headed arrow along the x axis, rotated by angle degrees about the centre."""
 	points = [(3, 16), (9, 9.5), (9, 14), (23, 14), (23, 9.5), (29, 16), (23, 22.5), (23, 18), (9, 18), (9, 22.5)]
