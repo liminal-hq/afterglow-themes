@@ -132,6 +132,10 @@ jobs:
       - name: Test the Start renderer
         id: start
         run: node --test scripts/render-start.test.mjs
+      # The Appearance preview renderer tests skip in the plain unit test run, which has no rsvg-convert; here they run for real.
+      - name: Test the Appearance preview renderer
+        id: appearance
+        run: node --test scripts/render-appearance.test.mjs
       # The icon renderer tests skip in the plain unit test run, which has no rsvg-convert; here they run for real.
       - name: Test the icon renderer
         id: icons
@@ -155,6 +159,7 @@ jobs:
             echo "- Logon renderer tests: \`${{ steps.logon.outcome }}\`"
             echo "- Boot renderer tests: \`${{ steps.boot.outcome }}\`"
             echo "- Start renderer tests: \`${{ steps.start.outcome }}\`"
+            echo "- Appearance preview renderer tests: \`${{ steps.appearance.outcome }}\`"
             echo "- Icon renderer tests: \`${{ steps.icons.outcome }}\`"
             echo "- Dialog renderer tests: \`${{ steps.dialogs.outcome }}\`"
             echo "- Card renderer tests: \`${{ steps.cards.outcome }}\`"

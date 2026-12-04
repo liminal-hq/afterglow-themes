@@ -26,6 +26,9 @@
 # Also renders the Start orb and the Start menu banner (desktop/start/render.py, needs rsvg-convert and Pillow), compares the two DIBs with
 # desktop/start/SHA256SUMS and the SVG masters with desktop/start/SHA256SUMS.masters, and checks the docs preview PNG by pixels.
 #
+# Also renders the Appearance-page preview (desktop/appearance/render.py, needs rsvg-convert and Pillow), compares the BMP with
+# desktop/appearance/SHA256SUMS and the master and renderer with desktop/appearance/SHA256SUMS.masters, and checks the docs preview PNG by pixels.
+#
 # Builds desktop/style twice into scratch folders (the default build, with classic scroll bars, and the --scrollbars build with the
 # Afterglow ones), then compares afterglow.msstyles and afterglow-scrollbars.msstyles with desktop/SHA256SUMS
 # (the build is reproducible: same sources, same bytes) and each generated .reg file with the one
@@ -167,6 +170,32 @@ then
 	echo "the Start preview docs/images/afterglow-start.png matches the renderer"
 else
 	echo "the Start preview docs/images/afterglow-start.png is out of date: copy afterglow-start-preview.png from desktop/start/render.py's output over it"
+	status=1
+fi
+# The Appearance-page preview: the master and renderer are hashed as they are, and the 180 x 163 BMP is rendered fresh and hashed.
+if (cd desktop/appearance && sha256sum --check --quiet SHA256SUMS.masters); then
+	echo "the Appearance masters in desktop/appearance match desktop/appearance/SHA256SUMS.masters"
+else
+	echo "an Appearance master in desktop/appearance changed: if that is intended, run (cd desktop/appearance && sha256sum theme-preview.svg render.py > SHA256SUMS.masters) and render the BMP again"
+	status=1
+fi
+python3 desktop/appearance/render.py "$out/appearance"
+if (cd "$out/appearance" && sha256sum --check --quiet "$root/desktop/appearance/SHA256SUMS"); then
+	echo "the Appearance preview BMP matches desktop/appearance/SHA256SUMS"
+else
+	echo "the Appearance preview BMP does not match desktop/appearance/SHA256SUMS: the master or the renderer changed, so look at $out/appearance, then record the new hash with (cd OUT_DIR && sha256sum afterglow-preview.bmp > desktop/appearance/SHA256SUMS)"
+	status=1
+fi
+if python3 - "$out/appearance/afterglow-appearance-preview.png" docs/images/afterglow-appearance.png <<'PY'
+import sys
+from PIL import Image, ImageChops
+fresh, committed = (Image.open(path).convert("RGB") for path in sys.argv[1:3])
+sys.exit(0 if fresh.size == committed.size and ImageChops.difference(fresh, committed).getbbox() is None else 1)
+PY
+then
+	echo "the Appearance preview docs/images/afterglow-appearance.png matches the renderer"
+else
+	echo "the Appearance preview docs/images/afterglow-appearance.png is out of date: copy afterglow-appearance-preview.png from desktop/appearance/render.py's output over it"
 	status=1
 fi
 if [ -n "${USER32:-}" ]; then
@@ -348,5 +377,5 @@ else
 	status=1
 fi
 
-[ "$status" -eq 0 ] && echo "Desktop style, pointers, logon, boot, Start, icon, dialog, Setup and card art are reproducible."
+[ "$status" -eq 0 ] && echo "Desktop style, pointers, logon, boot, Start, Appearance preview, icon, dialog, Setup and card art are reproducible."
 exit "$status"
