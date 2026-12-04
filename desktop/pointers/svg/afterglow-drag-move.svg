@@ -36,24 +36,20 @@
 		<path d="M2.5 2.5L2.5 16.9L5.884 13.804L8.332 19.564L10.78 18.556L8.404 12.94L12.94 12.94Z" fill="#1f2554"/>
 	</g>
 	<rect id="highlight" width="32" height="32" fill="#585e96" opacity="0.9" mask="url(#upper-left)"/>
-	<rect x="12.7" y="14.7" width="5" height="3.2" rx="1.2" fill="#0a0c1a"/>
-	<rect x="12.7" y="26.6" width="5" height="3.2" rx="1.2" fill="#0a0c1a"/>
-	<rect x="18.3" y="14.7" width="5" height="3.2" rx="1.2" fill="#0a0c1a"/>
-	<rect x="18.3" y="26.6" width="5" height="3.2" rx="1.2" fill="#0a0c1a"/>
-	<rect x="23.9" y="14.7" width="4.9" height="3.2" rx="1.2" fill="#0a0c1a"/>
-	<rect x="23.9" y="26.6" width="4.9" height="3.2" rx="1.2" fill="#0a0c1a"/>
-	<rect x="12.7" y="20.3" width="3.2" height="5" rx="1.2" fill="#0a0c1a"/>
-	<rect x="25.6" y="20.3" width="3.2" height="5" rx="1.2" fill="#0a0c1a"/>
-	<rect x="12.7" y="25.9" width="3.2" height="2.3" rx="1.2" fill="#0a0c1a"/>
-	<rect x="25.6" y="25.9" width="3.2" height="2.3" rx="1.2" fill="#0a0c1a"/>
-	<rect x="13.5" y="15.5" width="3.4" height="1.6" rx="0.4" fill="#ffaa40"/>
-	<rect x="13.5" y="27.4" width="3.4" height="1.6" rx="0.4" fill="#ffaa40"/>
-	<rect x="19.1" y="15.5" width="3.4" height="1.6" rx="0.4" fill="#ffaa40"/>
-	<rect x="19.1" y="27.4" width="3.4" height="1.6" rx="0.4" fill="#ffaa40"/>
-	<rect x="24.7" y="15.5" width="3.3" height="1.6" rx="0.4" fill="#ffaa40"/>
-	<rect x="24.7" y="27.4" width="3.3" height="1.6" rx="0.4" fill="#ffaa40"/>
-	<rect x="13.5" y="21.1" width="1.6" height="3.4" rx="0.4" fill="#ffaa40"/>
-	<rect x="26.4" y="21.1" width="1.6" height="3.4" rx="0.4" fill="#ffaa40"/>
-	<rect x="13.5" y="26.7" width="1.6" height="0.7" rx="0.4" fill="#ffaa40"/>
-	<rect x="26.4" y="26.7" width="1.6" height="0.7" rx="0.4" fill="#ffaa40"/>
+	<rect x="12.5" y="14.5" width="7" height="4" rx="0.8" fill="#0a0c1a"/>
+	<rect x="12.5" y="14.5" width="4" height="7" rx="0.8" fill="#0a0c1a"/>
+	<rect x="23.5" y="14.5" width="7" height="4" rx="0.8" fill="#0a0c1a"/>
+	<rect x="26.5" y="14.5" width="4" height="7" rx="0.8" fill="#0a0c1a"/>
+	<rect x="12.5" y="26.5" width="7" height="4" rx="0.8" fill="#0a0c1a"/>
+	<rect x="12.5" y="23.5" width="4" height="7" rx="0.8" fill="#0a0c1a"/>
+	<rect x="23.5" y="26.5" width="7" height="4" rx="0.8" fill="#0a0c1a"/>
+	<rect x="26.5" y="23.5" width="4" height="7" rx="0.8" fill="#0a0c1a"/>
+	<rect x="13" y="15" width="6" height="3" rx="0.3" fill="#ffaa40"/>
+	<rect x="13" y="15" width="3" height="6" rx="0.3" fill="#ffaa40"/>
+	<rect x="24" y="15" width="6" height="3" rx="0.3" fill="#ffaa40"/>
+	<rect x="27" y="15" width="3" height="6" rx="0.3" fill="#ffaa40"/>
+	<rect x="13" y="27" width="6" height="3" rx="0.3" fill="#ffaa40"/>
+	<rect x="13" y="24" width="3" height="6" rx="0.3" fill="#ffaa40"/>
+	<rect x="24" y="27" width="6" height="3" rx="0.3" fill="#ffaa40"/>
+	<rect x="27" y="24" width="3" height="6" rx="0.3" fill="#ffaa40"/>
 </svg>

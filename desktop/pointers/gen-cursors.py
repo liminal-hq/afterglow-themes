@@ -380,10 +380,15 @@ def dashed_box(left, top, right, bottom, dash=3.4, gap=2.2, width=1.6):
 
 
 def drag_move_spec():
-	bars = dashed_box(13.5, 15.5, 28, 29)
-	return spec(ARROW_PLACEMENT, [ARROW], (2, 2), extras=[layer(IDENTITY, bars, PAL["edge"], grow=0.8), layer(IDENTITY, bars, PAL["mark"])])
-
-
+	# The box of a move as four corner brackets, all on whole pixels so the edges are clean, with clear space between them.
+	left, top, right, bottom, thick, arm = 13, 15, 30, 30, 3, 6
+	bars = [
+		("rrect", left, top, left + arm, top + thick, 0.3), ("rrect", left, top, left + thick, top + arm, 0.3),
+		("rrect", right - arm, top, right, top + thick, 0.3), ("rrect", right - thick, top, right, top + arm, 0.3),
+		("rrect", left, bottom - thick, left + arm, bottom, 0.3), ("rrect", left, bottom - arm, left + thick, bottom, 0.3),
+		("rrect", right - arm, bottom - thick, right, bottom, 0.3), ("rrect", right - thick, bottom - arm, right, bottom, 0.3),
+	]
+	return spec(ARROW_PLACEMENT, [ARROW], (2, 2), extras=[layer(IDENTITY, bars, PAL["edge"], grow=0.5), layer(IDENTITY, bars, PAL["mark"])])
 def drag_copy_spec():
 	plus = [("line", [(20.5, 19), (20.5, 25)], 1.7), ("line", [(17.5, 22), (23.5, 22)], 1.7)]
 	return spec(ARROW_PLACEMENT, [ARROW], (2, 2), extras=framed_box(13, 15, 28, 29) + [badge(plus)])
