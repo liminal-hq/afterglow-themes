@@ -423,11 +423,18 @@ def paint_pencil_spec():
 
 
 def paint_airbrush_spec():
-	nozzle = toward(8.0, 24.0, -45, [(0, 0), (4.5, -1.7), (7.5, -1.7), (7.5, -3.6), (19, -3.6), (19, 3.6), (7.5, 3.6), (7.5, 1.7), (4.5, 1.7)])
-	spray = [("circle", 4.2, 26.8, 1.0), ("circle", 2.8, 23.2, 1.0), ("circle", 6.8, 28.6, 1.0), ("circle", 3.0, 28.8, 0.8)]
-	return spec(IDENTITY, [nozzle] + spray, (4, 27), highlight=False)
-
-
+	# A spray can with its nozzle and a fan of dots spreading from the nozzle toward the lower left, each dot clear of the others. The hot
+	# spot is the middle of the spray, where the paint lands.
+	origin = (16.0, 16.0)
+	can = toward(origin[0], origin[1], -45, [(3.6, -3.5), (14.0, -3.5), (14.0, 3.5), (3.6, 3.5)])
+	nozzle = toward(origin[0], origin[1], -45, [(0.8, -1.1), (3.8, -1.8), (3.8, 1.8), (0.8, 1.1)])
+	button = toward(origin[0], origin[1], -45, [(11.8, -4.5), (14.0, -4.5), (14.0, 4.5), (11.8, 4.5)])
+	dots = []
+	for distance, offsets in ((5.2, (0,)), (10.0, (-1, 1)), (15.0, (-1.5, 0, 1.5))):
+		for offset in offsets:
+			angle = math.radians(135 + offset * 14)
+			dots.append(("circle", origin[0] + distance * math.cos(angle), origin[1] + distance * math.sin(angle), 0.8))
+	return spec(IDENTITY, [can, nozzle, button] + dots, (7, 25), highlight=False)
 def paint_fill_spec():
 	# A paint bucket tipped to pour: the bucket with a bail handle arching over it, a stream from the lip and a drop landing at the hot spot
 	# (the drop's foot, where the paint goes).
