@@ -58,17 +58,17 @@ function pixels4(bmp) {
 }
 
 // The palette indices an RLE4 BMP draws, top row first, from encoded runs and the escapes the encoder can emit
-function pixelsRle4(bmp) {
+function pixelsRle4(bmp, width = WIDTH, height = HEIGHT) {
 	const bits = bmp.subarray(bmp.readUInt32LE(10));
-	const rows = Array.from({ length: HEIGHT }, () => new Array(WIDTH).fill(0));
+	const rows = Array.from({ length: height }, () => new Array(width).fill(0));
 	let x = 0;
-	let y = HEIGHT - 1;
+	let y = height - 1;
 	for (let i = 0; i < bits.length;) {
 		const [count, value] = [bits[i], bits[i + 1]];
 		i += 2;
 		if (count) {
 			for (let k = 0; k < count; k++, x++) {
-				if (x < WIDTH && y >= 0) rows[y][x] = k % 2 === 0 ? value >> 4 : value & 15;
+				if (x < width && y >= 0) rows[y][x] = k % 2 === 0 ? value >> 4 : value & 15;
 			}
 		} else if (value === 0) {
 			[x, y] = [0, y - 1];
@@ -83,7 +83,12 @@ function pixelsRle4(bmp) {
 
 test('the master and palette match their recorded hashes', () => {
 	const recorded = sums('SHA256SUMS.masters');
-	assert.deepEqual(Object.keys(recorded).sort(), ['boot-logo.svg', 'palette.json']);
+	assert.deepEqual(Object.keys(recorded).sort(), [
+		'boot-logo.svg',
+		'copyright.svg',
+		'gen_copyright.py',
+		'palette.json',
+	]);
 	for (const [name, hash] of Object.entries(recorded)) {
 		assert.equal(sha256(readFileSync(join(boot, name))), hash, `${name} changed`);
 	}
@@ -264,3 +269,48 @@ test('the previews are the 1x and 2x sizes and the report names the slot', needT
 		rmSync(out, { recursive: true, force: true });
 	}
 });
+
+test('the copyright master is four times its 153 x 26 bitmap, with a licence header, outlined text and palette fills', () => {
+	const svg = readFileSync(join(boot, 'copyright.svg'), 'utf8');
+	assert.match(svg, /SPDX-License-Identifier: Apache-2\.0 OR MIT/);
+	assert.match(svg, /\(c\) Copyright 2026 Liminal HQ, Scott Morris/);
+	assert.ok(svg.includes('width="612" height="104" viewBox="0 0 612 104"'));
+	assert.ok(!/<text[\s>]|<script|<image/i.test(svg), 'shapes only');
+	assert.ok(!/rights reserved/i.test(svg), 'the line names no licence terms');
+	const fills = new Set([...svg.matchAll(/fill="(#[0-9a-f]{6})"/g)].map((m) => m[1]));
+	assert.deepEqual([...fills].sort(), [palette.entries[0].rgb, palette.entries[15].rgb].sort());
+});
+
+test(
+	"Afterglow's copyright bitmap is 153 x 26, 4-bit RLE4 in the logo's palette, uses indices 0 and 15 only and has the recorded hash",
+	needTools,
+	() => {
+		const [first, second] = [render(), render()];
+		try {
+			const rle = readFileSync(join(first, 'afterglow-copyright-rle4.bmp'));
+			assert.equal(rle.toString('latin1', 0, 2), 'BM');
+			assert.equal(rle.readInt32LE(18), 153);
+			assert.equal(rle.readInt32LE(22), 26, 'positive height: rows are bottom-up');
+			assert.equal(rle.readUInt16LE(28), 4);
+			assert.equal(rle.readUInt32LE(30), 2, 'BI_RLE4');
+			assert.equal(rle.readUInt32LE(46), 16);
+			const logo = readFileSync(join(first, 'afterglow-logo-rle4.bmp'));
+			assert.equal(rle.subarray(54, 118).compare(logo, 54, 118), 0, "the logo's palette");
+			assert.deepEqual([rle[rle.length - 2], rle[rle.length - 1]], [0, 1]);
+			const used = new Set(pixelsRle4(rle, 153, 26).flat());
+			assert.deepEqual(
+				[...used].sort((a, b) => a - b),
+				[0, 15],
+			);
+			assert.deepEqual(rle, readFileSync(join(second, 'afterglow-copyright-rle4.bmp')));
+			assert.equal(sha256(rle), sums('SHA256SUMS')['afterglow-copyright-rle4.bmp']);
+			// the mirrored place: right edge 22 px in, bottom edge 20 px up, clear of the logo, the bottom-left copyright and the rotating line
+			const report = readFileSync(join(first, 'afterglow-copyright-report.txt'), 'utf8');
+			assert.match(report, /drawn at x 465, y 434 /);
+			assert.ok(465 > 22 + 185 && 434 > 23 + 366 && 434 + 26 < 474);
+		} finally {
+			rmSync(first, { recursive: true, force: true });
+			rmSync(second, { recursive: true, force: true });
+		}
+	},
+);
