@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Afterglow Setup header mark: a half sun over dusk arcs in a rounded tile
+
+(c) Copyright 2026 Liminal HQ, Scott Morris
+SPDX-License-Identifier: Apache-2.0 OR MIT
+
+Master at 4x (196 x 196) of a 49 x 49 bitmap: the artwork is drawn in bitmap pixels inside one scale(4) group.
+Setup header mark: syssetup.dll and reactos.exe bitmap 101 (IDB_HEADER), 49 x 49. The ground is white to the edges so it melts into the
+wizard's header band, and there is a 2 px white margin on every side.
+Original Liminal HQ art, drawn from the brief; no ReactOS bitmap, logo or wordmark was copied or traced. "ReactOS" appears only as
+descriptive text. The wordmark is outlined from DejaVu Sans ExtraLight and the small type from DejaVu Sans (Bitstream Vera / DejaVu
+font licence, which allows embedding outlines), so no font is needed to render it. Colours are the Afterglow palette (Dusk scheme).
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="196" height="196" viewBox="0 0 196 196">
+<title>Afterglow Setup header mark: a half sun over dusk arcs in a rounded tile</title>
+<defs>
+<linearGradient id="sky" x1="0" y1="2.5" x2="0" y2="46.5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#090e2a"/><stop offset="0.5" stop-color="#2a3164"/><stop offset="1" stop-color="#643f68"/></linearGradient>
+<clipPath id="tile"><rect x="2.5" y="2.5" width="44" height="44" rx="8"/></clipPath>
+<clipPath id="above"><rect x="0" y="0" width="49" height="32"/></clipPath>
+</defs>
+<g transform="scale(4)">
+<rect x="0" y="0" width="49" height="49" fill="#ffffff"/>
+<g clip-path="url(#tile)">
+<rect x="2.5" y="2.5" width="44" height="44" fill="url(#sky)"/>
+<g clip-path="url(#above)"><circle cx="24.5" cy="31" r="17" fill="none" stroke="#35366a" stroke-width="2"/><circle cx="24.5" cy="31" r="13" fill="none" stroke="#523d6c" stroke-width="2"/><circle cx="24.5" cy="31" r="9" fill="#ffaa40"/></g>
+<rect x="2.5" y="32" width="44" height="14.5" fill="#050507"/>
+<rect x="2.5" y="31" width="44" height="1" fill="#ffd08e"/>
+</g>
+</g>
+</svg>
