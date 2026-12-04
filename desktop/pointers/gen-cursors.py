@@ -446,11 +446,14 @@ def paint_fill_spec():
 	surface = tilt([(centre[0] - wide + 2.0, top + 3.0), (centre[0] + wide - 2.0, top + 3.0)])
 	return spec(IDENTITY, [bucket, ("line", bail, 1.6), stream] + drop, (5, 27), highlight=False, extras=[layer(IDENTITY, [("line", surface, 1.0)], PAL["dot"])])
 def paint_picker_spec():
-	tube = pencil(3.5, 28.5, -45, length=15.0, half=1.7, cone=4.0)
-	bulb_x, bulb_y = 3.5 + 16.0 * math.cos(math.radians(-45)), 28.5 + 16.0 * math.sin(math.radians(-45))
-	return spec(IDENTITY, [tube, ("circle", bulb_x, bulb_y, 4.0)], (3, 28), highlight=False)
-
-
+	# An eyedropper: a glass tube that tapers to the tip, a collar and a rubber bulb, along a 45 degree diagonal. The hot spot is the tip.
+	tip = (3.5, 28.5)
+	tube = toward(tip[0], tip[1], -45, [(0, 0), (2.2, -0.6), (14.0, -2.0), (14.0, 2.0), (2.2, 0.6)])
+	collar = toward(tip[0], tip[1], -45, [(13.4, -3.6), (16.6, -3.6), (16.6, 3.6), (13.4, 3.6)])
+	bulb = toward(tip[0], tip[1], -45, [(16.2, -2.6), (21.0, -4.0), (24.5, -4.0), (24.5, 4.0), (21.0, 4.0), (16.2, 2.6)])
+	end = toward(tip[0], tip[1], -45, [(24.5, 0)])[0]
+	band = toward(tip[0], tip[1], -45, [(15.0, -3.3), (15.0, 3.3)])
+	return spec(IDENTITY, [tube, collar, bulb, ("circle", end[0], end[1], 4.0)], (3, 28), highlight=False, extras=[layer(IDENTITY, [("line", band, 1.0)], PAL["dot"])])
 def zoom_spec():
 	# A magnifying glass: a round lens ring, clear inside with a glint on its upper left, and a thick handle at 45 degrees down and to
 	# the right, with a collar where it meets the ring. The hot spot is the lens centre, as in Windows' Paint.
