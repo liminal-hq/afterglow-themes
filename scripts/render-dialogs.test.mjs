@@ -162,3 +162,32 @@ test(
 		}
 	},
 );
+
+test(
+	"the About banner carries ReactOS's copyright line at the left and Afterglow's own at the right of the dark band",
+	needTools,
+	() => {
+		const out = render();
+		try {
+			const bytes = readFileSync(join(out, 'about-banner.bmp'));
+			const stride = Math.ceil((413 * 3) / 4) * 4;
+			// the number of light pixels (a type pixel on the near-black band) in the band's rows, between two columns
+			const light = (from, to) => {
+				let count = 0;
+				for (let y = 60; y < 72; y++) {
+					for (let x = from; x < to; x++) {
+						const at = 54 + (71 - y) * stride + x * 3;
+						if (bytes[at] + bytes[at + 1] + bytes[at + 2] > 300) count++;
+					}
+				}
+				return count;
+			};
+			assert.ok(light(20, 240) > 200, "ReactOS's line is at the left");
+			assert.ok(light(255, 405) > 120, "Afterglow's line is at the right");
+			assert.equal(light(240, 250), 0, 'a gap separates the two lines');
+			assert.equal(light(405, 413), 0, 'the right margin is clear');
+		} finally {
+			rmSync(out, { recursive: true, force: true });
+		}
+	},
+);
