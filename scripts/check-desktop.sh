@@ -10,6 +10,8 @@
 #
 # Also redraws the console colour preview from desktop/style/agconsole.py and compares it by pixels with docs/images/afterglow-console-palettes.png.
 #
+# Also synthesizes the sound scheme (desktop/sounds/render.py) and compares the 16 WAV files and the registry file with desktop/sounds/SHA256SUMS.
+#
 # Also renders the Dusk dark smooth wallpaper BMP (desktop/wallpapers/render.py) and compares it with desktop/wallpapers/SHA256SUMS.
 #
 # Also renders the logon banner and bar (desktop/logon/render.py, needs rsvg-convert and Pillow), compares the two BMPs with
@@ -87,6 +89,21 @@ if (cd "$out/style" && sha256sum --check --quiet "$root/desktop/style/SHA256SUMS
 	echo "desktop/style/render.py matches desktop/style/SHA256SUMS and the style sources match SHA256SUMS.masters"
 else
 	echo "desktop/style/render.py or a style source does not match desktop/style/SHA256SUMS or SHA256SUMS.masters: if that is intended, run (cd desktop/style && sha256sum agart.py agconsole.py agdraw.py build.sh gen.py ini/normal.ini ini/scroll-classic.ini render.py > SHA256SUMS.masters), render the styles again and record both in desktop/style/SHA256SUMS and desktop/SHA256SUMS"
+	status=1
+fi
+
+# The sound scheme (desktop/sounds/render.py, standard library only): the script by hash, the 16 WAV files and the registry file by hash
+if (cd desktop/sounds && sha256sum --check --quiet SHA256SUMS.masters); then
+	echo "the sound synthesizer matches desktop/sounds/SHA256SUMS.masters"
+else
+	echo "desktop/sounds/render.py changed: if that is intended, run (cd desktop/sounds && sha256sum render.py > SHA256SUMS.masters) and render the sounds again"
+	status=1
+fi
+python3 -I desktop/sounds/render.py "$out/sounds" >/dev/null
+if (cd "$out/sounds" && sha256sum --check --quiet "$root/desktop/sounds/SHA256SUMS"); then
+	echo "the 16 sounds and the scheme registry file match desktop/sounds/SHA256SUMS"
+else
+	echo "a sound or the scheme registry file does not match desktop/sounds/SHA256SUMS: the synthesizer changed, so listen to $out/sounds, then record the new hashes"
 	status=1
 fi
 
