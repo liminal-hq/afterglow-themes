@@ -12,7 +12,7 @@
 #
 # Also synthesizes the sound scheme (desktop/sounds/render.py) and compares the 16 WAV files and the registry file with desktop/sounds/SHA256SUMS.
 #
-# Also renders the Dusk dark smooth wallpaper BMP (desktop/wallpapers/render.py) and compares it with desktop/wallpapers/SHA256SUMS.
+# Also renders the twenty wallpaper BMPs (desktop/wallpapers/render.py) and compares them with desktop/wallpapers/SHA256SUMS.
 #
 # Also renders the logon banner and bar (desktop/logon/render.py, needs rsvg-convert and Pillow), compares the two BMPs with
 # desktop/logon/SHA256SUMS and the SVG masters with desktop/logon/SHA256SUMS.masters, and checks the docs preview PNG by pixels.
@@ -110,18 +110,18 @@ else
 	status=1
 fi
 
-# The Dusk dark smooth wallpaper BMP (desktop/wallpapers/render.py, needs rsvg-convert, Pillow and numpy): the SVG master and the script by hash, the BMP by hash
+# The twenty wallpaper BMPs (desktop/wallpapers/render.py, needs rsvg-convert, Pillow and numpy): the SVG masters and the script by hash, the BMPs by hash
 if (cd desktop/wallpapers && sha256sum --check --quiet SHA256SUMS.masters); then
-	echo "the wallpaper master and renderer match desktop/wallpapers/SHA256SUMS.masters"
+	echo "the wallpaper masters and renderer match desktop/wallpapers/SHA256SUMS.masters"
 else
-	echo "the Dusk wallpaper master or desktop/wallpapers/render.py changed: if that is intended, run (cd desktop/wallpapers && sha256sum ../../assets/wallpapers/afterglow-dusk-dark-smooth.svg render.py > SHA256SUMS.masters) and render the BMP again"
+	echo "a wallpaper master or desktop/wallpapers/render.py changed: if that is intended, run (cd desktop/wallpapers && sha256sum ../../assets/wallpapers/afterglow-*.svg render.py > SHA256SUMS.masters) and render the BMP again"
 	status=1
 fi
 python3 -I desktop/wallpapers/render.py "$out/wallpapers" >/dev/null
 if (cd "$out/wallpapers" && sha256sum --check --quiet "$root/desktop/wallpapers/SHA256SUMS"); then
-	echo "the Dusk wallpaper BMP matches desktop/wallpapers/SHA256SUMS"
+	echo "the twenty wallpaper BMPs match desktop/wallpapers/SHA256SUMS"
 else
-	echo "the Dusk wallpaper BMP does not match desktop/wallpapers/SHA256SUMS: the master or the renderer changed, so look at $out/wallpapers, then record the new hash"
+	echo "the wallpaper BMPs do not match desktop/wallpapers/SHA256SUMS: a master or the renderer changed, so look at $out/wallpapers, then record the new hashes"
 	status=1
 fi
 
