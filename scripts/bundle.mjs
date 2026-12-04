@@ -245,11 +245,17 @@ function buildReactosDesktop() {
 			copyFileSync(join(desktop, 'logon', file), join(logon, file));
 		}
 
-		// The boot logo: the SVG master and palette, the bitmaps and previews rendered from them and the hash lists. The patch into
+		// The boot logo and Afterglow's copyright line: the SVG masters and palette, the bitmaps and previews rendered from them and the hash lists. The patch into
 		// the kernel is not here; it happens in the reactos-liminal build.
 		const boot = join(stage, 'boot');
 		execFileSync('python3', [join(desktop, 'boot', 'render.py'), boot], { stdio: 'ignore' });
-		for (const file of ['boot-logo.svg', 'palette.json', 'SHA256SUMS', 'SHA256SUMS.masters']) {
+		for (const file of [
+			'boot-logo.svg',
+			'copyright.svg',
+			'palette.json',
+			'SHA256SUMS',
+			'SHA256SUMS.masters',
+		]) {
 			copyFileSync(join(desktop, 'boot', file), join(boot, file));
 		}
 
@@ -345,6 +351,29 @@ function buildReactosDesktop() {
 			copyFileSync(join(desktop, 'appearance', file), join(appearance, file));
 		}
 
+		// The sound scheme: the 16 synthesized WAV files and the registry file that adds the scheme, with the script that makes them (the
+		// source of every sound, standard library only) and the hash lists. Nothing is played or installed here.
+		const sounds = join(stage, 'sounds');
+		execFileSync('python3', ['-I', join(desktop, 'sounds', 'render.py'), sounds], {
+			stdio: 'ignore',
+		});
+		for (const file of ['render.py', 'SHA256SUMS', 'SHA256SUMS.masters']) {
+			copyFileSync(join(desktop, 'sounds', file), join(sounds, file));
+		}
+
+		// The Dusk dark smooth wallpaper's 1024 x 768 BMP, the SVG master it is rendered from and the hash lists
+		const wallpapers = join(stage, 'wallpapers');
+		execFileSync('python3', ['-I', join(desktop, 'wallpapers', 'render.py'), wallpapers], {
+			stdio: 'ignore',
+		});
+		copyFileSync(
+			join(root, 'assets', 'wallpapers', 'afterglow-dusk-dark-smooth.svg'),
+			join(wallpapers, 'afterglow-dusk-dark-smooth.svg'),
+		);
+		for (const file of ['SHA256SUMS', 'SHA256SUMS.masters']) {
+			copyFileSync(join(desktop, 'wallpapers', file), join(wallpapers, file));
+		}
+
 		mkdirSync(join(stage, 'docs'));
 		// desktop/SHA256SUMS names the two builds for the check script; here they sit in folders
 		const styleSums = ['style', 'style-scrollbars'].map(
@@ -368,6 +397,10 @@ function buildReactosDesktop() {
 		copyFileSync(
 			join(root, 'docs', 'images', 'afterglow-boot-logo.png'),
 			join(stage, 'docs', 'images', 'afterglow-boot-logo.png'),
+		);
+		copyFileSync(
+			join(root, 'docs', 'images', 'afterglow-boot-copyright.png'),
+			join(stage, 'docs', 'images', 'afterglow-boot-copyright.png'),
 		);
 		copyFileSync(
 			join(root, 'docs', 'images', 'afterglow-start.png'),
@@ -417,6 +450,7 @@ function buildReactosDesktop() {
 			'reactos-desktop-setup.md',
 			'reactos-desktop-cards.md',
 			'reactos-desktop-appearance.md',
+			'reactos-desktop-sounds.md',
 			'reactos-stock-art-survey.md',
 		]) {
 			const text = readFileSync(join(root, 'docs', doc), 'utf8').replaceAll(
