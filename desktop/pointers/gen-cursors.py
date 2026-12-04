@@ -347,11 +347,16 @@ def badge(shapes):
 
 
 def pen_spec():
-	body = pencil(2.5, 2.5, 45)
-	band = toward(2.5, 2.5, 45, [(6.0, -2.4), (6.0, 2.4)])
-	return spec(IDENTITY, [body], (2, 2), highlight=False, extras=[layer(IDENTITY, [("line", band, 1.2)], PAL["dot"])])
-
-
+	# A pen seen from its point: an ink dot at the hot spot, then the nib with its slit, a collar and the barrel with a clip, all along a
+	# 45 degree diagonal down and to the right. The dot is a separate mark with clear space round it.
+	dot = ("circle", 2.6, 2.6, 1.4)
+	nib = toward(5.2, 5.2, 45, [(0, 0), (8.0, -2.7), (8.0, 2.7)])
+	barrel = toward(5.2, 5.2, 45, [(7.4, -3.3), (25.0, -3.3), (25.0, 3.3), (7.4, 3.3)])
+	slit = toward(5.2, 5.2, 45, [(2.0, 0), (6.4, 0)])
+	collar = toward(5.2, 5.2, 45, [(10.4, -3.3), (10.4, 3.3)])
+	clip = toward(5.2, 5.2, 45, [(14.0, -4.2), (22.5, -4.2)])
+	extras = [layer(IDENTITY, [("line", slit, 0.9), ("line", collar, 1.0)], PAL["dot"]), layer(IDENTITY, [("line", clip, 1.3)], PAL["dot"])]
+	return spec(IDENTITY, [dot, nib, barrel], (3, 3), highlight=False, extras=extras)
 def icon_spec():
 	return spec(IDENTITY, [("rrect", 2, 2, 16, 16, 1.5)], (9, 9), highlight=False, extras=[badge([("rrect", 5.5, 5.5, 12.5, 12.5, 1.0)])])
 
