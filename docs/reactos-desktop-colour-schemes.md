@@ -1,6 +1,6 @@
 # ReactOS desktop colour schemes
 
-The Afterglow visual style for ReactOS 0.4.16 (`afterglow.msstyles`) holds eight colour schemes in one size (Normal). **Dusk** is the default, then **Ember**, **Aurora** and **Graphite**, and a light version of each: **Dusk Light**, **Ember Light**, **Aurora Light** and **Graphite Light**. The generator and its sources are in `desktop/`; see `desktop/README.md` to build the style.
+The Afterglow visual style for ReactOS 0.4.16 (`afterglow.msstyles`) holds ten colour schemes in one size (Normal), the five Afterglow palettes each in a dark and a light mode. **Dusk** is the default, then **Ember**, **Aurora**, **Graphite** and **Indigo**, and a light version of each: **Dusk Light**, **Ember Light**, **Aurora Light**, **Graphite Light** and **Indigo Light**. Indigo matches the `indigo` wallpaper (see [desktop-wallpapers.md](desktop-wallpapers.md)). The generator and its sources are in `desktop/`; see `desktop/README.md` to build the style.
 
 ## The schemes
 
@@ -14,8 +14,12 @@ The Afterglow visual style for ReactOS 0.4.16 (`afterglow.msstyles`) holds eight
 | Ember Light        | `#f7e3d3` apricot to `#e4ab9c` coral, aubergine title text     | gold `#e8b85a`                            | warm cream           | crimson `#c41e3a`   |
 | Aurora Light       | `#dff3ef` mint ice to `#d8cbea` lavender, teal-navy title text | mint `#3cc6a4`                            | cool light grey-blue | magenta `#d0508f`   |
 | Graphite Light     | `#f2f2f3` to `#ccc8c4` pale greys, charcoal title text         | gold `#ffaa40`                            | light grey           | muted red `#b5473f` |
+| Indigo             | `#1a1838` indigo through violet to blue `#3d58a6`              | peach-orange `#ffa05c`                    | `#0f0e1a`            | coral `#e5546b`     |
+| Indigo Light       | `#ece6fb` lavender to `#cde2f5` sky blue, indigo title text    | peach-orange `#ffa05c`                    | pale lavender        | rose `#d94f6e`      |
 
-Title text meets 4.5:1 on every caption ramp step in all eight schemes; the generator refuses to build otherwise. In every scheme the system colours an application paints with stay the classic cream scheme, so application client areas do not change.
+Indigo's ramp starts from the `indigo` neutral of the shared palette (`#1a1838` is between its 800 and 700 steps) and ends on the blue of `afterglow-dark`, the two hues of the Indigo wallpaper's sky; its accent is the wallpaper's setting sun, a little peachier than Dusk's gold so the two Start buttons tell apart. Indigo Light keeps the dark scheme's ramp for the dialog controls and the selection, as the other light schemes do.
+
+Title text meets 4.5:1 on every caption ramp step in all ten schemes; the generator refuses to build otherwise. In every scheme the system colours an application paints with stay the classic cream scheme, so application client areas do not change.
 
 ## Applying a scheme
 
@@ -27,11 +31,11 @@ There are three routes. The registry route is the safe one.
    desktop\schemes\apply-scheme.cmd ember /logoff
    ```
 
-   The argument is the file stem of a `desktop/schemes/*.reg` file: `dusk`, `ember`, `aurora`, `graphite`, `dusk-light`, `ember-light`, `aurora-light` or `graphite-light`. Each file sets the theme manager's `ColorName`, the six title colours, the desktop and selection colours of the classic scheme and the console colour table (see below). The theme takes effect at the next logon; the console colours are read by each new console window.
+   The argument is the file stem of a `desktop/schemes/*.reg` file: `dusk`, `ember`, `aurora`, `graphite`, `indigo`, `dusk-light`, `ember-light`, `aurora-light`, `graphite-light` or `indigo-light`. Each file sets the theme manager's `ColorName`, the six title colours, the desktop and selection colours of the classic scheme and the console colour table (see below). The theme takes effect at the next logon; the console colours are read by each new console window.
 
 2. **By hand.** Import the scheme's `.reg` file with `regedit /s`.
 
-3. **Display Properties, Appearance, Color scheme.** The list shows all eight names, sorted, and applies the pick at once without logging off: the theme reloads in every process and the scheme's system colours are copied into the classic scheme.
+3. **Display Properties, Appearance, Color scheme.** The list shows all ten names, sorted, and applies the pick at once without logging off: the theme reloads in every process and the scheme's system colours are copied into the classic scheme.
 
 ## Desktop and selection colours
 

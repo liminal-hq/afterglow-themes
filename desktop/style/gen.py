@@ -32,6 +32,8 @@ COLOURS = [
 	("Ember Light", "Apricot to coral paper captions with dark titles, a warm cream taskbar and a gold Start button"),
 	("Aurora Light", "Mint to lavender paper captions with dark titles, a cool light taskbar and a mint Start button"),
 	("Graphite Light", "Pale grey captions with dark titles, a light grey taskbar and a gold Start button"),
+	("Indigo", "Indigo to violet and blue captions, an indigo-black taskbar and a peach-orange Start button"),
+	("Indigo Light", "Lavender to sky-blue paper captions with dark titles, a pale lavender taskbar and a peach-orange Start button"),
 ]
 
 
@@ -84,7 +86,7 @@ def check_caption_edge(colour, art):
 SIZE_NAME = "Normal"
 DOC = {
 	"DisplayName": "Afterglow",
-	"ToolTip": "Afterglow captions, a near-black taskbar and a bright Start button over classic cream controls, in four colour schemes",
+	"ToolTip": "Afterglow captions, a near-black taskbar and a bright Start button over classic cream controls, in five palettes, each dark and light",
 	"Company": "Liminal HQ",
 	"Author": "Liminal HQ, Scott Morris",
 	"Copyright": "(c) Copyright 2026 Liminal HQ, Scott Morris. Apache-2.0 OR MIT",
@@ -190,7 +192,7 @@ def main():
 	if not scrollbars:  # the classic scroll bars take the Afterglow ones' place
 		src = drop_sections(src, "Scrollbar.") + "\n" + open(os.path.join(here, "ini", "scroll-classic.ini"), encoding="utf-8").read()
 	# The shipped copy drops comments and blank lines and writes "Key=value" with LF line ends (the engine skips comments, trims
-	# spaces around the "=" and treats CR as a space), which keeps eight INI resources small.
+	# spaces around the "=" and treats CR as a space), which keeps ten INI resources small.
 	# Number lists lose their spaces after commas too ("4,4,4,4"; the engine skips any non-digit between numbers).
 	src = "\n".join(re.sub(r"^([^\[=]+?)\s*=\s*", r"\1=", ln.strip()) for ln in src.splitlines() if ln.strip() and not ln.lstrip().startswith(";"))
 	src = re.sub(r"(?m)^([^=\n]+=)([-0-9, ]+)$", lambda m: m.group(1) + m.group(2).replace(", ", ","), src)

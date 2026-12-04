@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the Afterglow ReactOS visual style (eight colour schemes, one size): draw the bitmaps and write the INI and resource script
+# Build the Afterglow ReactOS visual style (ten colour schemes, one size): draw the bitmaps and write the INI and resource script
 # (gen.py), compile the resources with llvm-rc and link a resource-only x86 DLL with lld-link (/Brepro: no timestamp, so the same
 # sources give the same bytes). No other visual style is read or fetched.
 # Usage: build.sh OUT_DIR [--schemes] [--scrollbars]   (the result is OUT_DIR/afterglow.msstyles; --schemes also refreshes
