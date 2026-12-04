@@ -30,6 +30,8 @@
 # Also renders the Appearance-page preview (desktop/appearance/render.py, needs rsvg-convert and Pillow), compares the BMP with
 # desktop/appearance/SHA256SUMS and the master and renderer with desktop/appearance/SHA256SUMS.masters, and checks the docs preview PNG by pixels.
 #
+# Also builds the two styles through desktop/style/render.py and checks them against desktop/style/SHA256SUMS (and the sources against
+# desktop/style/SHA256SUMS.masters).
 # Builds desktop/style twice into scratch folders (the default build, with classic scroll bars, and the --scrollbars build with the
 # Afterglow ones), then compares afterglow.msstyles and afterglow-scrollbars.msstyles with desktop/SHA256SUMS
 # (the build is reproducible: same sources, same bytes) and each generated .reg file with the one
@@ -74,6 +76,15 @@ if (cd "$out" && sha256sum --check --quiet "$root/desktop/SHA256SUMS"); then
 	echo "afterglow.msstyles and afterglow-scrollbars.msstyles match desktop/SHA256SUMS"
 else
 	echo "afterglow.msstyles or afterglow-scrollbars.msstyles does not match desktop/SHA256SUMS"
+	status=1
+fi
+
+# The same two styles through the entry point desktop/style/render.py (the one a tool that renders art by folder runs), and the sources it reads
+python3 -I desktop/style/render.py "$out/style" >/dev/null
+if (cd "$out/style" && sha256sum --check --quiet "$root/desktop/style/SHA256SUMS") && (cd desktop/style && sha256sum --check --quiet SHA256SUMS.masters); then
+	echo "desktop/style/render.py matches desktop/style/SHA256SUMS and the style sources match SHA256SUMS.masters"
+else
+	echo "desktop/style/render.py or a style source does not match desktop/style/SHA256SUMS or SHA256SUMS.masters: if that is intended, run (cd desktop/style && sha256sum agart.py agconsole.py agdraw.py build.sh gen.py ini/normal.ini ini/scroll-classic.ini render.py > SHA256SUMS.masters), render the styles again and record both in desktop/style/SHA256SUMS and desktop/SHA256SUMS"
 	status=1
 fi
 
