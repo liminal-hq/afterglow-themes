@@ -429,12 +429,22 @@ def paint_airbrush_spec():
 
 
 def paint_fill_spec():
-	bucket = toward(16, 15, -20, [(-7, -6), (7, -6), (5, 7), (-5, 7)])
-	handle = ("arc", 16, 14, 7.5, 1.6, 200, 340)
-	drop = [(3.6, 21.5), (5.8, 25.0), (3.6, 27.4), (1.4, 25.0)]
-	return spec(IDENTITY, [bucket, handle, drop, ("circle", 3.6, 25.2, 2.2)], (4, 27), highlight=False)
+	# A paint bucket tipped to pour: the bucket with a bail handle arching over it, a stream from the lip and a drop landing at the hot spot
+	# (the drop's foot, where the paint goes).
+	centre, degrees = (18.5, 12.5), -34
+	radians = math.radians(degrees)
 
+	def tilt(points):
+		return [(centre[0] + (x - centre[0]) * math.cos(radians) - (y - centre[1]) * math.sin(radians), centre[1] + (x - centre[0]) * math.sin(radians) + (y - centre[1]) * math.cos(radians)) for x, y in points]
 
+	top, bottom, wide, narrow = centre[1] - 7.0, centre[1] + 7.0, 7.6, 5.4
+	bucket = tilt([(centre[0] - wide, top), (centre[0] + wide, top), (centre[0] + narrow, bottom), (centre[0] - narrow, bottom)])
+	bail = tilt([(centre[0] + 5.6 * math.cos(math.radians(a)), top - 0.4 + 5.2 * math.sin(math.radians(a))) for a in range(180, 361, 20)])
+	lip = tilt([(centre[0] - wide, top)])[0]
+	stream = ("line", [(lip[0] - 0.8, lip[1] + 1.2), (lip[0] - 2.2, lip[1] + 5.0)], 1.9)
+	drop = [("circle", 5.4, 24.4, 2.5), [(5.4, 20.0), (3.2, 23.6), (7.6, 23.6)]]
+	surface = tilt([(centre[0] - wide + 2.0, top + 3.0), (centre[0] + wide - 2.0, top + 3.0)])
+	return spec(IDENTITY, [bucket, ("line", bail, 1.6), stream] + drop, (5, 27), highlight=False, extras=[layer(IDENTITY, [("line", surface, 1.0)], PAL["dot"])])
 def paint_picker_spec():
 	tube = pencil(3.5, 28.5, -45, length=15.0, half=1.7, cone=4.0)
 	bulb_x, bulb_y = 3.5 + 16.0 * math.cos(math.radians(-45)), 28.5 + 16.0 * math.sin(math.radians(-45))
