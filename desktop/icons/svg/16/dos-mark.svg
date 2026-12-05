@@ -1,0 +1,10 @@
+<!--
+Afterglow icons, variant E (the M1 folder language for every icon): dos-mark, MS-DOS prompt (16 px profile)
+
+(c) Copyright 2026 Liminal HQ, Scott Morris
+SPDX-License-Identifier: Apache-2.0 OR MIT
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="e-dos-mark-16-g1f25547a4562" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2554"/><stop offset="1" stop-color="#7a4562"/></linearGradient><clipPath id="e-dos-mark-16-c1"><path d="M8 14 C8 12.35 9.35 11 11 11 L37 11 C38.65 11 40 12.35 40 14 L40 34 C40 35.65 38.65 37 37 37 L11 37 C9.35 37 8 35.65 8 34 Z" clip-rule="evenodd"/></clipPath></defs>
+<path d="M5 13 C5 8.6 8.6 5 13 5 L35 5 C39.4 5 43 8.6 43 13 L43 35 C43 39.4 39.4 43 35 43 L13 43 C8.6 43 5 39.4 5 35 Z" fill="url(#e-dos-mark-16-g1f25547a4562)"/><path d="M8 14 C8 12.35 9.35 11 11 11 L37 11 C38.65 11 40 12.35 40 14 L40 34 C40 35.65 38.65 37 37 37 L11 37 C9.35 37 8 35.65 8 34 Z" fill="#e4e2ec" fill-rule="evenodd"/><g clip-path="url(#e-dos-mark-16-c1)"><path d="M8 14 C8 12.35 9.35 11 11 11 L37 11 C38.65 11 40 12.35 40 14 L40 34 C40 35.65 38.65 37 37 37 L11 37 C9.35 37 8 35.65 8 34 Z" fill="none" stroke="#2a2840" stroke-width="6" stroke-opacity="0.6"/></g><path d="M10.5 17 C10.5 16.175 11.175 15.5 12 15.5 L36 15.5 C36.825 15.5 37.5 16.175 37.5 17 L37.5 33 C37.5 33.825 36.825 34.5 36 34.5 L12 34.5 C11.175 34.5 10.5 33.825 10.5 33 Z" fill="#1a1828" fill-rule="evenodd"/><path d="M14 20 L19 23.5 L14 27" fill="none" stroke="#ffaa40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 26.4 C22 26.07 22.27 25.8 22.6 25.8 L27.9 25.8 C28.23 25.8 28.5 26.07 28.5 26.4 L28.5 28 C28.5 28.33 28.23 28.6 27.9 28.6 L22.6 28.6 C22.27 28.6 22 28.33 22 28 Z" fill="#ffaa40" fill-rule="evenodd"/><path d="M25.5 20.4 C25.5 19.905 25.905 19.5 26.4 19.5 L32.6 19.5 C33.095 19.5 33.5 19.905 33.5 20.4 L33.5 20.4 C33.5 20.895 33.095 21.3 32.6 21.3 L26.4 21.3 C25.905 21.3 25.5 20.895 25.5 20.4 Z" fill="#fbfaf6" fill-rule="evenodd"/>
+</svg>

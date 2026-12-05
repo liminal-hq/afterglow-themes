@@ -1,0 +1,10 @@
+<!--
+Afterglow icons, variant E (the M1 folder language for every icon): partition, Disk partition (16 px profile)
+
+(c) Copyright 2026 Liminal HQ, Scott Morris
+SPDX-License-Identifier: Apache-2.0 OR MIT
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><clipPath id="e-partition-16-c1"><path d="M6.5 23 a17.5 17.5 0 1 0 35 0 a17.5 17.5 0 1 0 -35 0 Z" clip-rule="evenodd"/></clipPath><clipPath id="e-partition-16-c2"><path d="M24 23 L24 5.5 A17.5 17.5 0 0 1 41.5 23 Z" clip-rule="evenodd"/></clipPath></defs>
+<path d="M6.5 23 a17.5 17.5 0 1 0 35 0 a17.5 17.5 0 1 0 -35 0 Z" fill="#b4bfce" fill-rule="evenodd"/><g clip-path="url(#e-partition-16-c1)"><path d="M6.5 23 a17.5 17.5 0 1 0 35 0 a17.5 17.5 0 1 0 -35 0 Z" fill="none" stroke="#1f2230" stroke-width="6" stroke-opacity="0.6"/></g><path d="M24 23 L24 5.5 A17.5 17.5 0 0 1 41.5 23 Z" fill="#ffaa40" fill-rule="evenodd"/><g clip-path="url(#e-partition-16-c2)"><path d="M24 23 L24 5.5 A17.5 17.5 0 0 1 41.5 23 Z" fill="none" stroke="#7d5422" stroke-width="6" stroke-opacity="0.6"/></g><path d="M20.4 23 a3.6 3.6 0 1 0 7.2 0 a3.6 3.6 0 1 0 -7.2 0 Z" fill="#1f2554" fill-rule="evenodd"/><path d="M22.6 23 a1.4 1.4 0 1 0 2.8 0 a1.4 1.4 0 1 0 -2.8 0 Z" fill="#8d97a8" fill-rule="evenodd"/>
+</svg>

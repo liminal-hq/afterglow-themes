@@ -78,6 +78,13 @@
 					"group": 2502,
 					"evidence": ["source", "binary"],
 					"use": "System Properties, Hardware tab: Hardware Wizard (IDI_ADDHW)"
+				},
+				{
+					"module": "msgina.dll",
+					"group": 110,
+					"evidence": ["source"],
+					"name": "IDI_HARDWARE",
+					"use": "Logon: hardware"
 				}
 			]
 		},
@@ -141,6 +148,13 @@
 					"group": 206,
 					"evidence": ["source"],
 					"use": "On-Screen Keyboard: the logo key"
+				},
+				{
+					"module": "progman.exe",
+					"group": 10,
+					"evidence": ["source"],
+					"name": "IDI_ROSLOGO",
+					"use": "Program Manager: the logo"
 				}
 			]
 		},
@@ -432,6 +446,20 @@
 			}
 		},
 		{
+			"id": "brokenimage",
+			"label": "Picture that cannot be shown",
+			"group": "File types",
+			"status": "named",
+			"replaces": "Applications Manager: a picture that failed to load (IDI_BROKEN_IMAGE)",
+			"kind": "picture",
+			"resource": {
+				"module": "rapps.exe",
+				"group": 23,
+				"evidence": ["source"],
+				"name": "IDI_BROKEN_IMAGE"
+			}
+		},
+		{
 			"id": "browser",
 			"label": "Internet Browser",
 			"group": "Desktop and shell",
@@ -464,6 +492,13 @@
 					"evidence": ["source", "binary"],
 					"name": "IDI_INTERNET",
 					"use": "TCP/IP, Alternate Configuration, and the network component sheets"
+				},
+				{
+					"module": "explorer.exe",
+					"group": 253,
+					"evidence": ["source"],
+					"name": "IDI_INTERNET",
+					"use": "Explorer: the Internet"
 				}
 			]
 		},
@@ -719,6 +754,50 @@
 					"evidence": ["source", "binary"],
 					"name": "ICO_TRUSTED",
 					"use": "Internet Options, Security: Trusted sites"
+				},
+				{
+					"module": "syssetup.dll",
+					"group": 15,
+					"evidence": ["source"],
+					"name": "IDI_CHECKICON",
+					"use": "Setup: step done"
+				}
+			]
+		},
+		{
+			"id": "chevron-left",
+			"label": "Show fewer tray icons",
+			"group": "Toolbar glyphs",
+			"status": "named",
+			"replaces": "Taskbar: hide the extra tray icons (IDI_ARROWLEFT)",
+			"kind": "tray",
+			"resource": {
+				"module": "explorer.exe",
+				"group": 250,
+				"evidence": ["source"],
+				"name": "IDI_ARROWLEFT"
+			}
+		},
+		{
+			"id": "chevron-right",
+			"label": "Show more tray icons",
+			"group": "Toolbar glyphs",
+			"status": "named",
+			"replaces": "Taskbar: show the extra tray icons (IDI_ARROWRIGHT)",
+			"kind": "tray",
+			"resource": {
+				"module": "explorer.exe",
+				"group": 251,
+				"evidence": ["source"],
+				"name": "IDI_ARROWRIGHT"
+			},
+			"also": [
+				{
+					"module": "regedit.exe",
+					"group": 102,
+					"evidence": ["source"],
+					"name": "IDI_ARROW",
+					"use": "also takes this icon"
 				}
 			]
 		},
@@ -771,13 +850,36 @@
 			}
 		},
 		{
+			"id": "computername",
+			"label": "Computer name",
+			"group": "Setup and system",
+			"status": "named",
+			"replaces": "Setup: the computer name page (IDI_ICON1)",
+			"kind": "picture",
+			"resource": {
+				"module": "syssetup.dll",
+				"group": 10,
+				"evidence": ["source"],
+				"name": "IDI_ICON1"
+			}
+		},
+		{
 			"id": "console",
 			"label": "Console",
 			"group": "Control Panel applets",
 			"status": "named",
 			"replaces": "Control Panel applet: Console",
 			"kind": "applet",
-			"resource": null
+			"resource": null,
+			"also": [
+				{
+					"module": "console.cpl",
+					"group": 40,
+					"evidence": ["source"],
+					"name": "IDC_CPLICON",
+					"use": "Console applet"
+				}
+			]
 		},
 		{
 			"id": "console-app",
@@ -813,6 +915,20 @@
 					"group": 1,
 					"evidence": ["source", "binary"],
 					"use": "NTVDM, the DOS console"
+				},
+				{
+					"module": "conime.exe",
+					"group": 100,
+					"evidence": ["source"],
+					"name": "IDI_MAINICON",
+					"use": "Console IME"
+				},
+				{
+					"module": "fdebug.exe",
+					"group": 107,
+					"evidence": ["source"],
+					"name": "IDI_FDEBUG",
+					"use": "FreeLoader debug tool"
 				}
 			]
 		},
@@ -904,7 +1020,16 @@
 				"module": "timedate.cpl",
 				"group": 1,
 				"evidence": ["source", "binary"]
-			}
+			},
+			"also": [
+				{
+					"module": "syssetup.dll",
+					"group": 12,
+					"evidence": ["source"],
+					"name": "IDI_ICON3",
+					"use": "Setup: date and time page"
+				}
+			]
 		},
 		{
 			"id": "del",
@@ -945,7 +1070,16 @@
 				"module": "shell32.dll",
 				"group": 35,
 				"evidence": ["source", "binary"]
-			}
+			},
+			"also": [
+				{
+					"module": "explorer.exe",
+					"group": 103,
+					"evidence": ["source"],
+					"name": "IDI_DESKTOP",
+					"use": "Taskbar: the desktop"
+				}
+			]
 		},
 		{
 			"id": "devcard",
@@ -1184,6 +1318,35 @@
 			]
 		},
 		{
+			"id": "dos-mark",
+			"label": "MS-DOS prompt",
+			"group": "Programs",
+			"status": "named",
+			"replaces": "The DOS windows and the DOS program list (ROS DOS and VDM DOS)",
+			"kind": "program",
+			"resource": {
+				"module": "ntvdm.exe",
+				"group": 11,
+				"evidence": ["source"],
+				"name": "ROS_DOS"
+			},
+			"also": [
+				{
+					"module": "ntvdm.exe",
+					"group": 12,
+					"evidence": ["source"],
+					"name": "VDM_DOS",
+					"use": "also takes this icon"
+				},
+				{
+					"module": "pifmgr.dll",
+					"group": 1,
+					"evidence": ["source"],
+					"use": "also takes this icon"
+				}
+			]
+		},
+		{
 			"id": "dot",
 			"label": "Default item",
 			"group": "Toolbar glyphs",
@@ -1219,6 +1382,34 @@
 					"use": "Event Properties: next event"
 				}
 			]
+		},
+		{
+			"id": "download",
+			"label": "Download",
+			"group": "Toolbar glyphs",
+			"status": "named",
+			"replaces": "Add or Remove Programs: download (IDI_DOWNLOADICO)",
+			"kind": "picture",
+			"resource": {
+				"module": "appwiz.cpl",
+				"group": 1504,
+				"evidence": ["source"],
+				"name": "IDI_DOWNLOADICO"
+			}
+		},
+		{
+			"id": "dragarrow",
+			"label": "Drag target",
+			"group": "Toolbar glyphs",
+			"status": "named",
+			"replaces": "A list box drag target (IDI_DRAGARROW)",
+			"kind": "picture",
+			"resource": {
+				"module": "comctl32.dll",
+				"group": 501,
+				"evidence": ["source"],
+				"name": "IDI_DRAGARROW"
+			}
 		},
 		{
 			"id": "dxdiag",
@@ -1273,6 +1464,20 @@
 					"evidence": ["source", "binary"],
 					"name": "IDI_ERRORICON",
 					"use": "Event Viewer list: error"
+				},
+				{
+					"module": "syssetup.dll",
+					"group": 17,
+					"evidence": ["source"],
+					"name": "IDI_CROSSICON",
+					"use": "Setup: step failed"
+				},
+				{
+					"module": "explorer.exe",
+					"group": 111,
+					"evidence": ["source"],
+					"name": "IDI_SHOWERROR",
+					"use": "Tray balloon: error"
 				}
 			]
 		},
@@ -1314,7 +1519,16 @@
 				"module": "explorer.exe",
 				"group": 101,
 				"evidence": ["source", "binary"]
-			}
+			},
+			"also": [
+				{
+					"module": "explorer.exe",
+					"group": 100,
+					"evidence": ["source"],
+					"name": "IDI_MAIN",
+					"use": "Explorer main icon"
+				}
+			]
 		},
 		{
 			"id": "favorites",
@@ -1538,6 +1752,13 @@
 					"group": "FOLDER",
 					"evidence": ["source", "binary"],
 					"use": "The Windows 3.1 file dialog's folder list: a folder"
+				},
+				{
+					"module": "explorer.exe",
+					"group": 252,
+					"evidence": ["source"],
+					"name": "IDI_FOLDER",
+					"use": "Explorer: a folder"
 				}
 			]
 		},
@@ -1692,7 +1913,16 @@
 				"bitmaps": [214, 215, 216, 217],
 				"cell": 1,
 				"evidence": ["source", "binary"]
-			}
+			},
+			"also": [
+				{
+					"module": "syssetup.dll",
+					"group": 16,
+					"evidence": ["source"],
+					"name": "IDI_ARROWICON",
+					"use": "Setup: current step"
+				}
+			]
 		},
 		{
 			"id": "games",
@@ -1763,6 +1993,13 @@
 					"group": "HDISK",
 					"evidence": ["source", "binary"],
 					"use": "The Windows 3.1 file dialog's drive list: hard disk"
+				},
+				{
+					"module": "reactos.exe",
+					"group": 3003,
+					"evidence": ["source"],
+					"name": "IDI_DISKDRIVE",
+					"use": "Setup: a disk (IDI_DISKDRIVE)"
 				}
 			]
 		},
@@ -2004,6 +2241,13 @@
 					"evidence": ["source", "binary"],
 					"name": "IDI_NODEPENDS",
 					"use": "Service properties, Dependencies: none"
+				},
+				{
+					"module": "explorer.exe",
+					"group": 109,
+					"evidence": ["source"],
+					"name": "IDI_SHOWINFO",
+					"use": "Tray balloon: information"
 				}
 			]
 		},
@@ -2032,7 +2276,16 @@
 				"group": 12,
 				"evidence": ["source", "binary"],
 				"name": "IDI_INSTALL"
-			}
+			},
+			"also": [
+				{
+					"module": "appwiz.cpl",
+					"group": 1502,
+					"evidence": ["source"],
+					"name": "IDI_INSTICO",
+					"use": "Add or Remove: install"
+				}
+			]
 		},
 		{
 			"id": "joystick",
@@ -2213,6 +2466,20 @@
 			}
 		},
 		{
+			"id": "lanerror",
+			"label": "Network connection (error)",
+			"group": "Dialog pictures",
+			"status": "named",
+			"replaces": "Network connection: error (IDI_NET_ERROR)",
+			"kind": "picture",
+			"resource": {
+				"module": "netshell.dll",
+				"group": 104,
+				"evidence": ["source"],
+				"name": "IDI_NET_ERROR"
+			}
+		},
+		{
 			"id": "lanoff",
 			"label": "Network connection (unplugged)",
 			"group": "Dialog pictures",
@@ -2223,7 +2490,16 @@
 				"module": "netshell.dll",
 				"group": 106,
 				"evidence": ["source", "binary"]
-			}
+			},
+			"also": [
+				{
+					"module": "msgina.dll",
+					"group": 13,
+					"evidence": ["source"],
+					"name": "IDI_NOT_CONNECTED",
+					"use": "Logon: not connected"
+				}
+			]
 		},
 		{
 			"id": "lanrec",
@@ -2326,6 +2602,29 @@
 				"group": 101,
 				"evidence": ["source", "binary"]
 			}
+		},
+		{
+			"id": "mail",
+			"label": "Mail",
+			"group": "Desktop and shell",
+			"status": "named",
+			"replaces": "Explorer: the mail pictures (IDI_MAIL)",
+			"kind": "shell",
+			"resource": {
+				"module": "explorer.exe",
+				"group": 254,
+				"evidence": ["source"],
+				"name": "IDI_MAIL"
+			},
+			"also": [
+				{
+					"module": "explorer.exe",
+					"group": 256,
+					"evidence": ["source"],
+					"name": "IDI_MAILSMALL",
+					"use": "also takes this icon"
+				}
+			]
 		},
 		{
 			"id": "mapdrive",
@@ -2525,6 +2824,13 @@
 					"evidence": ["source", "binary"],
 					"name": "IDC_MONITORICO",
 					"use": "Display Properties, Settings, Advanced: the Monitor tab"
+				},
+				{
+					"module": "powercfg.cpl",
+					"group": 103,
+					"evidence": ["source"],
+					"name": "IDI_SCREEN",
+					"use": "Power Options: screen"
 				}
 			]
 		},
@@ -2729,6 +3035,13 @@
 					"evidence": ["source", "binary"],
 					"name": "IDI_SETUPAPI_MYCOMPUTER",
 					"use": "Device Manager: Computer, and the HAL (Icon -27)"
+				},
+				{
+					"module": "explorer.exe",
+					"group": 205,
+					"evidence": ["source"],
+					"name": "IDI_COMPUTER",
+					"use": "Explorer: the computer"
 				}
 			]
 		},
@@ -2853,6 +3166,20 @@
 				"module": "shell32.dll",
 				"group": 54,
 				"evidence": ["source", "binary"]
+			}
+		},
+		{
+			"id": "netsetup",
+			"label": "Network setup",
+			"group": "Dialog pictures",
+			"status": "named",
+			"replaces": "Network setup (IDI_NET_SETUP)",
+			"kind": "picture",
+			"resource": {
+				"module": "netshell.dll",
+				"group": 110,
+				"evidence": ["source"],
+				"name": "IDI_NET_SETUP"
 			}
 		},
 		{
@@ -3036,6 +3363,20 @@
 			}
 		},
 		{
+			"id": "othersystem",
+			"label": "Other operating system",
+			"group": "Setup and system",
+			"status": "named",
+			"replaces": "Setup: the boot entry of another operating system (IDI_WINICON)",
+			"kind": "picture",
+			"resource": {
+				"module": "reactos.exe",
+				"group": 3002,
+				"evidence": ["source"],
+				"name": "IDI_WINICON"
+			}
+		},
+		{
 			"id": "ovl-error",
 			"label": "Overlay, device disabled",
 			"group": "Devices",
@@ -3078,6 +3419,20 @@
 			}
 		},
 		{
+			"id": "ownercard",
+			"label": "Name and organization",
+			"group": "Setup and system",
+			"status": "named",
+			"replaces": "Setup: the name and organization page (IDI_ICON2)",
+			"kind": "picture",
+			"resource": {
+				"module": "syssetup.dll",
+				"group": 11,
+				"evidence": ["source"],
+				"name": "IDI_ICON2"
+			}
+		},
+		{
 			"id": "paint",
 			"label": "Paint",
 			"group": "Programs",
@@ -3098,6 +3453,20 @@
 					"use": "Applications Manager category: Graphics"
 				}
 			]
+		},
+		{
+			"id": "partition",
+			"label": "Disk partition",
+			"group": "Setup and system",
+			"status": "named",
+			"replaces": "Setup: a partition in the list (IDI_PARTITION)",
+			"kind": "picture",
+			"resource": {
+				"module": "reactos.exe",
+				"group": 3004,
+				"evidence": ["source"],
+				"name": "IDI_PARTITION"
+			}
 		},
 		{
 			"id": "paste",
@@ -3200,8 +3569,29 @@
 					"evidence": ["source", "binary"],
 					"name": "IDI_SHELL_PRINTER",
 					"use": "Printers folder: a printer (CPrinterFolder)"
+				},
+				{
+					"module": "explorer.exe",
+					"group": 102,
+					"evidence": ["source"],
+					"name": "IDI_PRINTER",
+					"use": "Taskbar: a printer"
 				}
 			]
+		},
+		{
+			"id": "printer-problem",
+			"label": "Printer with a problem",
+			"group": "Devices",
+			"status": "named",
+			"replaces": "Taskbar: a printer with a problem (IDI_PRINTER_PROBLEM)",
+			"kind": "tray",
+			"resource": {
+				"module": "explorer.exe",
+				"group": 104,
+				"evidence": ["source"],
+				"name": "IDI_PRINTER_PROBLEM"
+			}
 		},
 		{
 			"id": "printers",
@@ -3304,6 +3694,13 @@
 					"evidence": ["source", "binary"],
 					"name": "IDI_MAIN",
 					"use": "rundll32"
+				},
+				{
+					"module": "appwiz.cpl",
+					"group": 1501,
+					"evidence": ["source"],
+					"name": "IDI_APPICO",
+					"use": "Add or Remove: a program"
 				}
 			]
 		},
@@ -3557,6 +3954,13 @@
 					"evidence": ["source", "binary"],
 					"name": "IDI_CLEANMGR",
 					"use": "Disk Cleanup"
+				},
+				{
+					"module": "appwiz.cpl",
+					"group": 1503,
+					"evidence": ["source"],
+					"name": "IDI_RECBINICO",
+					"use": "Add or Remove: remove"
 				}
 			]
 		},
@@ -4241,6 +4645,20 @@
 					"evidence": ["source", "binary"],
 					"name": "IDI_SOUND_SECTION",
 					"use": "Sounds and Audio, Sounds: a program's events"
+				},
+				{
+					"module": "cmicontrol.exe",
+					"group": 150,
+					"evidence": ["source"],
+					"name": "IDI_APP_ICON",
+					"use": "CMI audio window"
+				},
+				{
+					"module": "cmicpl.cpl",
+					"group": 100,
+					"evidence": ["source"],
+					"name": "IDI_CPLICON",
+					"use": "CMI audio applet"
 				}
 			]
 		},
@@ -4313,6 +4731,20 @@
 				"group": 3006,
 				"evidence": ["source", "binary"],
 				"name": "IDI_STOP_ICON"
+			}
+		},
+		{
+			"id": "subvolume",
+			"label": "Subvolume",
+			"group": "Drives and folders",
+			"status": "named",
+			"replaces": "Btrfs subvolume (IDI_ICON1)",
+			"kind": "shell",
+			"resource": {
+				"module": "shellbtrfs.dll",
+				"group": 101,
+				"evidence": ["source"],
+				"name": "IDI_ICON1"
 			}
 		},
 		{
@@ -4565,6 +4997,13 @@
 					"group": 53,
 					"evidence": ["source", "binary"],
 					"use": "System Properties, User Profiles dialog (IDI_USERPROF)"
+				},
+				{
+					"module": "syssetup.dll",
+					"group": 14,
+					"evidence": ["source"],
+					"name": "IDI_ICON5",
+					"use": "Setup: user accounts page"
 				}
 			]
 		},
@@ -4756,6 +5195,13 @@
 					"evidence": ["source", "binary"],
 					"name": "IDI_WARNINGICON",
 					"use": "Event Viewer list: warning"
+				},
+				{
+					"module": "explorer.exe",
+					"group": 110,
+					"evidence": ["source"],
+					"name": "IDI_SHOWALERT",
+					"use": "Tray balloon: warning"
 				}
 			]
 		},
