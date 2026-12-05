@@ -1,0 +1,10 @@
+<!--
+Afterglow icons, variant E (the M1 folder language for every icon): paint-vskew, Skew, vertical (16 px profile)
+
+(c) Copyright 2026 Liminal HQ, Scott Morris
+SPDX-License-Identifier: Apache-2.0 OR MIT
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><clipPath id="e-paint-vskew-16-c1"><path d="M18 16 C18 14.9 18.854 13.715 19.897 13.368 L40.103 6.632 C41.146 6.285 42 6.9 42 8 L42 30 C42 31.1 41.169 32.346 40.154 32.769 L19.846 41.231 C18.831 41.654 18 41.1 18 40 Z" clip-rule="evenodd"/></clipPath></defs>
+<path d="M18 16 C18 14.9 18.854 13.715 19.897 13.368 L40.103 6.632 C41.146 6.285 42 6.9 42 8 L42 30 C42 31.1 41.169 32.346 40.154 32.769 L19.846 41.231 C18.831 41.654 18 41.1 18 40 Z" fill="#f2eff4" fill-rule="evenodd"/><g clip-path="url(#e-paint-vskew-16-c1)"><path d="M18 16 C18 14.9 18.854 13.715 19.897 13.368 L40.103 6.632 C41.146 6.285 42 6.9 42 8 L42 30 C42 31.1 41.169 32.346 40.154 32.769 L19.846 41.231 C18.831 41.654 18 41.1 18 40 Z" fill="none" stroke="#2a2840" stroke-width="6" stroke-opacity="0.6"/></g><path d="M9 7 V41 M4 13 L9 7 L14 13 M4 35 L9 41 L14 35" fill="none" stroke="#ffaa40" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

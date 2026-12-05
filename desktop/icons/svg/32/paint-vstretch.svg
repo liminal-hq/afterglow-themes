@@ -1,0 +1,10 @@
+<!--
+Afterglow icons, variant E (the M1 folder language for every icon): paint-vstretch, Stretch, vertical (32 px profile)
+
+(c) Copyright 2026 Liminal HQ, Scott Morris
+SPDX-License-Identifier: Apache-2.0 OR MIT
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><filter id="e-paint-vstretch-32-b1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1"/></filter><linearGradient id="e-paint-vstretch-32-gf5f2f5efedf3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5f2f5"/><stop offset="1" stop-color="#efedf3"/></linearGradient><clipPath id="e-paint-vstretch-32-c1"><path d="M18 10.5 C18 9.125 19.125 8 20.5 8 L39.5 8 C40.875 8 42 9.125 42 10.5 L42 37.5 C42 38.875 40.875 40 39.5 40 L20.5 40 C19.125 40 18 38.875 18 37.5 Z" clip-rule="evenodd"/></clipPath></defs>
+<ellipse cx="26" cy="42.4" rx="14.62" ry="1.5" fill="#0a1230" opacity="0.3" filter="url(#e-paint-vstretch-32-b1)"/><path d="M18 10.5 C18 9.125 19.125 8 20.5 8 L39.5 8 C40.875 8 42 9.125 42 10.5 L42 37.5 C42 38.875 40.875 40 39.5 40 L20.5 40 C19.125 40 18 38.875 18 37.5 Z" fill="#fbfaf6" fill-rule="evenodd"/><g clip-path="url(#e-paint-vstretch-32-c1)"><path d="M18 10.5 C18 9.125 19.125 8 20.5 8 L39.5 8 C40.875 8 42 9.125 42 10.5 L42 37.5 C42 38.875 40.875 40 39.5 40 L20.5 40 C19.125 40 18 38.875 18 37.5 Z" fill="url(#e-paint-vstretch-32-gf5f2f5efedf3)" fill-rule="evenodd" transform="translate(1.5 1.5)"/></g><g clip-path="url(#e-paint-vstretch-32-c1)"><path d="M18 10.5 C18 9.125 19.125 8 20.5 8 L39.5 8 C40.875 8 42 9.125 42 10.5 L42 37.5 C42 38.875 40.875 40 39.5 40 L20.5 40 C19.125 40 18 38.875 18 37.5 Z" fill="none" stroke="#2a2840" stroke-width="3" stroke-opacity="0.45"/></g><path d="M9 7 V41 M4 13 L9 7 L14 13 M4 35 L9 41 L14 35" fill="none" stroke="#ffaa40" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

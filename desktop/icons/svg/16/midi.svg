@@ -1,0 +1,10 @@
+<!--
+Afterglow icons, variant E (the M1 folder language for every icon): midi, MIDI (16 px profile)
+
+(c) Copyright 2026 Liminal HQ, Scott Morris
+SPDX-License-Identifier: Apache-2.0 OR MIT
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><clipPath id="e-midi-16-c1"><path d="M7 23 a17 17 0 1 0 34 0 a17 17 0 1 0 -34 0 Z" clip-rule="evenodd"/></clipPath></defs>
+<path d="M7 23 a17 17 0 1 0 34 0 a17 17 0 1 0 -34 0 Z" fill="#b4bfce" fill-rule="evenodd"/><g clip-path="url(#e-midi-16-c1)"><path d="M7 23 a17 17 0 1 0 34 0 a17 17 0 1 0 -34 0 Z" fill="none" stroke="#1f2230" stroke-width="6" stroke-opacity="0.6"/></g><path d="M12.5 23 a11.5 11.5 0 1 0 23 0 a11.5 11.5 0 1 0 -23 0 Z" fill="#1a1828" fill-rule="evenodd"/><path d="M22 14 a2 2 0 1 0 4 0 a2 2 0 1 0 -4 0 Z" fill="#ffaa40" fill-rule="evenodd"/><path d="M12.8 18 a2 2 0 1 0 4 0 a2 2 0 1 0 -4 0 Z" fill="#ffaa40" fill-rule="evenodd"/><path d="M31.2 18 a2 2 0 1 0 4 0 a2 2 0 1 0 -4 0 Z" fill="#ffaa40" fill-rule="evenodd"/><path d="M15 29 a2 2 0 1 0 4 0 a2 2 0 1 0 -4 0 Z" fill="#ffaa40" fill-rule="evenodd"/><path d="M29 29 a2 2 0 1 0 4 0 a2 2 0 1 0 -4 0 Z" fill="#ffaa40" fill-rule="evenodd"/><path d="M20 39.7 C20 39.04 20.54 38.5 21.2 38.5 L26.8 38.5 C27.46 38.5 28 39.04 28 39.7 L28 39.7 C28 40.36 27.46 40.9 26.8 40.9 L21.2 40.9 C20.54 40.9 20 40.36 20 39.7 Z" fill="#8d97a8" fill-rule="evenodd"/>
+</svg>

@@ -611,6 +611,13 @@
 					"evidence": ["source"],
 					"name": "IDI_SHELL_IMAGING_DEVICES",
 					"use": "also takes this icon"
+				},
+				{
+					"module": "mmsys.cpl",
+					"group": 4364,
+					"evidence": ["source"],
+					"name": "IDI_CAMERA_ICON",
+					"use": "Camera"
 				}
 			]
 		},
@@ -1191,6 +1198,19 @@
 					"use": "IDI_SHELL_CMD"
 				}
 			]
+		},
+		{
+			"id": "collate",
+			"label": "Collated copies",
+			"group": "File operations",
+			"status": "named",
+			"replaces": "Print: collate",
+			"kind": "picture",
+			"resource": {
+				"module": "comdlg32.dll",
+				"group": "PD32_COLLATE",
+				"evidence": ["source"]
+			}
 		},
 		{
 			"id": "computer-locked",
@@ -1909,6 +1929,13 @@
 					"evidence": ["source"],
 					"name": "IDI_SHELL_ARROWN_DOWN1",
 					"use": "IDI_SHELL_ARROWN_DOWN1"
+				},
+				{
+					"module": "msctfime.ime",
+					"group": 257,
+					"evidence": ["source"],
+					"name": "IDI_DOWN",
+					"use": "Down"
 				}
 			]
 		},
@@ -2359,6 +2386,13 @@
 					"evidence": ["source"],
 					"name": "IDI_SHELL_FDD2",
 					"use": "IDI_SHELL_FDD2"
+				},
+				{
+					"module": "vfd.dll",
+					"group": 104,
+					"evidence": ["source"],
+					"name": "IDI_VFD_ICON",
+					"use": "Floppy drive"
 				}
 			]
 		},
@@ -2369,7 +2403,16 @@
 			"status": "unmapped",
 			"replaces": null,
 			"kind": null,
-			"resource": null
+			"resource": null,
+			"also": [
+				{
+					"module": "vfd.dll",
+					"group": 105,
+					"evidence": ["source"],
+					"name": "IDI_IMAGE_ICON",
+					"use": "Disk image"
+				}
+			]
 		},
 		{
 			"id": "fo-classic",
@@ -2722,8 +2765,29 @@
 					"evidence": ["source"],
 					"name": "IDI_SHELL_FONT_FILE2",
 					"use": "IDI_SHELL_FONT_FILE2"
+				},
+				{
+					"module": "vgafontedit.exe",
+					"group": 101,
+					"evidence": ["source"],
+					"name": "IDI_DOC",
+					"use": "Font document"
 				}
 			]
+		},
+		{
+			"id": "fontedit",
+			"label": "VGA font editor",
+			"group": "Programs",
+			"status": "named",
+			"replaces": "VGA font editor",
+			"kind": "program",
+			"resource": {
+				"module": "vgafontedit.exe",
+				"group": 100,
+				"evidence": ["source"],
+				"name": "IDI_MAIN"
+			}
 		},
 		{
 			"id": "fonts",
@@ -3086,6 +3150,118 @@
 			]
 		},
 		{
+			"id": "ime-a-full",
+			"label": "Hangul, full width",
+			"group": "Keys and input",
+			"status": "named",
+			"replaces": "Keyboard indicator: Korean, full width",
+			"kind": "tray",
+			"resource": {
+				"module": "indicdll.dll",
+				"group": 14,
+				"evidence": ["source"],
+				"name": "IDI_KOREAN_A_FULL"
+			}
+		},
+		{
+			"id": "ime-a-half",
+			"label": "Hangul, half width",
+			"group": "Keys and input",
+			"status": "named",
+			"replaces": "Keyboard indicator: Korean, half width",
+			"kind": "tray",
+			"resource": {
+				"module": "indicdll.dll",
+				"group": 13,
+				"evidence": ["source"],
+				"name": "IDI_KOREAN_A_HALF"
+			}
+		},
+		{
+			"id": "ime-closed",
+			"label": "Input method, off",
+			"group": "Keys and input",
+			"status": "named",
+			"replaces": "Keyboard indicator: input method off",
+			"kind": "tray",
+			"resource": {
+				"module": "indicdll.dll",
+				"group": 11,
+				"evidence": ["source"],
+				"name": "IDI_IME_CLOSED"
+			}
+		},
+		{
+			"id": "ime-disabled",
+			"label": "Input method, disabled",
+			"group": "Keys and input",
+			"status": "named",
+			"replaces": "Keyboard indicator: input method disabled",
+			"kind": "tray",
+			"resource": {
+				"module": "indicdll.dll",
+				"group": 12,
+				"evidence": ["source"],
+				"name": "IDI_IME_DISABLED"
+			}
+		},
+		{
+			"id": "ime-jr-full",
+			"label": "Jr, full width",
+			"group": "Keys and input",
+			"status": "named",
+			"replaces": "Keyboard indicator: Korean Jr, full width",
+			"kind": "tray",
+			"resource": {
+				"module": "indicdll.dll",
+				"group": 16,
+				"evidence": ["source"],
+				"name": "IDI_KOREAN_JR_FULL"
+			}
+		},
+		{
+			"id": "ime-jr-half",
+			"label": "Jr, half width",
+			"group": "Keys and input",
+			"status": "named",
+			"replaces": "Keyboard indicator: Korean Jr, half width",
+			"kind": "tray",
+			"resource": {
+				"module": "indicdll.dll",
+				"group": 15,
+				"evidence": ["source"],
+				"name": "IDI_KOREAN_JR_HALF"
+			}
+		},
+		{
+			"id": "ime-open",
+			"label": "Input method, on",
+			"group": "Keys and input",
+			"status": "named",
+			"replaces": "Keyboard indicator: input method on",
+			"kind": "tray",
+			"resource": {
+				"module": "indicdll.dll",
+				"group": 10,
+				"evidence": ["source"],
+				"name": "IDI_IME_OPEN"
+			}
+		},
+		{
+			"id": "ime-unicode",
+			"label": "Unicode input",
+			"group": "Keys and input",
+			"status": "named",
+			"replaces": "Text services: Unicode input",
+			"kind": "tray",
+			"resource": {
+				"module": "msctfime.ime",
+				"group": 256,
+				"evidence": ["source"],
+				"name": "IDI_UNICODE"
+			}
+		},
+		{
 			"id": "inetsettings",
 			"label": "Internet Settings",
 			"group": "Control Panel applets",
@@ -3237,7 +3413,16 @@
 				"module": "joy.cpl",
 				"group": 102,
 				"evidence": ["source", "binary"]
-			}
+			},
+			"also": [
+				{
+					"module": "mmsys.cpl",
+					"group": 4361,
+					"evidence": ["source"],
+					"name": "IDI_JOY_ICON",
+					"use": "Game controller"
+				}
+			]
 		},
 		{
 			"id": "kbd-delay",
@@ -3319,6 +3504,175 @@
 				"group": 17,
 				"evidence": ["source", "binary"],
 				"name": "IDI_AUDITSUCCESSICON"
+			}
+		},
+		{
+			"id": "key-back",
+			"label": "Key: Backspace",
+			"group": "Keys and input",
+			"status": "named",
+			"replaces": "On-Screen Keyboard: the Backspace key",
+			"kind": "picture",
+			"resource": {
+				"module": "osk.exe",
+				"group": 201,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "key-bottom",
+			"label": "Key: Down",
+			"group": "Keys and input",
+			"status": "named",
+			"replaces": "On-Screen Keyboard: the Down key",
+			"kind": "picture",
+			"resource": {
+				"module": "osk.exe",
+				"group": 214,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "key-caps",
+			"label": "Key: Caps Lock",
+			"group": "Keys and input",
+			"status": "named",
+			"replaces": "On-Screen Keyboard: the Caps Lock key",
+			"kind": "picture",
+			"resource": {
+				"module": "osk.exe",
+				"group": 203,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "key-home",
+			"label": "Key: Home",
+			"group": "Keys and input",
+			"status": "named",
+			"replaces": "On-Screen Keyboard: the Home key",
+			"kind": "picture",
+			"resource": {
+				"module": "osk.exe",
+				"group": 208,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "key-left",
+			"label": "Key: Left",
+			"group": "Keys and input",
+			"status": "named",
+			"replaces": "On-Screen Keyboard: the Left key",
+			"kind": "picture",
+			"resource": {
+				"module": "osk.exe",
+				"group": 211,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "key-menu",
+			"label": "Key: Menu",
+			"group": "Keys and input",
+			"status": "named",
+			"replaces": "On-Screen Keyboard: the Menu key",
+			"kind": "picture",
+			"resource": {
+				"module": "osk.exe",
+				"group": 207,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "key-pgdown",
+			"label": "Key: Page Down",
+			"group": "Keys and input",
+			"status": "named",
+			"replaces": "On-Screen Keyboard: the Page Down key",
+			"kind": "picture",
+			"resource": {
+				"module": "osk.exe",
+				"group": 210,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "key-pgup",
+			"label": "Key: Page Up",
+			"group": "Keys and input",
+			"status": "named",
+			"replaces": "On-Screen Keyboard: the Page Up key",
+			"kind": "picture",
+			"resource": {
+				"module": "osk.exe",
+				"group": 209,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "key-return",
+			"label": "Key: Return",
+			"group": "Keys and input",
+			"status": "named",
+			"replaces": "On-Screen Keyboard: the Return key",
+			"kind": "picture",
+			"resource": {
+				"module": "osk.exe",
+				"group": 204,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "key-right",
+			"label": "Key: Right",
+			"group": "Keys and input",
+			"status": "named",
+			"replaces": "On-Screen Keyboard: the Right key",
+			"kind": "picture",
+			"resource": {
+				"module": "osk.exe",
+				"group": 213,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "key-shift",
+			"label": "Key: Shift",
+			"group": "Keys and input",
+			"status": "named",
+			"replaces": "On-Screen Keyboard: the Shift key",
+			"kind": "picture",
+			"resource": {
+				"module": "osk.exe",
+				"group": 205,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "key-tab",
+			"label": "Key: Tab",
+			"group": "Keys and input",
+			"status": "named",
+			"replaces": "On-Screen Keyboard: the Tab key",
+			"kind": "picture",
+			"resource": {
+				"module": "osk.exe",
+				"group": 202,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "key-top",
+			"label": "Key: Up",
+			"group": "Keys and input",
+			"status": "named",
+			"replaces": "On-Screen Keyboard: the Up key",
+			"kind": "picture",
+			"resource": {
+				"module": "osk.exe",
+				"group": 212,
+				"evidence": ["source"]
 			}
 		},
 		{
@@ -3598,6 +3952,47 @@
 				"bitmaps": [214, 215, 216, 217],
 				"cell": 29,
 				"evidence": ["source", "binary"]
+			}
+		},
+		{
+			"id": "microphone",
+			"label": "Microphone",
+			"group": "Devices",
+			"status": "named",
+			"replaces": "Sound: microphone",
+			"kind": "picture",
+			"resource": {
+				"module": "mmsys.cpl",
+				"group": 4369,
+				"evidence": ["source"]
+			},
+			"also": [
+				{
+					"module": "mmsys.cpl",
+					"group": 4378,
+					"evidence": ["source"],
+					"use": "also takes this icon"
+				},
+				{
+					"module": "mmsys.cpl",
+					"group": 4380,
+					"evidence": ["source"],
+					"use": "also takes this icon"
+				}
+			]
+		},
+		{
+			"id": "midi",
+			"label": "MIDI",
+			"group": "Devices",
+			"status": "named",
+			"replaces": "Sound: MIDI",
+			"kind": "picture",
+			"resource": {
+				"module": "mmsys.cpl",
+				"group": 3007,
+				"evidence": ["source"],
+				"name": "IDI_MIDICON"
 			}
 		},
 		{
@@ -4277,6 +4672,19 @@
 			]
 		},
 		{
+			"id": "nocollate",
+			"label": "Uncollated copies",
+			"group": "File operations",
+			"status": "named",
+			"replaces": "Print: do not collate",
+			"kind": "picture",
+			"resource": {
+				"module": "comdlg32.dll",
+				"group": "PD32_NOCOLLATE",
+				"evidence": ["source"]
+			}
+		},
+		{
 			"id": "none",
 			"label": "None",
 			"group": "Dialog pictures",
@@ -4547,6 +4955,84 @@
 					"use": "Applications Manager category: Graphics"
 				}
 			]
+		},
+		{
+			"id": "paint-hskew",
+			"label": "Skew, horizontal",
+			"group": "Paint pictures",
+			"status": "named",
+			"replaces": "Paint: skew horizontally",
+			"kind": "picture",
+			"resource": {
+				"module": "mspaint.exe",
+				"group": 537,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "paint-hstretch",
+			"label": "Stretch, horizontal",
+			"group": "Paint pictures",
+			"status": "named",
+			"replaces": "Paint: stretch horizontally",
+			"kind": "picture",
+			"resource": {
+				"module": "mspaint.exe",
+				"group": 535,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "paint-nontransparent",
+			"label": "Draw transparent",
+			"group": "Paint pictures",
+			"status": "named",
+			"replaces": "Paint: transparent selection",
+			"kind": "picture",
+			"resource": {
+				"module": "mspaint.exe",
+				"group": 527,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "paint-transparent",
+			"label": "Draw opaque",
+			"group": "Paint pictures",
+			"status": "named",
+			"replaces": "Paint: opaque selection",
+			"kind": "picture",
+			"resource": {
+				"module": "mspaint.exe",
+				"group": 526,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "paint-vskew",
+			"label": "Skew, vertical",
+			"group": "Paint pictures",
+			"status": "named",
+			"replaces": "Paint: skew vertically",
+			"kind": "picture",
+			"resource": {
+				"module": "mspaint.exe",
+				"group": 538,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "paint-vstretch",
+			"label": "Stretch, vertical",
+			"group": "Paint pictures",
+			"status": "named",
+			"replaces": "Paint: stretch vertically",
+			"kind": "picture",
+			"resource": {
+				"module": "mspaint.exe",
+				"group": 536,
+				"evidence": ["source"]
+			}
 		},
 		{
 			"id": "partition",
@@ -5027,6 +5513,20 @@
 					"evidence": ["source"],
 					"name": "IDI_APPICO",
 					"use": "Add or Remove: a program"
+				},
+				{
+					"module": "template_mdi.exe",
+					"group": 107,
+					"evidence": ["source"],
+					"name": "IDI_MDI_APP",
+					"use": "MDI program"
+				},
+				{
+					"module": "template_mdi.exe",
+					"group": 108,
+					"evidence": ["source"],
+					"name": "IDI_SMALL",
+					"use": "MDI small icon"
 				}
 			]
 		},
@@ -6052,6 +6552,13 @@
 					"evidence": ["source"],
 					"name": "IDI_SHELL_SHUTDOWN2",
 					"use": "IDI_SHELL_SHUTDOWN2"
+				},
+				{
+					"module": "mmsys.cpl",
+					"group": 3009,
+					"evidence": ["source"],
+					"name": "IDI_SHUTDOWN_ICON",
+					"use": "Shutdown sound"
 				}
 			]
 		},
@@ -6180,6 +6687,30 @@
 					"evidence": ["source"],
 					"name": "IDI_CPLICON",
 					"use": "CMI audio applet"
+				},
+				{
+					"module": "mmsys.cpl",
+					"group": 4354,
+					"evidence": ["source"],
+					"use": "Sound device 1"
+				},
+				{
+					"module": "mmsys.cpl",
+					"group": 4363,
+					"evidence": ["source"],
+					"use": "Sound device 2"
+				},
+				{
+					"module": "mmsys.cpl",
+					"group": 4368,
+					"evidence": ["source"],
+					"use": "Sound device 3"
+				},
+				{
+					"module": "mmsys.cpl",
+					"group": 4379,
+					"evidence": ["source"],
+					"use": "Sound device 4"
 				}
 			]
 		},
@@ -6593,6 +7124,20 @@
 			}
 		},
 		{
+			"id": "vfd-config",
+			"label": "Virtual floppy drive settings",
+			"group": "Programs",
+			"status": "named",
+			"replaces": "Virtual floppy drive: settings",
+			"kind": "program",
+			"resource": {
+				"module": "vfd.dll",
+				"group": 106,
+				"evidence": ["source"],
+				"name": "IDI_CONFIG_ICON"
+			}
+		},
+		{
 			"id": "video",
 			"label": "Video file",
 			"group": "File types",
@@ -6709,6 +7254,13 @@
 					"evidence": ["source", "binary"],
 					"name": "IDI_SPEAKER_RIGHT",
 					"use": "Volume Control: the right speaker of the balance"
+				},
+				{
+					"module": "mmsys.cpl",
+					"group": 4624,
+					"evidence": ["source"],
+					"name": "IDI_SPEAKIMG",
+					"use": "Speaker"
 				}
 			]
 		},
@@ -6843,6 +7395,13 @@
 					"group": 1,
 					"evidence": ["source", "binary"],
 					"use": "Write, which starts WordPad"
+				},
+				{
+					"module": "old_wordpad.exe",
+					"group": 50,
+					"evidence": ["source"],
+					"name": "IDI_ICON",
+					"use": "WordPad (template)"
 				}
 			]
 		},

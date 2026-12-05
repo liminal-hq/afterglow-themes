@@ -253,7 +253,7 @@ test('map.json names every icon once and the arrow, and records only verified re
 	const map = JSON.parse(readFileSync(join(icons, 'map.json'), 'utf8'));
 	assert.deepEqual(map.icons.map((i) => i.id).sort(), [...ids, 'arrow'].sort());
 	const checkResource = (resource, id) => {
-		assert.match(resource.module, /^[a-z0-9]+\.(dll|exe|cpl|scr|ocx)$/, id);
+		assert.match(resource.module, /^[a-z0-9_]+\.(dll|exe|cpl|scr|ocx|ime)$/, id);
 		assert.ok(resource.evidence.length > 0, id);
 		for (const kind of resource.evidence) assert.ok(['source', 'binary'].includes(kind), id);
 		if (resource.module === 'browseui.dll') {
