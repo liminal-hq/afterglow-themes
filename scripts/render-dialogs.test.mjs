@@ -31,6 +31,7 @@ const BITMAPS = {
 	'shutdown-mark.bmp': [48, 40],
 	'shutdown-strip.bmp': [33, 330],
 	'logoff-strip.bmp': [33, 231],
+	'rdc-header.bmp': [390, 70],
 };
 
 const sums = (file) =>
@@ -58,6 +59,7 @@ test('the dialog masters match their recorded hashes, keep their licence header 
 		'gen_dialogs.py',
 		'logoff-strip.svg',
 		'outline.py',
+		'rdc-header.svg',
 		'render.py',
 		'shutdown-bg.svg',
 		'shutdown-mark.svg',

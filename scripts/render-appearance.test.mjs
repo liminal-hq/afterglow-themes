@@ -44,6 +44,7 @@ test('the master and renderer match their recorded hashes', () => {
 	const recorded = sums('SHA256SUMS.masters');
 	assert.deepEqual(Object.keys(recorded).sort(), [
 		'gen_previews.py',
+		'preview-classic.svg',
 		'preview-template.svg',
 		'render.py',
 		'theme-preview.svg',
