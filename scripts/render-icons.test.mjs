@@ -69,9 +69,16 @@ function render() {
 	return out;
 }
 
-test('the set has 252 icons, 108 hinted 16 px redraws, a 32 and 16 px profile of every icon and a 24 px one of the toolbar glyphs and the Applications Manager icons', () => {
-	assert.equal(ids.length, 252);
-	assert.equal(hinted.length, 108);
+test('every icon has a 32 and 16 px profile, a 24 px one for the toolbar glyphs and the Applications Manager icons, and the sweep keeps the set it started from', () => {
+	// the 252 icons and 108 hinted redraws of the set before the icon sweep stay; the sweep only adds
+	assert.ok(ids.length >= 252);
+	assert.ok(hinted.length >= 108);
+	for (const id of ids) {
+		assert.ok(
+			existsSync(join(svgDir, '32', `${id}.svg`)) && existsSync(join(svgDir, '16', `${id}.svg`)),
+			id,
+		);
+	}
 	for (const id of [
 		'mydocs',
 		'mypictures',
@@ -193,8 +200,13 @@ test('the set has 252 icons, 108 hinted 16 px redraws, a 32 and 16 px profile of
 
 test('the masters match their recorded hashes and keep their licence header', () => {
 	const recorded = sums('SHA256SUMS.masters');
-	// 252 icons in three profiles, 75 at 24 px, 108 hinted redraws, 3 arrow frames, the sheet, 11 generators and helpers, 35 panels and their index
-	assert.equal(Object.keys(recorded).length, 252 * 3 + 75 + 108 + 3 + 1 + 11 + 35 + 1);
+	// every icon in three profiles, the 24 px ones, the hinted redraws, 3 arrow frames, the sheet, the 11 generators and helpers of set E, the sweep's
+	// generators and its kit, 35 panels and their index
+	const sweepGenerators = readdirSync(icons).filter((f) => /^gen_sweep_.*\.py$/.test(f)).length;
+	assert.equal(
+		Object.keys(recorded).length,
+		ids.length * 3 + toolbar.length + hinted.length + 3 + 1 + 11 + sweepGenerators + 1 + 35 + 1,
+	);
 	for (const [name, hash] of Object.entries(recorded)) {
 		assert.equal(sha256(readFileSync(join(icons, name))), hash, `${name} changed`);
 		if (name.endsWith('.svg') || name.endsWith('.py')) {
@@ -287,7 +299,7 @@ test('map.json names every icon once and the arrow, and records only verified re
 	}
 	assert.deepEqual(
 		map.icons.filter((i) => i.status === 'unmapped').map((i) => i.id),
-		['cd-disc', 'clock', 'floppy-disk', 'showdesk'],
+		['cd-disc', 'clock', 'floppy-disk', 'regional-ca', 'regional-fr', 'regional-gb', 'showdesk'],
 	);
 	// The folder ids the folder icon research verified in the 0.4.16 source and binary are unchanged
 	const shell32 = Object.fromEntries(
@@ -349,8 +361,8 @@ test(
 				}
 				assert.deepEqual(seen, SIZES, `${id} frames`);
 			}
-			assert.equal(readdirSync(join(out, 'ico')).length, 253);
-			assert.equal(readdirSync(join(out, 'png')).length, 253 * 3 + toolbar.length);
+			assert.equal(readdirSync(join(out, 'ico')).length, ids.length + 1);
+			assert.equal(readdirSync(join(out, 'png')).length, (ids.length + 1) * 3 + toolbar.length);
 			// the 24 px toolbar frames: a one-frame .ico each, so the three-frame .ico stays as the shell patchers read it
 			assert.deepEqual(
 				readdirSync(join(out, 'ico24')).sort(),

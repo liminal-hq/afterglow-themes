@@ -224,10 +224,25 @@ python3 -B desktop/icons/arrows.py --variant A1 --out OUT_DIR/arrow
 cp -r OUT_DIR/icons/. desktop/icons/svg/ && cp OUT_DIR/sheet.svg desktop/icons/sheet.svg
 cp OUT_DIR/arrow/arrow-48.svg OUT_DIR/arrow/arrow-32.svg OUT_DIR/arrow/arrow-16-hinted.svg desktop/icons/arrow/
 python3 desktop/icons/gen_panels.py desktop/icons/panels    # needs DejaVu Sans, whose outlines it writes into the masters
-(cd desktop/icons && find arrow svg panels -type f | LC_ALL=C sort | xargs sha256sum > SHA256SUMS.masters && sha256sum sheet.svg gen_e.py gen_v2.py gen_v3.py gen_v4.py gen_v5.py gen_v6.py hint16_v2.py folders_g.py arrows.py gen_panels.py strips.py >> SHA256SUMS.masters)
+(cd desktop/icons && find arrow svg panels -type f | LC_ALL=C sort | xargs sha256sum > SHA256SUMS.masters && sha256sum sheet.svg gen_e.py gen_v2.py gen_v3.py gen_v4.py gen_v5.py gen_v6.py hint16_v2.py folders_g.py arrows.py gen_panels.py strips.py gen_sweep_*.py sweep_kit.py >> SHA256SUMS.masters)
 ```
 
 The sheet's text uses whatever sans-serif the renderer finds, so the contact sheet PNG in `docs/images/` is a picture for the docs and is not compared byte for byte.
+
+## The icon sweep
+
+The set above covers the slots people see first. The icon sweep fills in the rest, so that no icon slot of a built ReactOS module is left in its stock picture: new masters are drawn in `desktop/icons/gen_sweep_*.py`, one file per area, and `gen_e.py` loads every file of that name beside it, in name order, through the same `register(gen)` contract as `gen_v2.py` to `gen_v6.py`. A new file needs no change in `gen_e.py`. `sweep_kit.py` is the shared kit those files draw with (it is not itself registered): the badge discs and glyphs, folder-with-badge icons, and a small pixel toolkit for hand-placed 16 px frames in `hint16_v2.py`'s alphabet. `map.json` carries a row for every new icon, and an icon that is the same object as an existing master (a second Recycle Bin, a fourth Control Panel) is not redrawn: its slot is one more `also` entry on the master.
+
+The sweep keeps the rules of the set, and adds these:
+
+- **Two tile shapes, chosen by kind.** The dusk plate (21% corner, sky ramp, lit horizon band) for programs, Control Panel applets, games and the Afterglow mark, with the glyph inside its 28 px live area. A free-standing object (a front face over a back face, a 30% contact shadow for bodies and 20% for symbols) for folders, pages, drives, devices and toolbar symbols. Folders are always the M1 folder, never redrawn.
+- **Gold is the one accent**, rose is for error, delete and shut down, violet for question, information, security, network and globes. The lower right corner takes the badge (gold to do or to ask, rose for no, violet for network and information, paper for a clock), because the lower left quarter stays clear for the shortcut arrow.
+- **The Dusk sun** (a gold half-disc on a pale horizon inside a sky screen) appears only where the object is a screen or the system itself. The Afterglow mark is the one icon with arcs: it draws the boot logo's composition and fills the slots that held the ReactOS logo.
+- **No ReactOS logo, no Microsoft artwork, nothing traced.** Flags are our own geometry. A stock icon is a reference for which slot means what, and nothing more.
+- **16, 32 and 48 px, 32-bit, BMP frames only.** ReactOS 0.4.16 reads PNG-compressed frames but scales them down blocky, so none is written. The icons people see small in lists, the tray and Control Panel get a hand-placed 16 px frame; the older DOS and dial-up icons use the generic 16 px profile.
+- **Empty placeholders stay empty.** The 30 icon files that draw nothing in ReactOS today are left as they are.
+
+`desktop/icons/sweep-sheet.py --render OUT_DIR --batch desktop/icons/sweep/WAVE.json --reactos CHECKOUT OUT.png` writes the review sheet of one wave: the stock icon of each slot (read from a ReactOS checkout at run time; no stock file is kept here), the new icon at 48, 32 and 16 px on Dusk and on cream, and the 16 px frame at 4x. The batch files in `desktop/icons/sweep/` say which stock file each row replaces.
 
 ## Licence
 
