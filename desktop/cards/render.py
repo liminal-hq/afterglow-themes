@@ -25,7 +25,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SCALE = 4
 WIDTH, HEIGHT = 72, 112
 FACES = os.path.join(HERE, "faces")
+BACKS = ("rings", "horizon", "lantern", "moon", "ridges", "stars", "waves", "aurora", "petals", "sail", "path")  # cards.dll 55 to 65, in order
 TARGETS = (("card-back-sunset", "card-back-sunset.svg"), ("card-x", "card-x.svg"), ("card-o", "card-o.svg")) + tuple(
+	("card-back-" + name, "card-back-%s.svg" % name) for name in BACKS) + tuple(
 	("card-" + name[:-4], os.path.join("faces", name)) for name in sorted(os.listdir(FACES)) if name.endswith(".svg"))
 FELT = (0x1F, 0x25, 0x54)  # gen_cards.py's FELT, the dusk sky's deepest tone
 

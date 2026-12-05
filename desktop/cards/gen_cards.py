@@ -180,6 +180,183 @@ def mark_o():
 	return document("Afterglow empty-pile mark: the ring", "Master in the bitmap's pixels (72 x 112), drawn at 4x; replaces cards.dll bitmap 68 (OSign, cardlib's CS_EI_CIRC: Solitaire's\nempty deck, click to deal again), drawn on the proposed dusk felt (%s), so it ships with the felt patch." % FELT, body)
 
 
+# ---- the other eleven backs (cards.dll bitmaps 55 to 65, Solitaire's Deck dialog) --------------------------------------------------------------
+BACKS = []  # (file stem, resource, label, drawing)
+STOCK_FRAME = "M3.5 3.5"
+
+
+def back(stem, resource, label):
+	def register_back(draw):
+		BACKS.append((stem, resource, label, draw))
+		return draw
+	return register_back
+
+
+def back_document(stem, resource, label, body, defs=""):
+	return document("Afterglow card back: %s" % label,
+		"Master in the bitmap's pixels (72 x 112), drawn at 4x; replaces cards.dll bitmap %d (Background_%d), one of the neutral backs Solitaire's Deck dialog offers." % (
+			resource, resource - 53), body, defs)
+
+
+def panel_clip():
+	return '<clipPath id="panel"><rect x="6.5" y="6.5" width="59" height="99" rx="1.5"/></clipPath>'
+
+
+@back("rings", 55, "rings")
+def back_rings():
+	"""Ripples of a sunrise: concentric gold rings that thin out from a small sun, on the dusk sky."""
+	defs = vertical("sky", 4, 108, ((0, SKY1), (0.5, SKY4), (1, SKY1))) + panel_clip()
+	rings = "".join('<circle cx="36" cy="56" r="%s" fill="none" stroke="%s" stroke-width="%s" stroke-opacity="%s"/>' % (_n(r), ORANGE[200] if index % 2 else HORIZON, _n(1.5 - index * 0.09), _n(0.95 - index * 0.05))
+		for index, r in enumerate(range(9, 66, 5)))
+	body = frame("url(#sky)") + '<g clip-path="url(#panel)">%s</g><circle cx="36" cy="56" r="5" fill="%s"/><ellipse cx="34.5" cy="54" rx="2" ry="1.1" fill="%s" fill-opacity="0.8"/>' % (rings, ORANGE[200], PALE)
+	return back_document("rings", 55, "rings", body, defs)
+
+
+@back("horizon", 56, "horizon")
+def back_horizon():
+	"""Bands of the dusk sky stacked from night to rose with a gold line where they meet and a pale line under it."""
+	bands = [SKY1, "#262c5e", "#2e3468", SKY4, "#5a3f6c", SKY7, "#8d5160"]
+	height = 101.0 / len(bands)
+	rects = "".join('<rect x="6" y="%s" width="60" height="%s" fill="%s"/>' % (_n(5 + index * height), _n(height + 0.2), colour) for index, colour in enumerate(bands))
+	lines = "".join('<rect x="6" y="%s" width="60" height="0.9" fill="%s" fill-opacity="%s"/>' % (_n(5 + (index + 1) * height - 0.4), ORANGE[200] if index == 4 else HORIZON, "0.95" if index == 4 else "0.45") for index in range(len(bands) - 1))
+	body = frame(SKY1) + '<g clip-path="url(#panel)">%s%s</g>' % (rects, lines)
+	return back_document("horizon", 56, "horizon", body, panel_clip())
+
+
+@back("lantern", 57, "lantern")
+def back_lantern():
+	"""A paper lantern glowing gold on a string over the dusk sky, with a glow round it, a tassel and a few stars."""
+	defs = vertical("sky", 4, 108, ((0, SKY1), (1, SKY4))) + panel_clip()
+	defs += '<radialGradient id="glow" cx="36" cy="56" r="34" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="%s" stop-opacity="0.55"/><stop offset="1" stop-color="%s" stop-opacity="0"/></radialGradient>' % (ORANGE[200], ORANGE[200])
+	stars = "".join('<circle cx="%s" cy="%s" r="%s" fill="%s"/>' % (_n(x), _n(y), _n(r), PALE) for x, y, r in STARS)
+	body = "".join([frame("url(#sky)"), '<g clip-path="url(#panel)"><rect x="6" y="6" width="60" height="100" fill="url(#glow)"/>%s' % stars,
+		'<path d="M36 6 V28" stroke="%s" stroke-width="0.8"/>' % HORIZON,
+		'<rect x="31" y="26" width="10" height="3" rx="1.2" fill="%s"/><rect x="31" y="83" width="10" height="3" rx="1.2" fill="%s"/>' % (ORANGE[500], ORANGE[500]),
+		'<ellipse cx="36" cy="56" rx="16" ry="27" fill="%s"/><ellipse cx="36" cy="56" rx="10" ry="27" fill="%s"/><ellipse cx="36" cy="56" rx="4" ry="27" fill="%s"/>' % (ORANGE[300], ORANGE[200], BRAND_GOLD),
+		'<rect x="20" y="40" width="32" height="1.1" fill="%s" fill-opacity="0.6"/><rect x="20" y="72" width="32" height="1.1" fill="%s" fill-opacity="0.6"/>' % (ORANGE[500], ORANGE[500]),
+		'<path d="M36 86 V94 M33 94 H39" stroke="%s" stroke-width="1" stroke-linecap="round"/></g>' % ORANGE[200]])
+	return back_document("lantern", 57, "lantern", body, defs)
+
+
+@back("moon", 58, "moon")
+def back_moon():
+	"""A crescent moon over still water, its reflection broken into three strokes, on the night end of the dusk."""
+	horizon = 72
+	defs = vertical("sky", 4, horizon, ((0, "#141634"), (1, SKY4))) + vertical("water", horizon, 108, ((0, SKY4), (1, "#141634"))) + panel_clip()
+	stars = "".join('<circle cx="%s" cy="%s" r="%s" fill="%s"/>' % (_n(x), _n(y), _n(r), PALE) for x, y, r in STARS)
+	body = "".join([frame("url(#sky)"), '<g clip-path="url(#panel)">%s<rect x="6" y="%d" width="60" height="40" fill="url(#water)"/>' % (stars, horizon),
+		'<circle cx="36" cy="40" r="14" fill="%s"/><circle cx="41" cy="37" r="12" fill="#262c5e"/>' % BRAND_GOLD,
+		'<rect x="6" y="%s" width="60" height="1.2" fill="%s" fill-opacity="0.7"/>' % (_n(horizon - 0.6), HORIZON),
+		'<rect x="29" y="78" width="14" height="1.4" rx="0.7" fill="%s" fill-opacity="0.8"/><rect x="31" y="83" width="10" height="1.4" rx="0.7" fill="%s" fill-opacity="0.6"/><rect x="33" y="88" width="6" height="1.4" rx="0.7" fill="%s" fill-opacity="0.45"/></g>' % (BRAND_GOLD, BRAND_GOLD, BRAND_GOLD)])
+	return back_document("moon", 58, "moon", body, defs)
+
+
+@back("ridges", 59, "ridges")
+def back_ridges():
+	"""Four ridges of hills, each paler and nearer, under a rose sky with a small gold sun."""
+	defs = vertical("sky", 4, 90, ((0, SKY4), (0.6, SKY7), (1, "#a8605a"))) + panel_clip()
+	ridges = []
+	for index, (colour, base, amp) in enumerate(((SKY4, 56, 9), ("#3a3a74", 66, 8), ("#262c5e", 78, 7), ("#161a40", 90, 6))):
+		pts = ["M6 %s" % _n(base)]
+		for k in range(0, 13):
+			x = 6 + k * 5
+			pts.append("L%s %s" % (x, _n(base - amp * (0.5 + 0.5 * math.sin(k * 1.1 + index * 1.7)))))
+		pts.append("L66 108 L6 108 Z")
+		ridges.append('<path d="%s" fill="%s"/>' % (" ".join(pts), colour))
+	body = frame("url(#sky)") + '<g clip-path="url(#panel)"><circle cx="48" cy="36" r="6" fill="%s"/>%s</g>' % (ORANGE[200], "".join(ridges))
+	return back_document("ridges", 59, "ridges", body, defs)
+
+
+@back("stars", 60, "stars")
+def back_stars():
+	"""A field of small gold four-point stars on a regular grid on the night sky, a larger one in the middle."""
+	defs = vertical("sky", 4, 108, ((0, SKY1), (1, "#161a40"))) + panel_clip()
+
+	def star(cx, cy, r, colour, opacity=1):
+		k = r * 0.28
+		return '<path d="M%s %s L%s %s L%s %s L%s %s L%s %s L%s %s L%s %s L%s %s Z" fill="%s" fill-opacity="%s"/>' % (
+			_n(cx), _n(cy - r), _n(cx + k), _n(cy - k), _n(cx + r), _n(cy), _n(cx + k), _n(cy + k), _n(cx), _n(cy + r), _n(cx - k), _n(cy + k), _n(cx - r), _n(cy), _n(cx - k), _n(cy - k), colour, opacity)
+	field = []
+	for row in range(7):
+		for column in range(5):
+			x = 14 + column * 11 + (5.5 if row % 2 else 0)
+			if 8 < x < 64:
+				field.append(star(x, 14 + row * 14, 2.4, ORANGE[200], 0.8))
+	body = frame("url(#sky)") + '<g clip-path="url(#panel)">%s%s</g>' % ("".join(field), star(36, 56, 9, BRAND_GOLD))
+	return back_document("stars", 60, "stars", body, defs)
+
+
+@back("waves", 61, "waves")
+def back_waves():
+	"""Rows of gold-edged waves, offset from row to row, on the dusk sea."""
+	defs = vertical("sky", 4, 108, ((0, SKY4), (1, "#161a40"))) + panel_clip()
+	rows = []
+	for row in range(9):
+		y = 14 + row * 10.5
+		shift = 5 if row % 2 else 0
+		path = "M%s %s" % (-4 + shift, _n(y)) + "".join(" q4 -5 8 0" for _ in range(9))
+		rows.append('<path d="%s" fill="none" stroke="%s" stroke-width="1.2" stroke-opacity="%s" stroke-linecap="round"/>' % (path, ORANGE[200] if row % 3 == 0 else HORIZON, "0.9" if row % 3 == 0 else "0.6"))
+	body = frame("url(#sky)") + '<g clip-path="url(#panel)">%s</g>' % "".join(rows)
+	return back_document("waves", 61, "waves", body, defs)
+
+
+@back("aurora", 62, "aurora")
+def back_aurora():
+	"""Three soft ribbons of rose, gold and violet drifting down the night sky."""
+	defs = vertical("sky", 4, 108, ((0, "#141634"), (1, SKY1))) + panel_clip()
+	ribbons = []
+	for colour, offset, opacity in ((PURPLE[300], 0, 0.55), (RED[200], 14, 0.4), (ORANGE[200], 28, 0.5)):
+		ribbons.append('<path d="M%s 6 C%s 30 %s 50 %s 70 S%s 100 %s 108" fill="none" stroke="%s" stroke-width="9" stroke-opacity="%s" stroke-linecap="round"/>' % (
+			14 + offset, 30 + offset, 14 + offset, 28 + offset, 40 + offset, 24 + offset, colour, opacity))
+	stars = "".join('<circle cx="%s" cy="%s" r="%s" fill="%s"/>' % (_n(x), _n(y), _n(r), PALE) for x, y, r in STARS)
+	body = frame("url(#sky)") + '<g clip-path="url(#panel)">%s%s</g>' % (stars, "".join(ribbons))
+	return back_document("aurora", 62, "aurora", body, defs)
+
+
+@back("petals", 63, "petals")
+def back_petals():
+	"""Eight gold petals round a small sun, repeated at the four corners at half size, on the rose end of the dusk."""
+	defs = vertical("sky", 4, 108, ((0, SKY4), (1, SKY1))) + panel_clip()
+
+	def flower(cx, cy, scale):
+		petals = "".join('<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="%s" fill-opacity="0.9" transform="rotate(%d %s %s)"/>' % (_n(cx), _n(cy - 11 * scale), _n(3.6 * scale), _n(8 * scale), ORANGE[200] if index % 2 else BRAND_GOLD, index * 45, _n(cx), _n(cy))
+			for index in range(8))
+		return petals + '<circle cx="%s" cy="%s" r="%s" fill="%s"/>' % (_n(cx), _n(cy), _n(4 * scale), SKY7)
+	body = frame("url(#sky)") + '<g clip-path="url(#panel)">%s%s</g>' % ("".join(flower(x, y, 0.45) for x, y in ((14, 16), (58, 16), (14, 96), (58, 96))), flower(36, 56, 1))
+	return back_document("petals", 63, "petals", body, defs)
+
+
+@back("sail", 64, "sail")
+def back_sail():
+	"""A small sailing boat with a gold sail on the dusk sea under a low sun."""
+	horizon = 66
+	defs = vertical("sky", 4, horizon, ((0, SKY1), (0.6, SKY4), (1, SKY7))) + vertical("water", horizon, 108, ((0, "#262c5e"), (1, "#141634"))) + panel_clip()
+	body = "".join([frame("url(#sky)"), '<g clip-path="url(#panel)"><rect x="6" y="%d" width="60" height="42" fill="url(#water)"/>' % horizon,
+		'<circle cx="52" cy="%d" r="7" fill="%s"/>' % (horizon, ORANGE[200]),
+		'<rect x="6" y="%s" width="60" height="1.2" fill="%s" fill-opacity="0.8"/>' % (_n(horizon - 0.6), BRAND_GOLD),
+		'<path d="M34 28 V62" stroke="%s" stroke-width="1.1"/><path d="M35.5 30 L47 58 H35.5 Z" fill="%s"/><path d="M32.5 36 L24 58 H32.5 Z" fill="%s"/>' % (INDIGO[200], BRAND_GOLD, ORANGE[300]),
+		'<path d="M22 62 H48 L44 67 H26 Z" fill="%s"/>' % VOIDN_DARK,
+		'<rect x="30" y="72" width="14" height="1.3" rx="0.65" fill="%s" fill-opacity="0.7"/><rect x="26" y="77" width="22" height="1.3" rx="0.65" fill="%s" fill-opacity="0.5"/></g>' % (ORANGE[200], ORANGE[200])])
+	return back_document("sail", 64, "sail", body, defs)
+
+
+@back("path", 65, "path")
+def back_path():
+	"""A winding path of gold stepping stones climbing to a small sun at the top of the dusk sky."""
+	defs = vertical("sky", 4, 108, ((0, SKY7), (0.35, SKY4), (1, SKY1))) + panel_clip()
+	stones = []
+	for index in range(11):
+		t = index / 10
+		y = 98 - t * 74
+		x = 36 + math.sin(t * 5.2) * 14 * (1 - t * 0.5)
+		stones.append('<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="%s" fill-opacity="%s"/>' % (_n(x), _n(y), _n(6 - t * 3.6), _n(2.6 - t * 1.3), ORANGE[200], _n(0.95 - t * 0.35)))
+	body = frame("url(#sky)") + '<g clip-path="url(#panel)"><circle cx="36" cy="18" r="9" fill="%s" fill-opacity="0.35"/><circle cx="36" cy="18" r="5.5" fill="%s"/>%s</g>' % (ORANGE[200], BRAND_GOLD, "".join(stones))
+	return back_document("path", 65, "path", body, defs)
+
+
+VOIDN_DARK = "#1f2230"
+
+
 def main():
 	if len(sys.argv) != 2:
 		sys.exit("usage: gen_cards.py OUT_DIR")
@@ -192,6 +369,8 @@ def main():
 		"alternatives/card-back-lattice.svg": lattice(),
 		"alternatives/card-back-rays.svg": rays(),
 	}
+	for stem, _resource, _label, draw in BACKS:
+		files["card-back-%s.svg" % stem] = draw()
 	for name, text in files.items():
 		with open(os.path.join(out, name), "w") as handle:
 			handle.write(text)
