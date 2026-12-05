@@ -1,0 +1,598 @@
+[
+	{
+		"id": "filecheck",
+		"label": "File, checked",
+		"slot": "shell32 253, shell32 1007",
+		"stock": "dll/win32/shell32/res/icons/253.ico"
+	},
+	{
+		"id": "chart",
+		"label": "Chart",
+		"slot": "shell32 171",
+		"stock": "dll/win32/shell32/res/icons/171.ico"
+	},
+	{
+		"id": "piechart",
+		"label": "Pie chart",
+		"slot": "shell32 275",
+		"stock": "dll/win32/shell32/res/icons/275.ico"
+	},
+	{
+		"id": "contrast",
+		"label": "Light and dark",
+		"slot": "shell32 284",
+		"stock": "dll/win32/shell32/res/icons/284.ico"
+	},
+	{
+		"id": "tree",
+		"label": "Tree",
+		"slot": "shell32 42",
+		"stock": "dll/win32/shell32/res/icons/42.ico"
+	},
+	{
+		"id": "ovl-share",
+		"label": "Overlay, shared",
+		"slot": "shell32 29",
+		"stock": "dll/win32/shell32/res/icons/29.ico"
+	},
+	{
+		"id": "folder-wait",
+		"label": "Folder, working",
+		"slot": "shell32 31",
+		"stock": "dll/win32/shell32/res/icons/31.ico"
+	},
+	{
+		"id": "folder-dialup",
+		"label": "Dial-up connections",
+		"slot": "shell32 34",
+		"stock": "dll/win32/shell32/res/icons/34.ico"
+	},
+	{
+		"id": "folder-settings",
+		"label": "Settings folder",
+		"slot": "shell32 148",
+		"stock": "dll/win32/shell32/res/icons/148.ico"
+	},
+	{
+		"id": "folder-web",
+		"label": "Web folder",
+		"slot": "shell32 193",
+		"stock": "dll/win32/shell32/res/icons/193.ico"
+	},
+	{
+		"id": "folder-pointer",
+		"label": "Folder, go to",
+		"slot": "shell32 264",
+		"stock": "dll/win32/shell32/res/icons/264.ico"
+	},
+	{
+		"id": "network-newfolder",
+		"label": "New network place",
+		"slot": "shell32 258",
+		"stock": "dll/win32/shell32/res/icons/258.ico"
+	},
+	{
+		"id": "computer-locked",
+		"label": "Computer, locked",
+		"slot": "shell32 48",
+		"stock": "dll/win32/shell32/res/icons/48.ico"
+	},
+	{
+		"id": "screencolors",
+		"label": "Screen colours",
+		"slot": "shell32 270",
+		"stock": "dll/win32/shell32/res/icons/270.ico"
+	},
+	{
+		"id": "computertext",
+		"label": "Computer name",
+		"slot": "shell32 282",
+		"stock": "dll/win32/shell32/res/icons/282.ico"
+	},
+	{
+		"id": "copy-delete",
+		"label": "Copy, then delete",
+		"slot": "shell32 145",
+		"stock": "dll/win32/shell32/res/icons/145.ico"
+	},
+	{
+		"id": "folder-move",
+		"label": "Move folder",
+		"slot": "shell32 146",
+		"stock": "dll/win32/shell32/res/icons/146.ico"
+	},
+	{
+		"id": "folder-rename",
+		"label": "Rename folder",
+		"slot": "shell32 147",
+		"stock": "dll/win32/shell32/res/icons/147.ico"
+	},
+	{
+		"id": "file-move",
+		"label": "Move file",
+		"slot": "shell32 241, shell32 1005",
+		"stock": "dll/win32/shell32/res/icons/241.ico"
+	},
+	{
+		"id": "file-rename",
+		"label": "Rename file",
+		"slot": "shell32 242",
+		"stock": "dll/win32/shell32/res/icons/242.ico"
+	},
+	{
+		"id": "openwith",
+		"label": "Open with",
+		"slot": "shell32 134",
+		"stock": "dll/win32/shell32/res/icons/134.ico"
+	},
+	{
+		"id": "findcomputer",
+		"label": "Find a computer",
+		"slot": "shell32 135",
+		"stock": "dll/win32/shell32/res/icons/135.ico"
+	},
+	{
+		"id": "extprops",
+		"label": "Extended properties",
+		"slot": "shell32 174",
+		"stock": "dll/win32/shell32/res/icons/174.ico"
+	},
+	{
+		"id": "viewsettings",
+		"label": "View settings",
+		"slot": "shell32 177",
+		"stock": "dll/win32/shell32/res/icons/177.ico"
+	},
+	{
+		"id": "backup",
+		"label": "Back up",
+		"slot": "shell32 165",
+		"stock": "dll/win32/shell32/res/icons/165.ico"
+	},
+	{
+		"id": "chkdsk",
+		"label": "Check disk",
+		"slot": "shell32 166",
+		"stock": "dll/win32/shell32/res/icons/166.ico"
+	},
+	{
+		"id": "defrag",
+		"label": "Defragment",
+		"slot": "shell32 167",
+		"stock": "dll/win32/shell32/res/icons/167.ico"
+	},
+	{
+		"id": "rtf",
+		"label": "Rich text",
+		"slot": "shell32 2",
+		"stock": "dll/win32/shell32/res/icons/2.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "floppy",
+		"label": "5 12 floppy",
+		"slot": "shell32 6",
+		"stock": "dll/win32/shell32/res/icons/6.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "floppy",
+		"label": "Fdd",
+		"slot": "shell32 233",
+		"stock": "dll/win32/shell32/res/icons/233.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "floppy",
+		"label": "Fdd2",
+		"slot": "shell32 305",
+		"stock": "dll/win32/shell32/res/icons/305.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "netdriveoff",
+		"label": "Netdrive off",
+		"slot": "shell32 11",
+		"stock": "dll/win32/shell32/res/icons/11.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "network",
+		"label": "Entire network",
+		"slot": "shell32 14",
+		"stock": "dll/win32/shell32/res/icons/14.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "network",
+		"label": "Computers near me",
+		"slot": "shell32 19",
+		"stock": "dll/win32/shell32/res/icons/19.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "sleep",
+		"label": "Sleep",
+		"slot": "shell32 26",
+		"stock": "dll/win32/shell32/res/icons/26.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "hotplug",
+		"label": "Hardware remove",
+		"slot": "shell32 27",
+		"stock": "dll/win32/shell32/res/icons/27.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "shutdown",
+		"label": "Shutdown",
+		"slot": "shell32 28",
+		"stock": "dll/win32/shell32/res/icons/28.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "shutdown",
+		"label": "Turn off",
+		"slot": "shell32 221",
+		"stock": "dll/win32/shell32/res/icons/221.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "shutdown",
+		"label": "Shutdown2",
+		"slot": "shell32 8240",
+		"stock": "dll/win32/shell32/res/icons/8240.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "controlpanel",
+		"label": "Control panel2",
+		"slot": "shell32 36",
+		"stock": "dll/win32/shell32/res/icons/36.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "controlpanel",
+		"label": "Control panel4",
+		"slot": "shell32 321",
+		"stock": "dll/win32/shell32/res/icons/321.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "explorer",
+		"label": "Explorer",
+		"slot": "shell32 46",
+		"stock": "dll/win32/shell32/res/icons/46.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "recycle",
+		"label": "Trash folder",
+		"slot": "shell32 143",
+		"stock": "dll/win32/shell32/res/icons/143.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "recycle",
+		"label": "Trash file folder",
+		"slot": "shell32 144",
+		"stock": "dll/win32/shell32/res/icons/144.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "recycle",
+		"label": "Empty recycle bin1",
+		"slot": "shell32 191",
+		"stock": "dll/win32/shell32/res/icons/191.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "recycle",
+		"label": "Empty recycle bin3",
+		"slot": "shell32 254",
+		"stock": "dll/win32/shell32/res/icons/254.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "recyclefull",
+		"label": "Full recycle bin1",
+		"slot": "shell32 192",
+		"stock": "dll/win32/shell32/res/icons/192.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "recyclefull",
+		"label": "Full recycle bin2",
+		"slot": "shell32 240",
+		"stock": "dll/win32/shell32/res/icons/240.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "font",
+		"label": "Font file2",
+		"slot": "shell32 157",
+		"stock": "dll/win32/shell32/res/icons/157.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "run",
+		"label": "Run2",
+		"slot": "shell32 160",
+		"stock": "dll/win32/shell32/res/icons/160.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "star",
+		"label": "Favorites2",
+		"slot": "shell32 173",
+		"stock": "dll/win32/shell32/res/icons/173.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "netconn",
+		"label": "Network connections",
+		"slot": "shell32 175",
+		"stock": "dll/win32/shell32/res/icons/175.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "usrmgr",
+		"label": "Users2",
+		"slot": "shell32 220",
+		"stock": "dll/win32/shell32/res/icons/220.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "usrmgr",
+		"label": "Users",
+		"slot": "shell32 269",
+		"stock": "dll/win32/shell32/res/icons/269.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "usrmgr",
+		"label": "User accounts",
+		"slot": "shell32 279",
+		"stock": "dll/win32/shell32/res/icons/279.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "cd",
+		"label": "Dvd rom",
+		"slot": "shell32 222",
+		"stock": "dll/win32/shell32/res/icons/222.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "cd",
+		"label": "Dvd drive",
+		"slot": "shell32 291",
+		"stock": "dll/win32/shell32/res/icons/291.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "cd",
+		"label": "Cd rom",
+		"slot": "shell32 294",
+		"stock": "dll/win32/shell32/res/icons/294.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "cd-disc",
+		"label": "Cd",
+		"slot": "shell32 293",
+		"stock": "dll/win32/shell32/res/icons/293.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "image",
+		"label": "Picture file",
+		"slot": "shell32 226",
+		"stock": "dll/win32/shell32/res/icons/226.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "video",
+		"label": "Multimedia file",
+		"slot": "shell32 227",
+		"stock": "dll/win32/shell32/res/icons/227.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "mouse",
+		"label": "Mouse",
+		"slot": "shell32 229",
+		"stock": "dll/win32/shell32/res/icons/229.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "display",
+		"label": "Display",
+		"slot": "shell32 250",
+		"stock": "dll/win32/shell32/res/icons/250.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "help",
+		"label": "Help1",
+		"slot": "shell32 263",
+		"stock": "dll/win32/shell32/res/icons/263.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "access",
+		"label": "Accessibility",
+		"slot": "shell32 268",
+		"stock": "dll/win32/shell32/res/icons/268.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "addremove",
+		"label": "Add rem programs",
+		"slot": "shell32 271",
+		"stock": "dll/win32/shell32/res/icons/271.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "settings",
+		"label": "System gear",
+		"slot": "shell32 274",
+		"stock": "dll/win32/shell32/res/icons/274.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "cmd",
+		"label": "Cmd",
+		"slot": "shell32 278",
+		"stock": "dll/win32/shell32/res/icons/278.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "search",
+		"label": "Windows search",
+		"slot": "shell32 281",
+		"stock": "dll/win32/shell32/res/icons/281.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "search",
+		"label": "Search directory",
+		"slot": "shell32 337",
+		"stock": "dll/win32/shell32/res/icons/337.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "osk",
+		"label": "Osk",
+		"slot": "shell32 283",
+		"stock": "dll/win32/shell32/res/icons/283.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "go",
+		"label": "Go",
+		"slot": "shell32 290",
+		"stock": "dll/win32/shell32/res/icons/290.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "newfolder",
+		"label": "New folder",
+		"slot": "shell32 319",
+		"stock": "dll/win32/shell32/res/icons/319.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "disconnect",
+		"label": "Disconnect",
+		"slot": "shell32 331",
+		"stock": "dll/win32/shell32/res/icons/331.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "delpermanent",
+		"label": "Delete permanently",
+		"slot": "shell32 338",
+		"stock": "dll/win32/shell32/res/icons/338.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "down",
+		"label": "Arrown down",
+		"slot": "shell32 231",
+		"stock": "dll/win32/shell32/res/icons/231.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "down",
+		"label": "Arrown down1",
+		"slot": "shell32 232",
+		"stock": "dll/win32/shell32/res/icons/232.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "documents",
+		"label": "Pages",
+		"slot": "shell32 223",
+		"stock": "dll/win32/shell32/res/icons/223.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "documents",
+		"label": "Files",
+		"slot": "shell32 243",
+		"stock": "dll/win32/shell32/res/icons/243.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "audio",
+		"label": "Tunes",
+		"slot": "shell32 277",
+		"stock": "dll/win32/shell32/res/icons/277.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "shield",
+		"label": "Security",
+		"slot": "shell32 194",
+		"stock": "dll/win32/shell32/res/icons/194.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "lanoff",
+		"label": "Disconn",
+		"slot": "shell32 49",
+		"stock": "dll/win32/shell32/res/icons/49.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "play",
+		"label": "Icon 246",
+		"slot": "shell32 246",
+		"stock": "dll/win32/shell32/res/icons/246.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "undo",
+		"label": "Icon 255",
+		"slot": "shell32 255",
+		"stock": "dll/win32/shell32/res/icons/255.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "del",
+		"label": "Delete1",
+		"slot": "shell32 16710",
+		"stock": "dll/win32/shell32/res/icons/16710.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "del",
+		"label": "Delete2",
+		"slot": "shell32 16715",
+		"stock": "dll/win32/shell32/res/icons/16715.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "del",
+		"label": "Delete3",
+		"slot": "shell32 16717",
+		"stock": "dll/win32/shell32/res/icons/16717.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "del",
+		"label": "Delete4",
+		"slot": "shell32 16718",
+		"stock": "dll/win32/shell32/res/icons/16718.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "del",
+		"label": "Delete5",
+		"slot": "shell32 16721",
+		"stock": "dll/win32/shell32/res/icons/16721.ico",
+		"note": "reuse"
+	}
+]

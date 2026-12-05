@@ -41,6 +41,10 @@ def stock_frame(root, path, size=32):
 		wanted = [e for e in entries.entry if e.width == size]
 		best = max(wanted or entries.entry, key=lambda e: (e.width == size, e.bpp, e.width))
 		frame = entries.getimage((best.width, best.height), best.bpp).convert("RGBA")
+		if frame.width < size:  # a 16 px only icon is shown as it is, centred
+			canvas = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+			canvas.alpha_composite(frame, ((size - frame.width) // 2, (size - frame.height) // 2))
+			return canvas
 		return frame if frame.size == (size, size) else frame.resize((size, size), Image.LANCZOS)
 	except (OSError, ValueError, KeyError):
 		return None
