@@ -1,0 +1,10 @@
+<!--
+Afterglow icons, variant E (the M1 folder language for every icon): clip-soccer, Football (16 px profile)
+
+(c) Copyright 2026 Liminal HQ, Scott Morris
+SPDX-License-Identifier: Apache-2.0 OR MIT
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><clipPath id="e-clip-soccer-16-c1"><path d="M6 24 a18 18 0 1 0 36 0 a18 18 0 1 0 -36 0 Z" clip-rule="evenodd"/></clipPath></defs>
+<path d="M6 24 a18 18 0 1 0 36 0 a18 18 0 1 0 -36 0 Z" fill="#f2eff4" fill-rule="evenodd"/><g clip-path="url(#e-clip-soccer-16-c1)"><path d="M6 24 a18 18 0 1 0 36 0 a18 18 0 1 0 -36 0 Z" fill="none" stroke="#2a2840" stroke-width="6" stroke-opacity="0.6"/></g><path d="M23.512 16.349 C23.78 16.157 24.22 16.157 24.488 16.349 L30.512 20.651 C30.78 20.843 30.919 21.258 30.821 21.573 L28.679 28.427 C28.581 28.742 28.23 29 27.9 29 L20.1 29 C19.77 29 19.419 28.742 19.321 28.427 L17.179 21.573 C17.081 21.258 17.22 20.843 17.488 20.651 Z" fill="#1f2554" fill-rule="evenodd"/><path d="M24 16 V8 M31 21 L38 18 M28.5 29 L33 36 M19.5 29 L15 36 M17 21 L10 18" fill="none" stroke="#8f8da6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

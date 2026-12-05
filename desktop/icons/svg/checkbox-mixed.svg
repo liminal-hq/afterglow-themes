@@ -1,0 +1,10 @@
+<!--
+Afterglow icons, variant E (the M1 folder language for every icon): checkbox-mixed, Check box, partly on (48 master profile)
+
+(c) Copyright 2026 Liminal HQ, Scott Morris
+SPDX-License-Identifier: Apache-2.0 OR MIT
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><filter id="e-checkbox-mixed-48-b1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1"/></filter><linearGradient id="e-checkbox-mixed-48-gf5f2f5efedf3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5f2f5"/><stop offset="1" stop-color="#efedf3"/></linearGradient><clipPath id="e-checkbox-mixed-48-c1"><path d="M8 13 C8 10.25 10.25 8 13 8 L35 8 C37.75 8 40 10.25 40 13 L40 35 C40 37.75 37.75 40 35 40 L13 40 C10.25 40 8 37.75 8 35 Z" clip-rule="evenodd"/></clipPath></defs>
+<ellipse cx="25" cy="41.4" rx="13.76" ry="1.5" fill="#0a1230" opacity="0.3" filter="url(#e-checkbox-mixed-48-b1)"/><path d="M8 13 C8 10.25 10.25 8 13 8 L35 8 C37.75 8 40 10.25 40 13 L40 35 C40 37.75 37.75 40 35 40 L13 40 C10.25 40 8 37.75 8 35 Z" fill="#fbfaf6" fill-rule="evenodd"/><g clip-path="url(#e-checkbox-mixed-48-c1)"><path d="M8 13 C8 10.25 10.25 8 13 8 L35 8 C37.75 8 40 10.25 40 13 L40 35 C40 37.75 37.75 40 35 40 L13 40 C10.25 40 8 37.75 8 35 Z" fill="url(#e-checkbox-mixed-48-gf5f2f5efedf3)" fill-rule="evenodd" transform="translate(1 1)"/></g><g clip-path="url(#e-checkbox-mixed-48-c1)"><path d="M8 13 C8 10.25 10.25 8 13 8 L35 8 C37.75 8 40 10.25 40 13 L40 35 C40 37.75 37.75 40 35 40 L13 40 C10.25 40 8 37.75 8 35 Z" fill="none" stroke="#2a2840" stroke-width="2" stroke-opacity="0.3"/></g><path d="M15 18 C15 16.35 16.35 15 18 15 L30 15 C31.65 15 33 16.35 33 18 L33 30 C33 31.65 31.65 33 30 33 L18 33 C16.35 33 15 31.65 15 30 Z" fill="#ffaa40" fill-rule="evenodd"/>
+</svg>

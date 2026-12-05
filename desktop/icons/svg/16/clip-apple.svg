@@ -1,0 +1,10 @@
+<!--
+Afterglow icons, variant E (the M1 folder language for every icon): clip-apple, Apple (16 px profile)
+
+(c) Copyright 2026 Liminal HQ, Scott Morris
+SPDX-License-Identifier: Apache-2.0 OR MIT
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><clipPath id="e-clip-apple-16-c1"><path d="M24 13 C16 7 6 13 8 25 C10 37 17 43 24 39 C31 43 38 37 40 25 C42 13 32 7 24 13 Z" clip-rule="evenodd"/></clipPath><clipPath id="e-clip-apple-16-c2"><path d="M27 8 C31 4 36 5 37 8 C34 11 30 11 27 8 Z" clip-rule="evenodd"/></clipPath></defs>
+<path d="M24 13 C16 7 6 13 8 25 C10 37 17 43 24 39 C31 43 38 37 40 25 C42 13 32 7 24 13 Z" fill="#f43f5e" fill-rule="evenodd"/><g clip-path="url(#e-clip-apple-16-c1)"><path d="M24 13 C16 7 6 13 8 25 C10 37 17 43 24 39 C31 43 38 37 40 25 C42 13 32 7 24 13 Z" fill="none" stroke="#782131" stroke-width="6" stroke-opacity="0.6"/></g><path d="M24 13 C24 9 26 6 29 5" fill="none" stroke="#3a384f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 8 C31 4 36 5 37 8 C34 11 30 11 27 8 Z" fill="#ffaa40" fill-rule="evenodd"/><g clip-path="url(#e-clip-apple-16-c2)"><path d="M27 8 C31 4 36 5 37 8 C34 11 30 11 27 8 Z" fill="none" stroke="#7d5422" stroke-width="6" stroke-opacity="0.6"/></g>
+</svg>

@@ -1,0 +1,10 @@
+<!--
+Afterglow icons, variant E (the M1 folder language for every icon): clip-umbrella, Umbrella (16 px profile)
+
+(c) Copyright 2026 Liminal HQ, Scott Morris
+SPDX-License-Identifier: Apache-2.0 OR MIT
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><clipPath id="e-clip-umbrella-16-c1"><path d="M5 24 C5 11 43 11 43 24 C39 21 36 21 33 24 C30 21 26 21 24 24 C22 21 18 21 15 24 C12 21 9 21 5 24 Z" clip-rule="evenodd"/></clipPath></defs>
+<path d="M5 24 C5 11 43 11 43 24 C39 21 36 21 33 24 C30 21 26 21 24 24 C22 21 18 21 15 24 C12 21 9 21 5 24 Z" fill="#f43f5e" fill-rule="evenodd"/><g clip-path="url(#e-clip-umbrella-16-c1)"><path d="M5 24 C5 11 43 11 43 24 C39 21 36 21 33 24 C30 21 26 21 24 24 C22 21 18 21 15 24 C12 21 9 21 5 24 Z" fill="none" stroke="#782131" stroke-width="6" stroke-opacity="0.6"/></g><path d="M24 24 V38 a4 4 0 0 1 -8 0" fill="none" stroke="#1f2230" stroke-opacity="0.6" stroke-width="8.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 24 V38 a4 4 0 0 1 -8 0" fill="none" stroke="#8d97a8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.4 9.5 a1.6 1.6 0 1 0 3.2 0 a1.6 1.6 0 1 0 -3.2 0 Z" fill="#8d97a8" fill-rule="evenodd"/>
+</svg>
