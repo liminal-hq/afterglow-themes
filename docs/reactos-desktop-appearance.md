@@ -1,10 +1,10 @@
 # ReactOS desktop Appearance preview
 
-![The Afterglow Appearance preview at true size and at 2×: a Dusk sky desktop with one icon, a window with a caption bar, a menu strip, text lines and a gold button, and a taskbar with the Start orb.](images/afterglow-appearance.png)
+![The Afterglow Appearance preview at true size and at 2×: a Dusk sky desktop with one icon, a window with a dark caption bar and the classic cream body with a white text well and a button, and a taskbar with the Start orb.](images/afterglow-appearance.png)
 
 _The preview bitmap at 1× and 2× on the dialog face._
 
-The picture the second-stage Setup Appearance page (`syssetup.dll`) shows for the Afterglow style, in the place of the four stock previews (`thmclassic.bmp`, `thmlautus.bmp`, `thmlunar.bmp` and `thmmizu.bmp`). It is a miniature Dusk desktop: a sky gradient, one desktop icon, a window with a caption bar in the active title gradient, a menu strip, text lines and one gold button, and a taskbar with the Start orb. It holds no words, so no font is needed. Nothing in it is a ReactOS mark.
+The picture the second-stage Setup Appearance page (`syssetup.dll`) shows for the Afterglow style, in the place of the four stock previews (`thmclassic.bmp`, `thmlautus.bmp`, `thmlunar.bmp` and `thmmizu.bmp`). It is a miniature Dusk desktop: a sky gradient, one desktop icon, a window with a caption bar in the active title gradient and the classic client area (cream face, menu strip, white text well, black text and a push button), and a taskbar with the Start orb. The window body is cream because that is what every scheme gives: the Dark schemes change the chrome only (title bars, taskbar, Start, desktop), and the client area of every window stays the classic cream scheme. It holds no words, so no font is needed. Nothing in it is a ReactOS mark.
 
 ## The bitmap
 
@@ -22,11 +22,11 @@ The stock previews are 180 × 163, 24-bit and fully opaque: every pixel is the d
 
 ## The palette previews and the theme files
 
-Setup's Appearance page can offer each palette in a dark and a light mode. `desktop/appearance/render.py` therefore also writes ten more bitmaps, `afterglow-preview-<palette>[-light].bmp` (Dusk, Ember, Aurora, Graphite and Indigo, each dark and light), in the same 180 × 163 form. They come from one template, `preview-template.svg`, whose `{tokens}` `gen_previews.py` fills: the sky is sampled from the palette's smooth wallpaper (`assets/wallpapers/`), and the window, taskbar, Start button and sun colours come from the palette's colour scheme in `desktop/style/agdraw.py`, resolved the way `gen.py` resolves it, so a preview cannot drift from the style. The original `afterglow-preview.bmp` (the Dusk master above) is still written, unchanged.
+Setup's Appearance page can offer each palette in a dark and a light mode. `desktop/appearance/render.py` therefore also writes ten more bitmaps, `afterglow-preview-<palette>[-light].bmp` (Dusk, Ember, Aurora, Graphite and Indigo, each dark and light), in the same 180 × 163 form. They come from one template, `preview-template.svg`, whose `{tokens}` `gen_previews.py` fills: the sky is sampled from the palette's smooth wallpaper (`assets/wallpapers/`), and the window, taskbar, Start button and sun colours come from the palette's colour scheme in `desktop/style/agdraw.py`, resolved the way `gen.py` resolves it, so a preview cannot drift from the style. The window body in all ten is the classic client area (dialog face `#d4d0c8`, white wells, black text, `style/ini/normal.ini` `[SysMetrics]`), inside the palette's own chrome, because the Dark schemes change only the chrome: showing a dark window body would promise something the disc does not build (dark windows are a possible later option). The original `afterglow-preview.bmp` (the Dusk master above) is written too, drawn the same way.
 
 Each palette and mode is also a Windows-format `.theme` file in `desktop/themes/` (`render.py OUT_DIR` writes `dusk.theme`, `dusk-light.theme`, `ember.theme` and so on). A file has `[VisualStyles]` (`Path` is `%WINDIR%\Resources\Themes\Afterglow\afterglow.msstyles`, `ColorStyle` is the scheme's name such as `Ember Light`, `Size` is `Normal`), `[Control Panel\Desktop]` (the wallpaper `%SystemRoot%\Web\Wallpaper\Ember Light.bmp`, centred fill: `TileWallpaper=0`, `WallpaperStyle=10`) and `[Control Panel\Cursors]` (`DefaultValue=Afterglow Default`, the colourful default scheme by the name the fork registers it under, because ReactOS keeps its pointer schemes in the registry). The wallpaper names are the ones `desktop/wallpapers/render.py` writes. `scripts/render-themes.test.mjs` checks that every `ColorStyle` is a scheme the style has.
 
-Not verified here: nothing has been seen in a running ReactOS. The previews were checked on a contact sheet only, and whether the Appearance page's code accepts the extra `.theme` sections is for the fork to confirm.
+Not verified here: nothing has been seen in a running ReactOS. The previews were checked on a contact sheet only (and the Dark ones against the client look seen on a running disc, where windows are cream under dark chrome), and whether the Appearance page's code accepts the extra `.theme` sections is for the fork to confirm.
 
 ## Changing the master
 

@@ -5,7 +5,8 @@
 #
 # Every colour in a preview comes from one of two places. The sky is sampled from the palette's own wallpaper (the smooth scene in
 # assets/wallpapers/, drawn small by rsvg-convert and read down a column at the left, clear of the sun), so the picture matches the
-# desktop the theme sets. The window, taskbar, Start button and the rest come from the palette's colour scheme in style/agdraw.py,
+# desktop the theme sets. The window body is the classic cream client area every scheme gives (only the chrome follows the scheme); the
+# window frame, caption, taskbar, Start button and the rest come from the palette's colour scheme in style/agdraw.py,
 # resolved the way gen.py resolves it (use_scheme), so the preview can never drift from the style. The sun is the scene's own sun
 # colour, drawn small at the upper right, because the window hides the real one.
 import functools
@@ -84,7 +85,15 @@ def tokens(colour):
 		t[f"ramp{i}"] = hexcolour(ramp[i])
 	t.update(
 		outline=hexcolour(P["tile"]),
-		body=hexcolour(P["raised2"]) if light else hexcolour(agdraw.mix(ramp[0], P["night"], 0.4)),
+		tray=hexcolour(P["raised2"]) if light else hexcolour(agdraw.mix(ramp[0], P["night"], 0.4)),
+		# The client area is the classic cream scheme in every colour scheme (style/ini/normal.ini [SysMetrics]): only the chrome changes.
+		client=hexcolour(P["cream"]),
+		client_hi=hexcolour(P["cream_hi"]),
+		client_lo=hexcolour(P["shadow"]),
+		client_shadow=hexcolour(P["shadow"]),
+		well=hexcolour(P["white"]),
+		client_text="#000000",
+		client_muted=hexcolour(P["shadow"]),
 		accent=hexcolour(P["gold"]),
 		accent_light=hexcolour(P["gold_light"]),
 		accent_down=hexcolour(agdraw.mix(P["gold"], P["night"] if not light else agdraw.rgb("#000000"), 0.25)),
