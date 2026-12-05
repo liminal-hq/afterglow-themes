@@ -7246,6 +7246,114 @@
 			"resource": null
 		},
 		{
+			"id": "favadd",
+			"label": "Add to Favourites",
+			"group": "Toolbar glyphs",
+			"status": "named",
+			"replaces": "toolbar strip cells (see bitmaps: the strips that list this glyph in strips.py)",
+			"kind": "strip",
+			"resource": null
+		},
+		{
+			"id": "newwindow",
+			"label": "New window",
+			"group": "Toolbar glyphs",
+			"status": "named",
+			"replaces": "toolbar strip cells (see bitmaps: the strips that list this glyph in strips.py)",
+			"kind": "strip",
+			"resource": null
+		},
+		{
+			"id": "viewdetails",
+			"label": "Details view",
+			"group": "Toolbar glyphs",
+			"status": "named",
+			"replaces": "toolbar strip cells (see bitmaps: the strips that list this glyph in strips.py)",
+			"kind": "strip",
+			"resource": null
+		},
+		{
+			"id": "sorttype",
+			"label": "Sort by type",
+			"group": "Toolbar glyphs",
+			"status": "named",
+			"replaces": "toolbar strip cells (see bitmaps: the strips that list this glyph in strips.py)",
+			"kind": "strip",
+			"resource": null
+		},
+		{
+			"id": "sortsize",
+			"label": "Sort by size",
+			"group": "Toolbar glyphs",
+			"status": "named",
+			"replaces": "toolbar strip cells (see bitmaps: the strips that list this glyph in strips.py)",
+			"kind": "strip",
+			"resource": null
+		},
+		{
+			"id": "sortdate",
+			"label": "Sort by date",
+			"group": "Toolbar glyphs",
+			"status": "named",
+			"replaces": "toolbar strip cells (see bitmaps: the strips that list this glyph in strips.py)",
+			"kind": "strip",
+			"resource": null
+		},
+		{
+			"id": "transfer",
+			"label": "Move or copy items",
+			"group": "Toolbar glyphs",
+			"status": "named",
+			"replaces": "toolbar strip cells (see bitmaps: the strips that list this glyph in strips.py)",
+			"kind": "strip",
+			"resource": null
+		},
+		{
+			"id": "handheld",
+			"label": "Portable device",
+			"group": "Toolbar glyphs",
+			"status": "named",
+			"replaces": "toolbar strip cells (see bitmaps: the strips that list this glyph in strips.py)",
+			"kind": "strip",
+			"resource": null
+		},
+		{
+			"id": "handheldsync",
+			"label": "Portable device, syncing",
+			"group": "Toolbar glyphs",
+			"status": "named",
+			"replaces": "toolbar strip cells (see bitmaps: the strips that list this glyph in strips.py)",
+			"kind": "strip",
+			"resource": null
+		},
+		{
+			"id": "docin",
+			"label": "Import into a document",
+			"group": "Toolbar glyphs",
+			"status": "named",
+			"replaces": "toolbar strip cells (see bitmaps: the strips that list this glyph in strips.py)",
+			"kind": "strip",
+			"resource": null
+		},
+		{
+			"id": "docout",
+			"label": "Export from a document",
+			"group": "Toolbar glyphs",
+			"status": "named",
+			"replaces": "toolbar strip cells (see bitmaps: the strips that list this glyph in strips.py)",
+			"kind": "strip",
+			"resource": null
+		},
+		{
+			"id": "textab",
+			"label": "Text and names",
+			"group": "Toolbar glyphs",
+			"status": "named",
+			"replaces": "toolbar strip cells (see bitmaps: the strips that list this glyph in strips.py)",
+			"kind": "strip",
+			"resource": null
+		},
+		{
 			"id": "sound",
 			"label": "Sound and Audio",
 			"group": "Control Panel applets",

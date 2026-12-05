@@ -43,7 +43,7 @@ STRIPS = {
 # stock cell repeats another (the three views, Search twice) the cell repeats the glyph too.
 EXPLORER = ["back", "forward", "star", "favadd", "newwindow", "cut", "copyclip", "paste", "undo", "redo", "del", "doc", "folderopen", "install",
 	"printpreview", "properties", "help", "search", "search", "printer", "view-large", "view-small", "views", "viewdetails", "sortname", "sorttype",
-	"sortsize", "sortdate", "up", "mapdrive", "disconnect", "newfolder", "views", "go", "transfer", "handheld", "handheld-sync", "views", "views",
+	"sortsize", "sortdate", "up", "mapdrive", "disconnect", "newfolder", "views", "go", "transfer", "handheld", "handheldsync", "views", "views",
 	"textab", "viewdetails", "docin", "docout", "folders", "move", "copy", "folderopts"]
 assert len(EXPLORER) == 47
 STRIPS["explorer-sm"] = (16, EXPLORER, "alpha", None, None)

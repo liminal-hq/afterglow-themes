@@ -125,7 +125,7 @@ def draw_handheld(p):
 	handheld(p)
 
 
-@glyph("handheld-sync", "Portable device, syncing")
+@glyph("handheldsync", "Portable device, syncing")
 def draw_handheld_sync(p):
 	handheld(p)
 	p.face(K.circ(36, 36, 8), K.G["gold"])
