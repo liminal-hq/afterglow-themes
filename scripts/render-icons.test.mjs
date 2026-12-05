@@ -57,7 +57,7 @@ function bitmapsDrawnHere() {
 	return [
 		...new Set(
 			map.bitmaps
-				.filter((bitmap) => /^desktop\/icons\/(strips\.py|panels\/)/.test(bitmap.file))
+				.filter((bitmap) => /^desktop\/icons\/(strips\.py|programs\.py|panels\/)/.test(bitmap.file))
 				.map((bitmap) => bitmap.bitmap),
 		),
 	];
@@ -212,12 +212,12 @@ test('every icon has a 32 and 16 px profile, a 24 px one for the toolbar glyphs 
 
 test('the masters match their recorded hashes and keep their licence header', () => {
 	const recorded = sums('SHA256SUMS.masters');
-	// every icon in three profiles, the 24 px ones, the hinted redraws, 3 arrow frames, the sheet, the 11 generators and helpers of set E, the sweep's
+	// every icon in three profiles, the 24 px ones, the hinted redraws, 3 arrow frames, the sheet, the 12 generators and helpers of set E, the sweep's
 	// generators and its kit, 35 panels and their index
 	const sweepGenerators = readdirSync(icons).filter((f) => /^gen_sweep_.*\.py$/.test(f)).length;
 	assert.equal(
 		Object.keys(recorded).length,
-		ids.length * 3 + toolbar.length + hinted.length + 3 + 1 + 11 + sweepGenerators + 1 + 35 + 1,
+		ids.length * 3 + toolbar.length + hinted.length + 3 + 1 + 12 + sweepGenerators + 1 + 35 + 1,
 	);
 	for (const [name, hash] of Object.entries(recorded)) {
 		assert.equal(sha256(readFileSync(join(icons, name))), hash, `${name} changed`);
@@ -550,7 +550,7 @@ test(
 		const out = render();
 		try {
 			for (const entry of map.bitmaps.filter((bitmap) =>
-				/^desktop\/icons\/(strips\.py|panels\/)/.test(bitmap.file),
+				/^desktop\/icons\/(strips\.py|programs\.py|panels\/)/.test(bitmap.file),
 			)) {
 				const bmp = readFileSync(join(out, entry.bitmap));
 				assert.equal(bmp.toString('latin1', 0, 2), 'BM', entry.bitmap);
@@ -558,12 +558,15 @@ test(
 				assert.deepEqual([bmp.readInt32LE(18), bmp.readInt32LE(22)], entry.size, entry.bitmap);
 				const bits = bmp.readUInt16LE(28);
 				assert.ok(
-					bits === 24 || (bits === 32 && entry.bits === 32),
+					bits === 24 || ((bits === 32 || bits === 4) && entry.bits === bits),
 					`${entry.bitmap} is ${bits}-bit`,
 				);
 				assert.equal(bmp.readUInt32LE(30), 0, `${entry.bitmap} is BI_RGB`);
 				const row = Math.ceil((entry.size[0] * bits) / 8 / 4) * 4;
-				assert.equal(bmp.length, 54 + row * entry.size[1], `${entry.bitmap} length`);
+				// a 4-bit file carries its 16-entry colour table before the pixels
+				const table = bits === 4 ? 64 : 0;
+				assert.equal(bmp.readUInt32LE(10), 54 + table, `${entry.bitmap} pixel offset`);
+				assert.equal(bmp.length, 54 + table + row * entry.size[1], `${entry.bitmap} length`);
 			}
 		} finally {
 			rmSync(out, { recursive: true, force: true });
