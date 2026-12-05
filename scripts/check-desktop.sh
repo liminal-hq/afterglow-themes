@@ -24,6 +24,9 @@
 # compares them with desktop/dialogs/SHA256SUMS and checks the docs preview PNG by pixels. The card art (desktop/cards: the back, the
 # empty-pile marks and the faces) is checked the same way, and the faces and the review-only face sets are also written again and compared.
 #
+# Also draws the file copy and delete animations (desktop/avi/gen_avi.py, needs rsvg-convert and Pillow) and compares the two AVI files with
+# desktop/avi/SHA256SUMS.
+#
 # Also hashes the Setup art masters (desktop/setup), renders the Setup watermark, header mark and live logo (desktop/setup/render.py, needs
 # rsvg-convert and Pillow), compares the five BMPs with desktop/setup/SHA256SUMS, runs desktop/setup/test_setup.py and checks the docs preview
 # PNG by pixels.
@@ -474,5 +477,21 @@ else
 	status=1
 fi
 
-[ "$status" -eq 0 ] && echo "Desktop style, pointers, logon, boot, Start, Appearance preview, icon, dialog, Setup and card art are reproducible."
+# The file copy and delete animations (desktop/avi/gen_avi.py, needs rsvg-convert and Pillow): the generator is hashed, the two AVI files are
+# rendered fresh and compared with desktop/avi/SHA256SUMS.
+if (cd desktop/avi && sha256sum --check --quiet SHA256SUMS.masters); then
+	echo "the animation generator matches desktop/avi/SHA256SUMS.masters"
+else
+	echo "the animation generator changed: if that is intended, run (cd desktop/avi && sha256sum gen_avi.py > SHA256SUMS.masters) and render the AVI files again"
+	status=1
+fi
+python3 -B desktop/avi/gen_avi.py "$out/avi"
+if (cd "$out/avi" && sha256sum --check --quiet "$root/desktop/avi/SHA256SUMS"); then
+	echo "the file copy and delete animations match desktop/avi/SHA256SUMS"
+else
+	echo "an animation does not match desktop/avi/SHA256SUMS: the generator changed, so look at $out/avi, then record the new hashes with (cd OUT_DIR && sha256sum 160+161+167+168.avi 164+169.avi > desktop/avi/SHA256SUMS)"
+	status=1
+fi
+
+[ "$status" -eq 0 ] && echo "Desktop style, pointers, logon, boot, Start, Appearance preview, icon, dialog, Setup, card and animation art are reproducible."
 exit "$status"
