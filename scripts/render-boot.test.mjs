@@ -84,9 +84,13 @@ function pixelsRle4(bmp, width = WIDTH, height = HEIGHT) {
 test('the master and palette match their recorded hashes', () => {
 	const recorded = sums('SHA256SUMS.masters');
 	assert.deepEqual(Object.keys(recorded).sort(), [
+		'boot-logo-xmas.svg',
 		'boot-logo.svg',
 		'copyright.svg',
 		'gen_copyright.py',
+		'gen_hibernate.py',
+		'hibernate.svg',
+		'palette-xmas.json',
 		'palette.json',
 	]);
 	for (const [name, hash] of Object.entries(recorded)) {
@@ -308,6 +312,116 @@ test(
 			const report = readFileSync(join(first, 'afterglow-copyright-report.txt'), 'utf8');
 			assert.match(report, /drawn at x 465, y 434 /);
 			assert.ok(465 > 22 + 185 && 434 > 23 + 366 && 434 + 26 < 474);
+		} finally {
+			rmSync(first, { recursive: true, force: true });
+			rmSync(second, { recursive: true, force: true });
+		}
+	},
+);
+
+const xmasPalette = JSON.parse(readFileSync(join(boot, 'palette-xmas.json'), 'utf8'));
+
+test('the Christmas palette is the logo palette with only entry 10 changed, still distinct in six bits', () => {
+	assert.equal(xmasPalette.entries.length, 16);
+	assert.deepEqual(xmasPalette.size, palette.size);
+	assert.deepEqual(xmasPalette.progressBox, palette.progressBox);
+	assert.equal(xmasPalette.slot, palette.slot);
+	xmasPalette.entries.forEach((entry, i) => {
+		if (i === 10) {
+			assert.equal(entry.rgb, '#c8323c');
+			assert.notEqual(entry.rgb, palette.entries[i].rgb);
+		} else {
+			assert.deepEqual(entry, palette.entries[i], `entry ${i}`);
+		}
+		const shown = [1, 3, 5].map((at) => {
+			const dac = parseInt(entry.rgb.slice(at, at + 2), 16) >> 2;
+			return ((dac << 2) | (dac & 1 ? 3 : 0)).toString(16).padStart(2, '0');
+		});
+		assert.equal(entry.shown, `#${shown.join('')}`);
+	});
+	assert.equal(new Set(xmasPalette.entries.map((e) => e.dac.join())).size, 16);
+});
+
+test('the Christmas master is the logo canvas with licence header, palette fills and no ReactOS art', () => {
+	const svg = readFileSync(join(boot, 'boot-logo-xmas.svg'), 'utf8');
+	assert.match(svg, /SPDX-License-Identifier: Apache-2\.0 OR MIT/);
+	assert.match(svg, /\(c\) Copyright 2026 Liminal HQ, Scott Morris/);
+	const [w, h] = [WIDTH * 4, HEIGHT * 4];
+	assert.ok(svg.includes(`width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"`));
+	assert.ok(!/<text[\s>]|<script|<image|ReactOS logo/i.test(svg));
+	const known = new Set(xmasPalette.entries.map((e) => e.rgb));
+	for (const [, fill] of svg.matchAll(/fill="(#[0-9a-f]{6})"/g)) assert.ok(known.has(fill), fill);
+	assert.ok(svg.includes('fill="#c8323c"'), 'the hat is red');
+});
+
+test(
+	'the Christmas logo is the same size and slot, in its own palette, uses all 16 indices, keeps the box clear and has the recorded hashes',
+	needTools,
+	() => {
+		const out = render();
+		try {
+			const plain = readFileSync(join(out, 'afterglow-logo-xmas-4bit.bmp'));
+			const rle = readFileSync(join(out, 'afterglow-logo-xmas-rle4.bmp'));
+			assert.equal(rle.readInt32LE(18), WIDTH);
+			assert.equal(rle.readInt32LE(22), HEIGHT);
+			assert.equal(rle.readUInt32LE(30), 2, 'BI_RLE4');
+			assert.ok(rle.length - 14 <= palette.slot, 'fits the slot');
+			xmasPalette.entries.forEach((entry, i) => {
+				const at = 54 + i * 4;
+				const rgb = [rle[at + 2], rle[at + 1], rle[at]].map((v) => v.toString(16).padStart(2, '0'));
+				assert.equal(`#${rgb.join('')}`, entry.rgb);
+			});
+			assert.deepEqual(pixelsRle4(rle), pixels4(plain));
+			const rows = pixels4(plain);
+			assert.equal(new Set(rows.flat()).size, 16);
+			const { x, y, width, height } = palette.progressBox;
+			for (let j = y; j < y + height; j++) {
+				for (let i = x; i < x + width; i++) assert.equal(rows[j][i], 0, `${i},${j}`);
+			}
+			const recorded = sums('SHA256SUMS');
+			assert.equal(sha256(plain), recorded['afterglow-logo-xmas-4bit.bmp']);
+			assert.equal(sha256(rle), recorded['afterglow-logo-xmas-rle4.bmp']);
+		} finally {
+			rmSync(out, { recursive: true, force: true });
+		}
+	},
+);
+
+test('the hibernate master is four times its 278 x 15 bitmap, with a licence header and outlined type', () => {
+	const svg = readFileSync(join(boot, 'hibernate.svg'), 'utf8');
+	assert.match(svg, /SPDX-License-Identifier: Apache-2\.0 OR MIT/);
+	assert.ok(svg.includes('width="1112" height="60" viewBox="0 0 1112 60"'));
+	assert.ok(!/<text[\s>]|<script|<image/i.test(svg), 'shapes only');
+	const fills = new Set([...svg.matchAll(/fill="(#[0-9a-f]{6})"/g)].map((m) => m[1]));
+	assert.deepEqual(
+		[...fills].sort(),
+		[palette.entries[0].rgb, palette.entries[13].rgb, palette.entries[15].rgb].sort(),
+	);
+});
+
+test(
+	'the hibernate strip is 278 x 15 RLE4 in the logo palette, uses indices 0, 13 and 15 only and has the recorded hash',
+	needTools,
+	() => {
+		const [first, second] = [render(), render()];
+		try {
+			const rle = readFileSync(join(first, 'afterglow-hibernate-rle4.bmp'));
+			assert.equal(rle.readInt32LE(18), 278);
+			assert.equal(rle.readInt32LE(22), 15);
+			assert.equal(rle.readUInt32LE(30), 2, 'BI_RLE4');
+			const logo = readFileSync(join(first, 'afterglow-logo-rle4.bmp'));
+			assert.equal(rle.subarray(54, 118).compare(logo, 54, 118), 0, "the logo's palette");
+			const rows = pixelsRle4(rle, 278, 15);
+			assert.deepEqual(
+				[...new Set(rows.flat())].sort((a, b) => a - b),
+				[0, 13, 15],
+			);
+			for (let y = 0; y < 15; y++) {
+				for (let x = 0; x < 100; x++) assert.notEqual(rows[y][x], 13, 'no gold in the type');
+				for (let x = 100; x < 278; x++) assert.notEqual(rows[y][x], 15, 'no cream in the box');
+			}
+			assert.deepEqual(rle, readFileSync(join(second, 'afterglow-hibernate-rle4.bmp')));
+			assert.equal(sha256(rle), sums('SHA256SUMS')['afterglow-hibernate-rle4.bmp']);
 		} finally {
 			rmSync(first, { recursive: true, force: true });
 			rmSync(second, { recursive: true, force: true });
