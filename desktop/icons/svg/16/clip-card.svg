@@ -1,0 +1,10 @@
+<!--
+Afterglow icons, variant E (the M1 folder language for every icon): clip-card, Picture card (16 px profile)
+
+(c) Copyright 2026 Liminal HQ, Scott Morris
+SPDX-License-Identifier: Apache-2.0 OR MIT
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><clipPath id="e-clip-card-16-c1"><path d="M8 9 C8 7.35 9.35 6 11 6 L37 6 C38.65 6 40 7.35 40 9 L40 39 C40 40.65 38.65 42 37 42 L11 42 C9.35 42 8 40.65 8 39 Z" clip-rule="evenodd"/></clipPath><clipPath id="e-clip-card-16-c2"><path d="M24 12 L27 20 H36 L29 25 L32 34 L24 28 L16 34 L19 25 L12 20 H21 Z" clip-rule="evenodd"/></clipPath></defs>
+<path d="M8 9 C8 7.35 9.35 6 11 6 L37 6 C38.65 6 40 7.35 40 9 L40 39 C40 40.65 38.65 42 37 42 L11 42 C9.35 42 8 40.65 8 39 Z" fill="#f2eff4" fill-rule="evenodd"/><g clip-path="url(#e-clip-card-16-c1)"><path d="M8 9 C8 7.35 9.35 6 11 6 L37 6 C38.65 6 40 7.35 40 9 L40 39 C40 40.65 38.65 42 37 42 L11 42 C9.35 42 8 40.65 8 39 Z" fill="none" stroke="#2a2840" stroke-width="6" stroke-opacity="0.6"/></g><path d="M24 12 L27 20 H36 L29 25 L32 34 L24 28 L16 34 L19 25 L12 20 H21 Z" fill="#ffaa40" fill-rule="evenodd"/><g clip-path="url(#e-clip-card-16-c2)"><path d="M24 12 L27 20 H36 L29 25 L32 34 L24 28 L16 34 L19 25 L12 20 H21 Z" fill="none" stroke="#7d5422" stroke-width="6" stroke-opacity="0.6"/></g>
+</svg>

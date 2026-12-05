@@ -1,0 +1,376 @@
+[
+	{
+		"id": "pc-at",
+		"label": "PC AT",
+		"slot": "ntvdm 5, ntvdm 2, ntvdm 3, ntvdm 4",
+		"stock": "subsystems/mvdm/ntvdm/res/pc_at.ico"
+	},
+	{
+		"id": "pc-xt",
+		"label": "PC XT",
+		"slot": "ntvdm 10, ntvdm 6, ntvdm 7, ntvdm 8, ntvdm 9",
+		"stock": "subsystems/mvdm/ntvdm/res/pc_xt.ico"
+	},
+	{
+		"id": "modem",
+		"label": "Modem",
+		"slot": "modemui 700",
+		"stock": "dll/win32/modemui/res/700.ico"
+	},
+	{
+		"id": "cable",
+		"label": "Cable",
+		"slot": "rasdlg 54",
+		"stock": "dll/win32/rasdlg/res/icons/54.ico"
+	},
+	{
+		"id": "multilink",
+		"label": "Multilink",
+		"slot": "rasdlg 58",
+		"stock": "dll/win32/rasdlg/res/icons/58.ico"
+	},
+	{
+		"id": "computer-shared",
+		"label": "Shared computer",
+		"slot": "rasdlg 59",
+		"stock": "dll/win32/rasdlg/res/icons/59.ico"
+	},
+	{
+		"id": "computer-web",
+		"label": "Computer on the Internet",
+		"slot": "rasdlg 563",
+		"stock": "dll/win32/rasdlg/res/icons/563.ico"
+	},
+	{
+		"id": "checkbox-on",
+		"label": "Check box, on",
+		"slot": "rasdlg 50, rasdlg 61",
+		"stock": "dll/win32/rasdlg/res/icons/50.ico"
+	},
+	{
+		"id": "checkbox-off",
+		"label": "Check box, off",
+		"slot": "rasdlg 51",
+		"stock": "dll/win32/rasdlg/res/icons/51.ico"
+	},
+	{
+		"id": "checkbox-grey",
+		"label": "Check box, disabled",
+		"slot": "rasdlg 60",
+		"stock": "dll/win32/rasdlg/res/icons/60.ico"
+	},
+	{
+		"id": "checkbox-mixed",
+		"label": "Check box, partly on",
+		"slot": "rasdlg 62, rasdlg 63",
+		"stock": "dll/win32/rasdlg/res/icons/62.ico"
+	},
+	{
+		"id": "clip-umbrella",
+		"label": "Umbrella",
+		"slot": "pifmgr 2",
+		"stock": "subsystems/mvdm/pifmgr/res/02.ico"
+	},
+	{
+		"id": "clip-block",
+		"label": "Toy block",
+		"slot": "pifmgr 3",
+		"stock": "subsystems/mvdm/pifmgr/res/03.ico"
+	},
+	{
+		"id": "clip-news",
+		"label": "Newspapers",
+		"slot": "pifmgr 4",
+		"stock": "subsystems/mvdm/pifmgr/res/04.ico"
+	},
+	{
+		"id": "clip-apple",
+		"label": "Apple",
+		"slot": "pifmgr 5",
+		"stock": "subsystems/mvdm/pifmgr/res/05.ico"
+	},
+	{
+		"id": "clip-storm",
+		"label": "Storm",
+		"slot": "pifmgr 6",
+		"stock": "subsystems/mvdm/pifmgr/res/06.ico"
+	},
+	{
+		"id": "clip-ball",
+		"label": "Beach ball",
+		"slot": "pifmgr 8",
+		"stock": "subsystems/mvdm/pifmgr/res_alt/08.ico"
+	},
+	{
+		"id": "clip-bulb",
+		"label": "Light bulb",
+		"slot": "pifmgr 9",
+		"stock": "subsystems/mvdm/pifmgr/res/09.ico"
+	},
+	{
+		"id": "clip-column",
+		"label": "Column",
+		"slot": "pifmgr 11",
+		"stock": "subsystems/mvdm/pifmgr/res/11.ico"
+	},
+	{
+		"id": "clip-money",
+		"label": "Money bag",
+		"slot": "pifmgr 12",
+		"stock": "subsystems/mvdm/pifmgr/res/12.ico"
+	},
+	{
+		"id": "clip-cabinet",
+		"label": "File cabinet",
+		"slot": "pifmgr 15",
+		"stock": "subsystems/mvdm/pifmgr/res/15.ico"
+	},
+	{
+		"id": "clip-board",
+		"label": "Blackboard",
+		"slot": "pifmgr 17",
+		"stock": "subsystems/mvdm/pifmgr/res/17.ico"
+	},
+	{
+		"id": "clip-card",
+		"label": "Picture card",
+		"slot": "pifmgr 18",
+		"stock": "subsystems/mvdm/pifmgr/res/18.ico"
+	},
+	{
+		"id": "clip-pencil",
+		"label": "Pencil",
+		"slot": "pifmgr 19",
+		"stock": "subsystems/mvdm/pifmgr/res/19.ico"
+	},
+	{
+		"id": "clip-domino",
+		"label": "Domino",
+		"slot": "pifmgr 24",
+		"stock": "subsystems/mvdm/pifmgr/res_alt/24.ico"
+	},
+	{
+		"id": "clip-soccer",
+		"label": "Football",
+		"slot": "pifmgr 26",
+		"stock": "subsystems/mvdm/pifmgr/res_alt/26.ico"
+	},
+	{
+		"id": "clip-flag",
+		"label": "Chequered flag",
+		"slot": "pifmgr 29",
+		"stock": "subsystems/mvdm/pifmgr/res_alt/29.ico"
+	},
+	{
+		"id": "clip-lifebuoy",
+		"label": "Lifebuoy",
+		"slot": "pifmgr 32",
+		"stock": "subsystems/mvdm/pifmgr/res_alt/32.ico"
+	},
+	{
+		"id": "clip-traffic",
+		"label": "Traffic light",
+		"slot": "pifmgr 33",
+		"stock": "subsystems/mvdm/pifmgr/res_alt/33.ico"
+	},
+	{
+		"id": "clip-rabbit",
+		"label": "Rabbit",
+		"slot": "pifmgr 34",
+		"stock": "subsystems/mvdm/pifmgr/res/34.ico"
+	},
+	{
+		"id": "clip-swords",
+		"label": "Crossed swords",
+		"slot": "pifmgr 36",
+		"stock": "subsystems/mvdm/pifmgr/res_alt/36.ico"
+	},
+	{
+		"id": "clip-shield",
+		"label": "Shield and sword",
+		"slot": "pifmgr 37",
+		"stock": "subsystems/mvdm/pifmgr/res_alt/37.ico"
+	},
+	{
+		"id": "telephon",
+		"label": "Modem: telephone",
+		"slot": "modemui 5100",
+		"stock": "dll/win32/modemui/res/5100.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "telephon",
+		"label": "Modem: telephone, small",
+		"slot": "modemui 701",
+		"stock": "dll/win32/modemui/res/701.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "devcard",
+		"label": "Modem: card",
+		"slot": "modemui 702",
+		"stock": "dll/win32/modemui/res/702.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "telephon",
+		"label": "Dial-up: telephone",
+		"slot": "rasdlg 15102",
+		"stock": "dll/win32/rasdlg/res/icons/15102.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "telephon",
+		"label": "Dial-up: modem phone",
+		"slot": "rasdlg 52",
+		"stock": "dll/win32/rasdlg/res/icons/52.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "devcard",
+		"label": "Dial-up: card",
+		"slot": "rasdlg 53",
+		"stock": "dll/win32/rasdlg/res/icons/53.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "telephon",
+		"label": "Dial-up: phone, small",
+		"slot": "rasdlg 55",
+		"stock": "dll/win32/rasdlg/res/icons/55.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "mycomputer",
+		"label": "Dial-up: a computer",
+		"slot": "rasdlg 56",
+		"stock": "dll/win32/rasdlg/res/icons/56.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "mycomputer",
+		"label": "Dial-up: a computer, plain",
+		"slot": "rasdlg 57",
+		"stock": "dll/win32/rasdlg/res/icons/57.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "network",
+		"label": "Dial-up: network places",
+		"slot": "rasdlg 562",
+		"stock": "dll/win32/rasdlg/res/icons/562.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "down",
+		"label": "Dial-up: sort down",
+		"slot": "rasdlg 134",
+		"stock": "dll/win32/rasdlg/res/icons/134.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "down",
+		"label": "Dial-up: sort down, grey",
+		"slot": "rasdlg 135",
+		"stock": "dll/win32/rasdlg/res/icons/135.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "up",
+		"label": "Dial-up: sort up",
+		"slot": "rasdlg 144",
+		"stock": "dll/win32/rasdlg/res/icons/144.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "up",
+		"label": "Dial-up: sort up, grey",
+		"slot": "rasdlg 145",
+		"stock": "dll/win32/rasdlg/res/icons/145.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "telephon",
+		"label": "Telephony: phone",
+		"slot": "tapiui 201",
+		"stock": "dll/win32/tapiui/res/201.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "regional",
+		"label": "Telephony: location",
+		"slot": "tapiui 202",
+		"stock": "dll/win32/tapiui/res/202.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "ownercard",
+		"label": "Telephony: calling card",
+		"slot": "tapiui 203",
+		"stock": "dll/win32/tapiui/res/203.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "key",
+		"label": "Telephony: security",
+		"slot": "tapiui 504",
+		"stock": "dll/win32/tapiui/res/504.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "mycomputer",
+		"label": "DOS library: computer",
+		"slot": "pifmgr 13",
+		"stock": "subsystems/mvdm/pifmgr/res/13.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "keyboard",
+		"label": "DOS library: keyboard",
+		"slot": "pifmgr 14",
+		"stock": "subsystems/mvdm/pifmgr/res/14.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "datetime",
+		"label": "DOS library: calendar",
+		"slot": "pifmgr 16",
+		"stock": "subsystems/mvdm/pifmgr/res_alt/16.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "wordpad",
+		"label": "DOS library: document and pencil",
+		"slot": "pifmgr 20",
+		"stock": "subsystems/mvdm/pifmgr/res/20.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "landscape",
+		"label": "DOS library: picture",
+		"slot": "pifmgr 22",
+		"stock": "subsystems/mvdm/pifmgr/res/22.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "font",
+		"label": "DOS library: lettered tiles",
+		"slot": "pifmgr 23",
+		"stock": "subsystems/mvdm/pifmgr/res/23.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "sol",
+		"label": "DOS library: cards",
+		"slot": "pifmgr 25",
+		"stock": "subsystems/mvdm/pifmgr/res_alt/25.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "dos-mark",
+		"label": "DOS library: the placeholder",
+		"slot": "pifmgr 7",
+		"stock": "subsystems/mvdm/pifmgr/res/00.ico",
+		"note": "reuse"
+	}
+]

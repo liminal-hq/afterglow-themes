@@ -1,0 +1,10 @@
+<!--
+Afterglow icons, variant E (the M1 folder language for every icon): clip-traffic, Traffic light (32 px profile)
+
+(c) Copyright 2026 Liminal HQ, Scott Morris
+SPDX-License-Identifier: Apache-2.0 OR MIT
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><filter id="e-clip-traffic-32-b1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1"/></filter><linearGradient id="e-clip-traffic-32-gc7cfdbadb8c7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c7cfdb"/><stop offset="1" stop-color="#adb8c7"/></linearGradient><clipPath id="e-clip-traffic-32-c1"><path d="M14 9 C14 6.25 16.25 4 19 4 L29 4 C31.75 4 34 6.25 34 9 L34 39 C34 41.75 31.75 44 29 44 L19 44 C16.25 44 14 41.75 14 39 Z" clip-rule="evenodd"/></clipPath></defs>
+<ellipse cx="25" cy="42.4" rx="13.76" ry="1.5" fill="#0a1230" opacity="0.3" filter="url(#e-clip-traffic-32-b1)"/><path d="M14 9 C14 6.25 16.25 4 19 4 L29 4 C31.75 4 34 6.25 34 9 L34 39 C34 41.75 31.75 44 29 44 L19 44 C16.25 44 14 41.75 14 39 Z" fill="#f4f4f8" fill-rule="evenodd"/><g clip-path="url(#e-clip-traffic-32-c1)"><path d="M14 9 C14 6.25 16.25 4 19 4 L29 4 C31.75 4 34 6.25 34 9 L34 39 C34 41.75 31.75 44 29 44 L19 44 C16.25 44 14 41.75 14 39 Z" fill="url(#e-clip-traffic-32-gc7cfdbadb8c7)" fill-rule="evenodd" transform="translate(1.5 1.5)"/></g><g clip-path="url(#e-clip-traffic-32-c1)"><path d="M14 9 C14 6.25 16.25 4 19 4 L29 4 C31.75 4 34 6.25 34 9 L34 39 C34 41.75 31.75 44 29 44 L19 44 C16.25 44 14 41.75 14 39 Z" fill="none" stroke="#1f2230" stroke-width="3" stroke-opacity="0.45"/></g><path d="M19.4 12 a4.6 4.6 0 1 0 9.2 0 a4.6 4.6 0 1 0 -9.2 0 Z" fill="#f43f5e" fill-rule="evenodd"/><path d="M19.4 24 a4.6 4.6 0 1 0 9.2 0 a4.6 4.6 0 1 0 -9.2 0 Z" fill="#ffaa40" fill-rule="evenodd"/><path d="M19.4 36 a4.6 4.6 0 1 0 9.2 0 a4.6 4.6 0 1 0 -9.2 0 Z" fill="#8a73ce" fill-rule="evenodd"/>
+</svg>

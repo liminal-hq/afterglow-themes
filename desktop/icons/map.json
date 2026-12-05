@@ -549,6 +549,19 @@
 			]
 		},
 		{
+			"id": "cable",
+			"label": "Cable",
+			"group": "DOS and dial-up",
+			"status": "named",
+			"replaces": "Dial-up: a cable",
+			"kind": "picture",
+			"resource": {
+				"module": "rasdlg.dll",
+				"group": 54,
+				"evidence": ["source"]
+			}
+		},
+		{
 			"id": "calc",
 			"label": "Calculator",
 			"group": "Programs",
@@ -1092,6 +1105,74 @@
 			]
 		},
 		{
+			"id": "checkbox-grey",
+			"label": "Check box, disabled",
+			"group": "DOS and dial-up",
+			"status": "named",
+			"replaces": "Dial-up: check box, disabled",
+			"kind": "picture",
+			"resource": {
+				"module": "rasdlg.dll",
+				"group": 60,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "checkbox-mixed",
+			"label": "Check box, partly on",
+			"group": "DOS and dial-up",
+			"status": "named",
+			"replaces": "Dial-up: check box, partly on",
+			"kind": "picture",
+			"resource": {
+				"module": "rasdlg.dll",
+				"group": 62,
+				"evidence": ["source"]
+			},
+			"also": [
+				{
+					"module": "rasdlg.dll",
+					"group": 63,
+					"evidence": ["source"],
+					"use": "also takes this icon"
+				}
+			]
+		},
+		{
+			"id": "checkbox-off",
+			"label": "Check box, off",
+			"group": "DOS and dial-up",
+			"status": "named",
+			"replaces": "Dial-up: check box, off",
+			"kind": "picture",
+			"resource": {
+				"module": "rasdlg.dll",
+				"group": 51,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "checkbox-on",
+			"label": "Check box, on",
+			"group": "DOS and dial-up",
+			"status": "named",
+			"replaces": "Dial-up: check box, on",
+			"kind": "picture",
+			"resource": {
+				"module": "rasdlg.dll",
+				"group": 50,
+				"evidence": ["source"]
+			},
+			"also": [
+				{
+					"module": "rasdlg.dll",
+					"group": 61,
+					"evidence": ["source"],
+					"use": "also takes this icon"
+				}
+			]
+		},
+		{
 			"id": "chevron-left",
 			"label": "Show fewer tray icons",
 			"group": "Toolbar glyphs",
@@ -1153,6 +1234,279 @@
 				"module": "main.cpl",
 				"group": 607,
 				"evidence": ["source", "binary"]
+			}
+		},
+		{
+			"id": "clip-apple",
+			"label": "Apple",
+			"group": "DOS and dial-up",
+			"status": "named",
+			"replaces": "MS-DOS program icon library: apple",
+			"kind": "picture",
+			"resource": {
+				"module": "pifmgr.dll",
+				"group": 5,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "clip-ball",
+			"label": "Beach ball",
+			"group": "DOS and dial-up",
+			"status": "named",
+			"replaces": "MS-DOS program icon library: beach ball",
+			"kind": "picture",
+			"resource": {
+				"module": "pifmgr.dll",
+				"group": 8,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "clip-block",
+			"label": "Toy block",
+			"group": "DOS and dial-up",
+			"status": "named",
+			"replaces": "MS-DOS program icon library: toy block",
+			"kind": "picture",
+			"resource": {
+				"module": "pifmgr.dll",
+				"group": 3,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "clip-board",
+			"label": "Blackboard",
+			"group": "DOS and dial-up",
+			"status": "named",
+			"replaces": "MS-DOS program icon library: blackboard",
+			"kind": "picture",
+			"resource": {
+				"module": "pifmgr.dll",
+				"group": 17,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "clip-bulb",
+			"label": "Light bulb",
+			"group": "DOS and dial-up",
+			"status": "named",
+			"replaces": "MS-DOS program icon library: light bulb",
+			"kind": "picture",
+			"resource": {
+				"module": "pifmgr.dll",
+				"group": 9,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "clip-cabinet",
+			"label": "File cabinet",
+			"group": "DOS and dial-up",
+			"status": "named",
+			"replaces": "MS-DOS program icon library: file cabinet",
+			"kind": "picture",
+			"resource": {
+				"module": "pifmgr.dll",
+				"group": 15,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "clip-card",
+			"label": "Picture card",
+			"group": "DOS and dial-up",
+			"status": "named",
+			"replaces": "MS-DOS program icon library: picture card",
+			"kind": "picture",
+			"resource": {
+				"module": "pifmgr.dll",
+				"group": 18,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "clip-column",
+			"label": "Column",
+			"group": "DOS and dial-up",
+			"status": "named",
+			"replaces": "MS-DOS program icon library: column",
+			"kind": "picture",
+			"resource": {
+				"module": "pifmgr.dll",
+				"group": 11,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "clip-domino",
+			"label": "Domino",
+			"group": "DOS and dial-up",
+			"status": "named",
+			"replaces": "MS-DOS program icon library: domino",
+			"kind": "picture",
+			"resource": {
+				"module": "pifmgr.dll",
+				"group": 24,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "clip-flag",
+			"label": "Chequered flag",
+			"group": "DOS and dial-up",
+			"status": "named",
+			"replaces": "MS-DOS program icon library: chequered flag",
+			"kind": "picture",
+			"resource": {
+				"module": "pifmgr.dll",
+				"group": 29,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "clip-lifebuoy",
+			"label": "Lifebuoy",
+			"group": "DOS and dial-up",
+			"status": "named",
+			"replaces": "MS-DOS program icon library: lifebuoy",
+			"kind": "picture",
+			"resource": {
+				"module": "pifmgr.dll",
+				"group": 32,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "clip-money",
+			"label": "Money bag",
+			"group": "DOS and dial-up",
+			"status": "named",
+			"replaces": "MS-DOS program icon library: money bag",
+			"kind": "picture",
+			"resource": {
+				"module": "pifmgr.dll",
+				"group": 12,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "clip-news",
+			"label": "Newspapers",
+			"group": "DOS and dial-up",
+			"status": "named",
+			"replaces": "MS-DOS program icon library: newspapers",
+			"kind": "picture",
+			"resource": {
+				"module": "pifmgr.dll",
+				"group": 4,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "clip-pencil",
+			"label": "Pencil",
+			"group": "DOS and dial-up",
+			"status": "named",
+			"replaces": "MS-DOS program icon library: pencil",
+			"kind": "picture",
+			"resource": {
+				"module": "pifmgr.dll",
+				"group": 19,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "clip-rabbit",
+			"label": "Rabbit",
+			"group": "DOS and dial-up",
+			"status": "named",
+			"replaces": "MS-DOS program icon library: rabbit",
+			"kind": "picture",
+			"resource": {
+				"module": "pifmgr.dll",
+				"group": 34,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "clip-shield",
+			"label": "Shield and sword",
+			"group": "DOS and dial-up",
+			"status": "named",
+			"replaces": "MS-DOS program icon library: shield and sword",
+			"kind": "picture",
+			"resource": {
+				"module": "pifmgr.dll",
+				"group": 37,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "clip-soccer",
+			"label": "Football",
+			"group": "DOS and dial-up",
+			"status": "named",
+			"replaces": "MS-DOS program icon library: football",
+			"kind": "picture",
+			"resource": {
+				"module": "pifmgr.dll",
+				"group": 26,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "clip-storm",
+			"label": "Storm",
+			"group": "DOS and dial-up",
+			"status": "named",
+			"replaces": "MS-DOS program icon library: storm",
+			"kind": "picture",
+			"resource": {
+				"module": "pifmgr.dll",
+				"group": 6,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "clip-swords",
+			"label": "Crossed swords",
+			"group": "DOS and dial-up",
+			"status": "named",
+			"replaces": "MS-DOS program icon library: crossed swords",
+			"kind": "picture",
+			"resource": {
+				"module": "pifmgr.dll",
+				"group": 36,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "clip-traffic",
+			"label": "Traffic light",
+			"group": "DOS and dial-up",
+			"status": "named",
+			"replaces": "MS-DOS program icon library: traffic light",
+			"kind": "picture",
+			"resource": {
+				"module": "pifmgr.dll",
+				"group": 33,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "clip-umbrella",
+			"label": "Umbrella",
+			"group": "DOS and dial-up",
+			"status": "named",
+			"replaces": "MS-DOS program icon library: umbrella",
+			"kind": "picture",
+			"resource": {
+				"module": "pifmgr.dll",
+				"group": 2,
+				"evidence": ["source"]
 			}
 		},
 		{
@@ -1227,6 +1581,19 @@
 			}
 		},
 		{
+			"id": "computer-shared",
+			"label": "Shared computer",
+			"group": "DOS and dial-up",
+			"status": "named",
+			"replaces": "Dial-up: a shared computer",
+			"kind": "picture",
+			"resource": {
+				"module": "rasdlg.dll",
+				"group": 59,
+				"evidence": ["source"]
+			}
+		},
+		{
 			"id": "computer-sync",
 			"label": "Synchronize the computer",
 			"group": "Network and web",
@@ -1238,6 +1605,19 @@
 				"group": 179,
 				"evidence": ["source"],
 				"name": "IDI_SHELL_COMPUTER_SYNC"
+			}
+		},
+		{
+			"id": "computer-web",
+			"label": "Computer on the Internet",
+			"group": "DOS and dial-up",
+			"status": "named",
+			"replaces": "Dial-up: a computer on the Internet",
+			"kind": "picture",
+			"resource": {
+				"module": "rasdlg.dll",
+				"group": 563,
+				"evidence": ["source"]
 			}
 		},
 		{
@@ -1475,6 +1855,12 @@
 					"evidence": ["source"],
 					"name": "IDI_ICON3",
 					"use": "Setup: date and time page"
+				},
+				{
+					"module": "pifmgr.dll",
+					"group": 16,
+					"evidence": ["source"],
+					"use": "DOS library: calendar"
 				}
 			]
 		},
@@ -1629,6 +2015,19 @@
 					"evidence": ["source", "binary"],
 					"name": "IDI_CAT_DRIVERS",
 					"use": "Applications Manager category: Drivers"
+				},
+				{
+					"module": "modemui.dll",
+					"group": 702,
+					"evidence": ["source"],
+					"name": "IDI_702",
+					"use": "Modem: card"
+				},
+				{
+					"module": "rasdlg.dll",
+					"group": 53,
+					"evidence": ["source"],
+					"use": "Dial-up: card"
 				}
 			]
 		},
@@ -1878,6 +2277,12 @@
 					"group": 1,
 					"evidence": ["source"],
 					"use": "also takes this icon"
+				},
+				{
+					"module": "pifmgr.dll",
+					"group": 7,
+					"evidence": ["source"],
+					"use": "DOS library: the placeholder"
 				}
 			]
 		},
@@ -1936,6 +2341,18 @@
 					"evidence": ["source"],
 					"name": "IDI_DOWN",
 					"use": "Down"
+				},
+				{
+					"module": "rasdlg.dll",
+					"group": 134,
+					"evidence": ["source"],
+					"use": "Dial-up: sort down"
+				},
+				{
+					"module": "rasdlg.dll",
+					"group": 135,
+					"evidence": ["source"],
+					"use": "Dial-up: sort down, grey"
 				}
 			]
 		},
@@ -2772,6 +3189,12 @@
 					"evidence": ["source"],
 					"name": "IDI_DOC",
 					"use": "Font document"
+				},
+				{
+					"module": "pifmgr.dll",
+					"group": 23,
+					"evidence": ["source"],
+					"use": "DOS library: lettered tiles"
 				}
 			]
 		},
@@ -3504,7 +3927,16 @@
 				"group": 17,
 				"evidence": ["source", "binary"],
 				"name": "IDI_AUDITSUCCESSICON"
-			}
+			},
+			"also": [
+				{
+					"module": "tapiui.dll",
+					"group": 504,
+					"evidence": ["source"],
+					"name": "IDI_SEC",
+					"use": "Telephony: security"
+				}
+			]
 		},
 		{
 			"id": "key-back",
@@ -3700,6 +4132,12 @@
 					"evidence": ["source", "binary"],
 					"name": "IDI_CPLSYSTEM",
 					"use": "Control Panel: Text Services and Input Languages"
+				},
+				{
+					"module": "pifmgr.dll",
+					"group": 14,
+					"evidence": ["source"],
+					"use": "DOS library: keyboard"
 				}
 			]
 		},
@@ -3763,7 +4201,15 @@
 				"module": "comdlg32.dll",
 				"group": "PD32_LANDSCAPE",
 				"evidence": ["source", "binary"]
-			}
+			},
+			"also": [
+				{
+					"module": "pifmgr.dll",
+					"group": 22,
+					"evidence": ["source"],
+					"use": "DOS library: picture"
+				}
+			]
 		},
 		{
 			"id": "lanerror",
@@ -4160,6 +4606,20 @@
 			}
 		},
 		{
+			"id": "modem",
+			"label": "Modem",
+			"group": "DOS and dial-up",
+			"status": "named",
+			"replaces": "Modem",
+			"kind": "device-class",
+			"resource": {
+				"module": "modemui.dll",
+				"group": 700,
+				"evidence": ["source"],
+				"name": "IDI_700"
+			}
+		},
+		{
 			"id": "monitor",
 			"label": "Monitor",
 			"group": "Desktop and shell",
@@ -4383,6 +4843,19 @@
 			}
 		},
 		{
+			"id": "multilink",
+			"label": "Multilink",
+			"group": "DOS and dial-up",
+			"status": "named",
+			"replaces": "Dial-up: multilink",
+			"kind": "picture",
+			"resource": {
+				"module": "rasdlg.dll",
+				"group": 58,
+				"evidence": ["source"]
+			}
+		},
+		{
 			"id": "music-web",
 			"label": "Music on the web",
 			"group": "Network and web",
@@ -4441,6 +4914,24 @@
 					"evidence": ["source"],
 					"name": "IDI_SHELL_COMPUTER_WINDOW",
 					"use": "IDI_SHELL_COMPUTER_WINDOW"
+				},
+				{
+					"module": "rasdlg.dll",
+					"group": 56,
+					"evidence": ["source"],
+					"use": "Dial-up: a computer"
+				},
+				{
+					"module": "rasdlg.dll",
+					"group": 57,
+					"evidence": ["source"],
+					"use": "Dial-up: a computer, plain"
+				},
+				{
+					"module": "pifmgr.dll",
+					"group": 13,
+					"evidence": ["source"],
+					"use": "DOS library: computer"
 				}
 			]
 		},
@@ -4636,6 +5127,12 @@
 					"evidence": ["source"],
 					"name": "IDI_SHELL_COMPUTERS_NEAR_ME",
 					"use": "IDI_SHELL_COMPUTERS_NEAR_ME"
+				},
+				{
+					"module": "rasdlg.dll",
+					"group": 562,
+					"evidence": ["source"],
+					"use": "Dial-up: network places"
 				}
 			]
 		},
@@ -4932,7 +5429,16 @@
 				"group": 11,
 				"evidence": ["source"],
 				"name": "IDI_ICON2"
-			}
+			},
+			"also": [
+				{
+					"module": "tapiui.dll",
+					"group": 203,
+					"evidence": ["source"],
+					"name": "IDI_CARD",
+					"use": "Telephony: calling card"
+				}
+			]
 		},
 		{
 			"id": "paint",
@@ -5079,6 +5585,80 @@
 			"replaces": "toolbar strip cells (see bitmaps: the strips that list this glyph in strips.py)",
 			"kind": "strip",
 			"resource": null
+		},
+		{
+			"id": "pc-at",
+			"label": "PC AT",
+			"group": "DOS and dial-up",
+			"status": "named",
+			"replaces": "DOS machine: PC AT",
+			"kind": "program",
+			"resource": {
+				"module": "ntvdm.exe",
+				"group": 5,
+				"evidence": ["source"],
+				"name": "PC_AT"
+			},
+			"also": [
+				{
+					"module": "ntvdm.exe",
+					"group": 2,
+					"evidence": ["source"],
+					"use": "also takes this icon"
+				},
+				{
+					"module": "ntvdm.exe",
+					"group": 3,
+					"evidence": ["source"],
+					"use": "also takes this icon"
+				},
+				{
+					"module": "ntvdm.exe",
+					"group": 4,
+					"evidence": ["source"],
+					"use": "also takes this icon"
+				}
+			]
+		},
+		{
+			"id": "pc-xt",
+			"label": "PC XT",
+			"group": "DOS and dial-up",
+			"status": "named",
+			"replaces": "DOS machine: PC XT",
+			"kind": "program",
+			"resource": {
+				"module": "ntvdm.exe",
+				"group": 10,
+				"evidence": ["source"],
+				"name": "PC_XT"
+			},
+			"also": [
+				{
+					"module": "ntvdm.exe",
+					"group": 6,
+					"evidence": ["source"],
+					"use": "also takes this icon"
+				},
+				{
+					"module": "ntvdm.exe",
+					"group": 7,
+					"evidence": ["source"],
+					"use": "also takes this icon"
+				},
+				{
+					"module": "ntvdm.exe",
+					"group": 8,
+					"evidence": ["source"],
+					"use": "also takes this icon"
+				},
+				{
+					"module": "ntvdm.exe",
+					"group": 9,
+					"evidence": ["source"],
+					"use": "also takes this icon"
+				}
+			]
 		},
 		{
 			"id": "pda",
@@ -5956,7 +6536,16 @@
 				"group": 13,
 				"evidence": ["source"],
 				"name": "IDI_ICON4"
-			}
+			},
+			"also": [
+				{
+					"module": "tapiui.dll",
+					"group": 202,
+					"evidence": ["source"],
+					"name": "IDI_LOCATION",
+					"use": "Telephony: location"
+				}
+			]
 		},
 		{
 			"id": "regional-ca",
@@ -6637,7 +7226,15 @@
 				"module": "sol.exe",
 				"group": 100,
 				"evidence": ["source", "binary"]
-			}
+			},
+			"also": [
+				{
+					"module": "pifmgr.dll",
+					"group": 25,
+					"evidence": ["source"],
+					"use": "DOS library: cards"
+				}
+			]
 		},
 		{
 			"id": "sortname",
@@ -6856,7 +7453,48 @@
 				"module": "telephon.cpl",
 				"group": 100,
 				"evidence": ["source", "binary"]
-			}
+			},
+			"also": [
+				{
+					"module": "modemui.dll",
+					"group": 5100,
+					"evidence": ["source"],
+					"name": "IDI_5100",
+					"use": "Modem: telephone"
+				},
+				{
+					"module": "modemui.dll",
+					"group": 701,
+					"evidence": ["source"],
+					"name": "IDI_701",
+					"use": "Modem: telephone, small"
+				},
+				{
+					"module": "rasdlg.dll",
+					"group": 15102,
+					"evidence": ["source"],
+					"use": "Dial-up: telephone"
+				},
+				{
+					"module": "rasdlg.dll",
+					"group": 52,
+					"evidence": ["source"],
+					"use": "Dial-up: modem phone"
+				},
+				{
+					"module": "rasdlg.dll",
+					"group": 55,
+					"evidence": ["source"],
+					"use": "Dial-up: phone, small"
+				},
+				{
+					"module": "tapiui.dll",
+					"group": 201,
+					"evidence": ["source"],
+					"name": "IDI_PHONE",
+					"use": "Telephony: phone"
+				}
+			]
 		},
 		{
 			"id": "telnet",
@@ -7001,6 +7639,18 @@
 					"evidence": ["source", "binary"],
 					"name": "IDI_PREV",
 					"use": "Event Properties: previous event"
+				},
+				{
+					"module": "rasdlg.dll",
+					"group": 144,
+					"evidence": ["source"],
+					"use": "Dial-up: sort up"
+				},
+				{
+					"module": "rasdlg.dll",
+					"group": 145,
+					"evidence": ["source"],
+					"use": "Dial-up: sort up, grey"
 				}
 			]
 		},
@@ -7402,6 +8052,12 @@
 					"evidence": ["source"],
 					"name": "IDI_ICON",
 					"use": "WordPad (template)"
+				},
+				{
+					"module": "pifmgr.dll",
+					"group": 20,
+					"evidence": ["source"],
+					"use": "DOS library: document and pencil"
 				}
 			]
 		},

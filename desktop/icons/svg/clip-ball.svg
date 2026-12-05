@@ -1,0 +1,10 @@
+<!--
+Afterglow icons, variant E (the M1 folder language for every icon): clip-ball, Beach ball (48 master profile)
+
+(c) Copyright 2026 Liminal HQ, Scott Morris
+SPDX-License-Identifier: Apache-2.0 OR MIT
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><filter id="e-clip-ball-48-b1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1"/></filter><linearGradient id="e-clip-ball-48-gf5f2f5efedf3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5f2f5"/><stop offset="1" stop-color="#efedf3"/></linearGradient><clipPath id="e-clip-ball-48-c1"><path d="M6 24 a18 18 0 1 0 36 0 a18 18 0 1 0 -36 0 Z" clip-rule="evenodd"/></clipPath><clipPath id="e-clip-ball-48-c2"><path d="M6.6 24 a17.4 17.4 0 1 0 34.8 0 a17.4 17.4 0 1 0 -34.8 0 Z" clip-rule="evenodd"/></clipPath></defs>
+<ellipse cx="25" cy="42.4" rx="13.76" ry="1.5" fill="#0a1230" opacity="0.3" filter="url(#e-clip-ball-48-b1)"/><path d="M6 24 a18 18 0 1 0 36 0 a18 18 0 1 0 -36 0 Z" fill="#fbfaf6" fill-rule="evenodd"/><g clip-path="url(#e-clip-ball-48-c1)"><path d="M6 24 a18 18 0 1 0 36 0 a18 18 0 1 0 -36 0 Z" fill="url(#e-clip-ball-48-gf5f2f5efedf3)" fill-rule="evenodd" transform="translate(1 1)"/></g><g clip-path="url(#e-clip-ball-48-c1)"><path d="M6 24 a18 18 0 1 0 36 0 a18 18 0 1 0 -36 0 Z" fill="none" stroke="#2a2840" stroke-width="2" stroke-opacity="0.3"/></g><g clip-path="url(#e-clip-ball-48-c2)"><path d="M24 24 L24 5 A19 19 0 0 1 43 24 Z" fill="#f43f5e" fill-rule="evenodd"/><path d="M24 24 L5 24 A19 19 0 0 1 24 5 Z" fill="#ffaa40" fill-rule="evenodd"/><path d="M24 24 L24 43 A19 19 0 0 1 5 24 Z" fill="#8a73ce" fill-rule="evenodd"/></g><path d="M21 24 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 Z" fill="#fbfaf6" fill-rule="evenodd"/>
+</svg>
