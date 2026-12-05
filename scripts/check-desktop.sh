@@ -268,7 +268,7 @@ python3 desktop/appearance/render.py "$out/appearance"
 if (cd "$out/appearance" && sha256sum --check --quiet "$root/desktop/appearance/SHA256SUMS"); then
 	echo "the Appearance preview BMP matches desktop/appearance/SHA256SUMS"
 else
-	echo "the Appearance preview BMP does not match desktop/appearance/SHA256SUMS: the master or the renderer changed, so look at $out/appearance, then record the new hash with (cd OUT_DIR && sha256sum afterglow-preview*.bmp > desktop/appearance/SHA256SUMS)"
+	echo "the Appearance preview BMP does not match desktop/appearance/SHA256SUMS: the master or the renderer changed, so look at $out/appearance, then record the new hash with (cd OUT_DIR && sha256sum afterglow-preview*.bmp afterglow-gallery-*.bmp afterglow-thumb-*.bmp > desktop/appearance/SHA256SUMS)"
 	status=1
 fi
 if python3 - "$out/appearance/afterglow-appearance-preview.png" docs/images/afterglow-appearance.png <<'PY'
