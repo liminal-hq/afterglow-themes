@@ -24,6 +24,8 @@ sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCALE = 4
 SIZE = (180, 163)
+GALLERY = (220, 199)  # the large picture of the gallery page, for every palette and mode and for Classic
+THUMB = (72, 65)  # the thumbnail in the gallery's grid
 MASTER = "theme-preview.svg"
 KEY = (255, 0, 255)
 FACE = (212, 208, 200)
@@ -86,6 +88,29 @@ def write_palettes(out_dir):
 			f.write(bmp24(small))
 
 
+def write_gallery(out_dir):
+	"""The Setup gallery's pictures from the same template: afterglow-gallery-<name>.bmp at 220 x 199 and afterglow-thumb-<name>.bmp at
+	72 x 65 for the ten palette and mode colours and for Classic (name `classic`). The template's 180 x 163 is 1.222 times 220 x 199
+	and 72 x 65 is 0.4 times 180 x 163 (less 0.1 percent of stretch), drawn at four times the size and averaged down like the others."""
+	import tempfile
+
+	sys.path.insert(0, HERE)
+	import gen_previews
+
+	for colour in gen_previews.all_colours():
+		with tempfile.TemporaryDirectory() as scratch:
+			path = os.path.join(scratch, "preview.svg")
+			with open(path, "w", encoding="utf-8") as f:
+				f.write(gen_previews.svg_for(colour))
+			for stem, size in (("gallery", GALLERY), ("thumb", THUMB)):
+				big = rasterise_file(path, size[0] * SCALE, size[1] * SCALE)
+				small = big.resize(size, Image.BOX)
+				if any(c == KEY for _, c in small.getcolors(size[0] * size[1])):
+					sys.exit(f"render.py: the {colour} {stem} contains #ff00ff, which the Appearance page would key out")
+				with open(os.path.join(out_dir, f"afterglow-{stem}-{gen_previews.name_for(colour)}.bmp"), "wb") as f:
+					f.write(bmp24(small))
+
+
 def render(out_dir):
 	os.makedirs(out_dir, exist_ok=True)
 	big = rasterise(MASTER, SIZE[0] * SCALE, SIZE[1] * SCALE)
@@ -97,6 +122,7 @@ def render(out_dir):
 	small.resize((SIZE[0] * 2, SIZE[1] * 2), Image.NEAREST).save(os.path.join(out_dir, "afterglow-preview-2x.png"), optimize=False)
 	small.resize((SIZE[0] * 4, SIZE[1] * 4), Image.NEAREST).save(os.path.join(out_dir, "afterglow-preview-4x.png"), optimize=False)
 	write_palettes(out_dir)
+	write_gallery(out_dir)
 	pad = 12
 	sheet = Image.new("RGB", (pad * 3 + SIZE[0] * 3, pad * 2 + SIZE[1] * 2), FACE)
 	sheet.paste(small, (pad, pad))

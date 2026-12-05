@@ -76,16 +76,20 @@ desktop/style/agdraw.py. The window body is the classic client look every scheme
 <g id="taskbar">
 <rect x="0" y="147" width="180" height="16" fill="url(#task)"/>
 <rect x="0" y="147" width="180" height="1" fill="{ramp3}"/>
+<g id="start">
 <g clip-path="url(#disc)">
 <rect x="0" y="148" width="20" height="9" fill="{ramp3}"/>
 <rect x="0" y="157" width="20" height="6" fill="{desktop}"/>
 <circle cx="10" cy="157" r="3.4" fill="{accent}"/>
 </g>
 <circle cx="10" cy="155" r="6.4" fill="none" stroke="{outline}" stroke-width="0.8"/>
+</g>
+<g id="task-button">
 <rect x="22" y="150" width="52" height="11" fill="{ramp1}"/>
 <rect x="22" y="150" width="52" height="1" fill="{ramp4}"/>
 <rect x="25" y="153" width="7" height="5" fill="{accent}"/>
 <rect x="35" y="154" width="32" height="3" fill="{menu_text}"/>
+</g>
 <rect x="150" y="151" width="24" height="9" fill="{tray}"/>
 <rect x="154" y="154" width="16" height="3" fill="{client_muted}"/>
 </g>
