@@ -32,6 +32,7 @@ class Pack:
 		self.keylined = set()
 		self.keylined16 = set()
 		self.new_groups = []  # (group, after)
+		self.bases16 = {}  # base id -> 16 rows: a hand-placed base for badged icons whose base master has no frame of its own
 		self.over16 = []  # (id, base id, badge kind, material): 16 px frames built from the base's hinted frame and a pixel badge
 
 	def icon(self, icon_id, label, group, kind="tile", tier="tile", keyline=False):
@@ -67,7 +68,11 @@ class Pack:
 			gen.I[icon_id] = (kind, tier, draw)
 			listings[group].append((icon_id, label))
 		gen.KEYLINED.update(self.keylined)
+		for base, rows in self.bases16.items():
+			gen.V16.ART["~" + base] = ["".join(row) for row in rows]
 		for icon_id, base, kind, material in self.over16:
+			if "~" + base in gen.V16.ART:
+				base = "~" + base
 			if icon_id in self.art16 or not (base in gen.V16.ART or base in gen.M1_H16 or base in gen.H16):
 				continue
 			gen.V16.ART[icon_id] = badge_frame16(gen, base, kind, material)
@@ -238,12 +243,22 @@ def g_gearmark(p, cx, cy, s=1.0, colour=None):
 	gear(p, cx, cy, 5.2 * s, 3.9 * s, 1.7 * s, "paper")
 
 
+def g_record(p, cx, cy, s=1.0, colour=None):
+	p.fill(circ(cx, cy, 3.1 * s), colour or GLYPH)
+
+
+def g_cycle(p, cx, cy, s=1.0, colour=None):
+	colour = colour or GLYPH
+	p.line("M%s %s A%s %s 0 1 0 %s %s" % (_n(cx + 3.4 * s), _n(cy - 1.2 * s), _n(3.6 * s), _n(3.6 * s), _n(cx + 1.2 * s), _n(cy + 3.4 * s)), colour, W(p, 1.8 * s))
+	p.fill(poly([(cx + 1.2 * s, cy - 4.8 * s, 0.4), (cx + 5.4 * s, cy - 1.2 * s, 0.4), (cx + 1.0 * s, cy + 0.4 * s, 0.4)], 0.4), colour)
+
+
 GLYPHS = {"check": g_check, "plus": g_plus, "minus": g_minus, "cross": g_cross, "down": g_down, "up": g_up, "right": g_right, "left": g_left, "question": g_question,
 	"bang": g_bang, "info": g_info, "net": g_net, "clock": g_clock, "lock": g_lock, "note": g_note, "play": g_play, "pause": g_pause, "lens": g_lens, "caret": g_caret, "globe": g_globe, "blocks": g_blocks, "palette": g_palette, "text": g_text,
-	"phone": g_phone, "gear": g_gearmark}
+	"phone": g_phone, "gear": g_gearmark, "record": g_record, "cycle": g_cycle}
 BADGE_MAT = {"check": "gold", "plus": "gold", "minus": "rose", "cross": "rose", "down": "gold", "up": "gold", "right": "gold", "left": "gold", "question": "gold",
 	"bang": "rose", "info": "violet", "net": "violet", "clock": "paper", "lock": "violet", "note": "violet", "play": "gold", "pause": "gold", "lens": "gold", "caret": "gold", "globe": "violet", "blocks": "gold", "palette": "paper", "text": "paper",
-	"phone": "violet", "gear": "gold"}
+	"phone": "violet", "gear": "gold", "record": "rose", "cycle": "gold"}
 
 
 def with_badge(p, kind, cx=35, cy=35, r=7.5, m=None, s=1.0):
@@ -396,7 +411,8 @@ GLYPH16 = {
 	"blocks": [(2, 2), (4, 2), (2, 4), (4, 4)], "text": [(2, 2), (3, 2), (4, 2), (2, 4), (3, 4)], "question": [(2, 1), (3, 1), (4, 2), (3, 3), (3, 5)],
 	"lock": [(3, 1), (2, 2), (4, 2), (2, 3), (3, 3), (4, 3), (2, 4), (3, 4), (4, 4)], "note": [(3, 1), (4, 1), (3, 2), (3, 3), (2, 4), (3, 4)],
 	"play": [(2, 1), (2, 2), (2, 3), (2, 4), (2, 5), (3, 2), (3, 3), (3, 4), (4, 3)], "pause": [(2, 1), (2, 2), (2, 3), (2, 4), (2, 5), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5)],
-	"palette": [(2, 2), (4, 2), (3, 4)],
+	"palette": [(2, 2), (4, 2), (3, 4)], "record": [(2, 2), (3, 2), (4, 2), (2, 3), (3, 3), (4, 3), (2, 4), (3, 4), (4, 4)],
+	"cycle": [(2, 1), (3, 1), (4, 1), (5, 1), (1, 2), (1, 3), (1, 4), (2, 5), (3, 5), (4, 5), (5, 4), (5, 3)],
 }
 PALETTE16 = {(2, 2): "ORANGE200", (4, 2): "RED200", (3, 4): "PURPLE300"}
 

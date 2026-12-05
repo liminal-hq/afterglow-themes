@@ -1,0 +1,318 @@
+[
+	{
+		"id": "printer-add",
+		"label": "Add printer",
+		"slot": "shell32 139",
+		"stock": "dll/win32/shell32/res/icons/139.ico"
+	},
+	{
+		"id": "printer-net",
+		"label": "Network printer",
+		"slot": "shell32 140, shell32 169, shell32 1010",
+		"stock": "dll/win32/shell32/res/icons/140.ico"
+	},
+	{
+		"id": "printer-file",
+		"label": "Print to file",
+		"slot": "shell32 141, shell32 170, shell32 1006",
+		"stock": "dll/win32/shell32/res/icons/141.ico"
+	},
+	{
+		"id": "printer-ok",
+		"label": "Printer, ready",
+		"slot": "shell32 168, shell32 1002",
+		"stock": "dll/win32/shell32/res/icons/168.ico"
+	},
+	{
+		"id": "printer-pause",
+		"label": "Printer, paused",
+		"slot": "shell32 1008",
+		"stock": "dll/win32/shell32/res/icons/1008.ico"
+	},
+	{
+		"id": "printer-play",
+		"label": "Printer, resumed",
+		"slot": "shell32 1009",
+		"stock": "dll/win32/shell32/res/icons/1009.ico"
+	},
+	{
+		"id": "printer-web",
+		"label": "Web printer",
+		"slot": "shell32 311",
+		"stock": "dll/win32/shell32/res/icons/311.ico"
+	},
+	{
+		"id": "print-pictures",
+		"label": "Print pictures",
+		"slot": "shell32 252",
+		"stock": "dll/win32/shell32/res/icons/252.ico"
+	},
+	{
+		"id": "fax",
+		"label": "Fax",
+		"slot": "shell32 196, shell32 197, shell32 1011",
+		"stock": "dll/win32/shell32/res/icons/196.ico"
+	},
+	{
+		"id": "fax-net",
+		"label": "Network fax",
+		"slot": "shell32 199, shell32 198",
+		"stock": "dll/win32/shell32/res/icons/199.ico"
+	},
+	{
+		"id": "cd-audio",
+		"label": "Audio CD",
+		"slot": "shell32 41, shell32 228",
+		"stock": "dll/win32/shell32/res/icons/41.ico"
+	},
+	{
+		"id": "cd-addmusic",
+		"label": "Add music to a CD",
+		"slot": "shell32 292",
+		"stock": "dll/win32/shell32/res/icons/292.ico"
+	},
+	{
+		"id": "cd-edit",
+		"label": "Edit a CD",
+		"slot": "shell32 260",
+		"stock": "dll/win32/shell32/res/icons/260.ico"
+	},
+	{
+		"id": "cd-erase",
+		"label": "Erase a CD",
+		"slot": "shell32 261",
+		"stock": "dll/win32/shell32/res/icons/261.ico"
+	},
+	{
+		"id": "cd-delete",
+		"label": "Delete from a CD",
+		"slot": "shell32 262",
+		"stock": "dll/win32/shell32/res/icons/262.ico"
+	},
+	{
+		"id": "cd-go",
+		"label": "Go to the CD",
+		"slot": "shell32 266, shell32 320",
+		"stock": "dll/win32/shell32/res/icons/266.ico"
+	},
+	{
+		"id": "cd-r",
+		"label": "CD-R",
+		"slot": "shell32 295",
+		"stock": "dll/win32/shell32/res/icons/295.ico"
+	},
+	{
+		"id": "cd-rw",
+		"label": "CD-RW",
+		"slot": "shell32 296",
+		"stock": "dll/win32/shell32/res/icons/296.ico"
+	},
+	{
+		"id": "dvd-ram",
+		"label": "DVD-RAM",
+		"slot": "shell32 297",
+		"stock": "dll/win32/shell32/res/icons/297.ico"
+	},
+	{
+		"id": "dvd-r",
+		"label": "DVD-R",
+		"slot": "shell32 298",
+		"stock": "dll/win32/shell32/res/icons/298.ico"
+	},
+	{
+		"id": "dvd-rw",
+		"label": "DVD-RW",
+		"slot": "shell32 318",
+		"stock": "dll/win32/shell32/res/icons/318.ico"
+	},
+	{
+		"id": "drive-none",
+		"label": "No drive",
+		"slot": "shell32 234",
+		"stock": "dll/win32/shell32/res/icons/234.ico"
+	},
+	{
+		"id": "server",
+		"label": "Server",
+		"slot": "shell32 300, shell32 301",
+		"stock": "dll/win32/shell32/res/icons/300.ico"
+	},
+	{
+		"id": "server-ok",
+		"label": "Server, ready",
+		"slot": "shell32 1003",
+		"stock": "dll/win32/shell32/res/icons/1003.ico"
+	},
+	{
+		"id": "computer-sync",
+		"label": "Synchronize the computer",
+		"slot": "shell32 179",
+		"stock": "dll/win32/shell32/res/icons/179.ico"
+	},
+	{
+		"id": "internet-move",
+		"label": "Move to the Internet",
+		"slot": "shell32 244",
+		"stock": "dll/win32/shell32/res/icons/244.ico"
+	},
+	{
+		"id": "internet-ok",
+		"label": "Internet status",
+		"slot": "shell32 273",
+		"stock": "dll/win32/shell32/res/icons/273.ico"
+	},
+	{
+		"id": "internet-date",
+		"label": "Internet date",
+		"slot": "shell32 276",
+		"stock": "dll/win32/shell32/res/icons/276.ico"
+	},
+	{
+		"id": "music-web",
+		"label": "Music on the web",
+		"slot": "shell32 247",
+		"stock": "dll/win32/shell32/res/icons/247.ico"
+	},
+	{
+		"id": "slideshow",
+		"label": "Slide show",
+		"slot": "shell32 249",
+		"stock": "dll/win32/shell32/res/icons/249.ico"
+	},
+	{
+		"id": "pictures-web",
+		"label": "Pictures on the web",
+		"slot": "shell32 251",
+		"stock": "dll/win32/shell32/res/icons/251.ico"
+	},
+	{
+		"id": "mp3player",
+		"label": "Music player",
+		"slot": "shell32 299",
+		"stock": "dll/win32/shell32/res/icons/299.ico"
+	},
+	{
+		"id": "camera",
+		"label": "Camera",
+		"slot": "shell32 248, shell32 309, shell32 316",
+		"stock": "dll/win32/shell32/res/icons/248.ico"
+	},
+	{
+		"id": "phone",
+		"label": "Mobile phone",
+		"slot": "shell32 310",
+		"stock": "dll/win32/shell32/res/icons/310.ico"
+	},
+	{
+		"id": "pda",
+		"label": "Handheld",
+		"slot": "shell32 314",
+		"stock": "dll/win32/shell32/res/icons/314.ico"
+	},
+	{
+		"id": "scanner",
+		"label": "Scanner",
+		"slot": "shell32 315",
+		"stock": "dll/win32/shell32/res/icons/315.ico"
+	},
+	{
+		"id": "camcorder",
+		"label": "Camcorder",
+		"slot": "shell32 317",
+		"stock": "dll/win32/shell32/res/icons/317.ico"
+	},
+	{
+		"id": "zipdrive",
+		"label": "Zip drive",
+		"slot": "shell32 313, shell32 230, shell32 312",
+		"stock": "dll/win32/shell32/res/icons/313.ico"
+	},
+	{
+		"id": "card-cf",
+		"label": "CompactFlash card",
+		"slot": "shell32 303",
+		"stock": "dll/win32/shell32/res/icons/303.ico"
+	},
+	{
+		"id": "card-sd",
+		"label": "SD card",
+		"slot": "shell32 307",
+		"stock": "dll/win32/shell32/res/icons/307.ico"
+	},
+	{
+		"id": "card-sm",
+		"label": "SmartMedia card",
+		"slot": "shell32 308",
+		"stock": "dll/win32/shell32/res/icons/308.ico"
+	},
+	{
+		"id": "lan",
+		"label": "Network chart",
+		"slot": "shell32 176",
+		"stock": "dll/win32/shell32/res/icons/176.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "browser",
+		"label": "Internet chart",
+		"slot": "shell32 178",
+		"stock": "dll/win32/shell32/res/icons/178.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "mycomputer",
+		"label": "Computer window",
+		"slot": "shell32 180",
+		"stock": "dll/win32/shell32/res/icons/180.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "wusa",
+		"label": "Update",
+		"slot": "shell32 47",
+		"stock": "dll/win32/shell32/res/icons/47.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "home",
+		"label": "Network home",
+		"slot": "shell32 259",
+		"stock": "dll/win32/shell32/res/icons/259.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "mail",
+		"label": "Sendmail",
+		"slot": "shell32 265",
+		"stock": "dll/win32/shell32/res/icons/265.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "printer",
+		"label": "Printer3",
+		"slot": "shell32 245",
+		"stock": "dll/win32/shell32/res/icons/245.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "printer",
+		"label": "Printer mouse",
+		"slot": "shell32 272",
+		"stock": "dll/win32/shell32/res/icons/272.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "cd",
+		"label": "Cd rom1",
+		"slot": "shell32 302",
+		"stock": "dll/win32/shell32/res/icons/302.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "cd",
+		"label": "Dvd rom1",
+		"slot": "shell32 304",
+		"stock": "dll/win32/shell32/res/icons/304.ico",
+		"note": "reuse"
+	}
+]
