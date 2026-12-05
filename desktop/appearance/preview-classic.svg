@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Afterglow Appearance-page preview for the Classic style: a miniature desktop with one window in the flat, bevelled classic look
+
+(c) Copyright 2026 Liminal HQ, Scott Morris
+SPDX-License-Identifier: Apache-2.0 OR MIT
+
+Master at 4x (720 x 652) of the 180 x 163 bitmap that ReactOS Setup's Appearance page draws when Classic is selected (syssetup.dll thmclassic.bmp,
+IDB_CLASSIC). It has the same layout as preview-template.svg, so the page's pictures line up, but every colour is the classic scheme's: the blue
+desktop, the navy caption, the cream face with its two-tone bevels, and a plain Start button with no logo on it. Nothing in it is text, so no font is
+needed; the lines stand for the words. It is fully opaque and has no magenta.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="652" viewBox="0 0 180 163">
+<title>Classic Appearance preview</title>
+<defs>
+<linearGradient id="caption" x1="47" y1="0" x2="167" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0a246a"/><stop offset="1" stop-color="#a6caf0"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="180" height="163" fill="#3a6ea5"/>
+<g id="icon">
+<rect x="14" y="10" width="18" height="14" fill="#000000"/>
+<rect x="15" y="11" width="16" height="12" fill="#0a246a"/>
+<rect x="16" y="12" width="14" height="9" fill="#a6caf0"/>
+<rect x="16" y="17" width="14" height="4" fill="#5b8dc8"/>
+<rect x="20" y="24" width="6" height="2" fill="#000000"/>
+<rect x="17" y="26" width="12" height="2" fill="#000000"/>
+<rect x="12" y="31" width="22" height="2" fill="#ffffff"/>
+<rect x="15" y="35" width="16" height="2" fill="#ffffff"/>
+</g>
+<g id="window">
+<rect x="45" y="38" width="124" height="103" fill="#d4d0c8"/>
+<rect x="45" y="38" width="124" height="1" fill="#ffffff"/>
+<rect x="45" y="38" width="1" height="103" fill="#ffffff"/>
+<rect x="45" y="140" width="124" height="1" fill="#404040"/>
+<rect x="168" y="38" width="1" height="103" fill="#404040"/>
+<rect x="46" y="139" width="122" height="1" fill="#808080"/>
+<rect x="167" y="39" width="1" height="101" fill="#808080"/>
+<rect x="47" y="40" width="120" height="15" fill="url(#caption)"/>
+<rect x="51" y="43" width="9" height="9" fill="#d4d0c8"/>
+<rect x="53" y="45" width="5" height="3" fill="#0a246a"/>
+<rect x="64" y="46" width="34" height="3" fill="#ffffff"/>
+<rect x="134" y="43" width="9" height="9" fill="#d4d0c8"/>
+<rect x="144" y="43" width="9" height="9" fill="#d4d0c8"/>
+<rect x="154" y="43" width="9" height="9" fill="#d4d0c8"/>
+<rect x="134" y="43" width="9" height="1" fill="#ffffff"/>
+<rect x="144" y="43" width="9" height="1" fill="#ffffff"/>
+<rect x="154" y="43" width="9" height="1" fill="#ffffff"/>
+<rect x="134" y="51" width="9" height="1" fill="#404040"/>
+<rect x="144" y="51" width="9" height="1" fill="#404040"/>
+<rect x="154" y="51" width="9" height="1" fill="#404040"/>
+<rect x="136" y="49" width="5" height="1" fill="#000000"/>
+<rect x="146.5" y="45.5" width="4" height="4" fill="none" stroke="#000000" stroke-width="1"/>
+<rect x="156" y="45" width="1" height="1" fill="#000000"/>
+<rect x="157" y="46" width="1" height="1" fill="#000000"/>
+<rect x="158" y="47" width="1" height="1" fill="#000000"/>
+<rect x="159" y="48" width="1" height="1" fill="#000000"/>
+<rect x="160" y="49" width="1" height="1" fill="#000000"/>
+<rect x="160" y="45" width="1" height="1" fill="#000000"/>
+<rect x="159" y="46" width="1" height="1" fill="#000000"/>
+<rect x="157" y="48" width="1" height="1" fill="#000000"/>
+<rect x="156" y="49" width="1" height="1" fill="#000000"/>
+<rect x="52" y="58" width="12" height="3" fill="#000000"/>
+<rect x="70" y="58" width="12" height="3" fill="#000000"/>
+<rect x="88" y="58" width="14" height="3" fill="#000000"/>
+<rect x="47" y="64" width="120" height="1" fill="#808080"/>
+<rect x="47" y="65" width="120" height="1" fill="#ffffff"/>
+<rect x="50" y="67" width="114" height="52" fill="#808080"/>
+<rect x="50" y="118" width="114" height="1" fill="#ffffff"/>
+<rect x="163" y="67" width="1" height="52" fill="#ffffff"/>
+<rect x="51" y="68" width="112" height="50" fill="#ffffff"/>
+<rect x="53" y="72" width="82" height="3" fill="#000000"/>
+<rect x="53" y="80" width="96" height="3" fill="#808080"/>
+<rect x="53" y="88" width="70" height="3" fill="#808080"/>
+<rect x="53" y="96" width="88" height="3" fill="#808080"/>
+<rect x="53" y="104" width="58" height="3" fill="#808080"/>
+<rect x="131" y="120" width="30" height="17" fill="#000000"/>
+<rect x="132" y="121" width="28" height="15" fill="#d4d0c8"/>
+<rect x="132" y="121" width="28" height="1" fill="#ffffff"/>
+<rect x="132" y="121" width="1" height="15" fill="#ffffff"/>
+<rect x="132" y="135" width="28" height="1" fill="#808080"/>
+<rect x="159" y="121" width="1" height="15" fill="#808080"/>
+<rect x="139" y="127" width="14" height="3" fill="#000000"/>
+<rect x="53" y="127" width="32" height="3" fill="#808080"/>
+</g>
+<g id="taskbar">
+<rect x="0" y="147" width="180" height="16" fill="#d4d0c8"/>
+<rect x="0" y="147" width="180" height="1" fill="#ffffff"/>
+<rect x="2" y="150" width="22" height="11" fill="#404040"/>
+<rect x="2" y="150" width="21" height="10" fill="#ffffff"/>
+<rect x="3" y="151" width="20" height="9" fill="#808080"/>
+<rect x="3" y="151" width="19" height="8" fill="#d4d0c8"/>
+<rect x="5" y="153" width="4" height="4" fill="#0a246a"/>
+<rect x="11" y="154" width="10" height="3" fill="#000000"/>
+<rect x="27" y="150" width="48" height="11" fill="#808080"/>
+<rect x="28" y="151" width="47" height="10" fill="#ffffff"/>
+<rect x="28" y="151" width="46" height="9" fill="#e8e6e0"/>
+<rect x="31" y="153" width="7" height="5" fill="#0a246a"/>
+<rect x="41" y="154" width="28" height="3" fill="#000000"/>
+<rect x="150" y="150" width="29" height="11" fill="#808080"/>
+<rect x="151" y="151" width="28" height="10" fill="#ffffff"/>
+<rect x="151" y="151" width="27" height="9" fill="#d4d0c8"/>
+<rect x="155" y="154" width="16" height="3" fill="#808080"/>
+</g>
+</svg>
