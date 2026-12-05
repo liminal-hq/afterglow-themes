@@ -294,5 +294,12 @@
 		"slot": "old_wordpad 50",
 		"stock": "modules/rosapps/templates/old_wordpad/res/wordpad.ico",
 		"note": "reuse"
+	},
+	{
+		"id": "sound",
+		"label": "Sound device 4",
+		"slot": "mmsys 4379",
+		"stock": "dll/cpl/mmsys/resources/4379.ico",
+		"note": "reuse"
 	}
 ]

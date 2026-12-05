@@ -6705,6 +6705,12 @@
 					"group": 4368,
 					"evidence": ["source"],
 					"use": "Sound device 3"
+				},
+				{
+					"module": "mmsys.cpl",
+					"group": 4379,
+					"evidence": ["source"],
+					"use": "Sound device 4"
 				}
 			]
 		},
