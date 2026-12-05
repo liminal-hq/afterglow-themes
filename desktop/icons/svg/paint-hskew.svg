@@ -1,0 +1,10 @@
+<!--
+Afterglow icons, variant E (the M1 folder language for every icon): paint-hskew, Skew, horizontal (48 master profile)
+
+(c) Copyright 2026 Liminal HQ, Scott Morris
+SPDX-License-Identifier: Apache-2.0 OR MIT
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><filter id="e-paint-hskew-48-b1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1"/></filter><linearGradient id="e-paint-hskew-48-gf5f2f5efedf3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5f2f5"/><stop offset="1" stop-color="#efedf3"/></linearGradient><clipPath id="e-paint-hskew-48-c1"><path d="M14.971 21.715 C15.537 20.772 16.9 20 18 20 L42 20 C43.1 20 43.537 20.772 42.971 21.715 L33.029 38.285 C32.463 39.228 31.1 40 30 40 L6 40 C4.9 40 4.463 39.228 5.029 38.285 Z" clip-rule="evenodd"/></clipPath></defs>
+<ellipse cx="25" cy="42.4" rx="13.76" ry="1.5" fill="#0a1230" opacity="0.3" filter="url(#e-paint-hskew-48-b1)"/><path d="M14.971 21.715 C15.537 20.772 16.9 20 18 20 L42 20 C43.1 20 43.537 20.772 42.971 21.715 L33.029 38.285 C32.463 39.228 31.1 40 30 40 L6 40 C4.9 40 4.463 39.228 5.029 38.285 Z" fill="#fbfaf6" fill-rule="evenodd"/><g clip-path="url(#e-paint-hskew-48-c1)"><path d="M14.971 21.715 C15.537 20.772 16.9 20 18 20 L42 20 C43.1 20 43.537 20.772 42.971 21.715 L33.029 38.285 C32.463 39.228 31.1 40 30 40 L6 40 C4.9 40 4.463 39.228 5.029 38.285 Z" fill="url(#e-paint-hskew-48-gf5f2f5efedf3)" fill-rule="evenodd" transform="translate(1 1)"/></g><g clip-path="url(#e-paint-hskew-48-c1)"><path d="M14.971 21.715 C15.537 20.772 16.9 20 18 20 L42 20 C43.1 20 43.537 20.772 42.971 21.715 L33.029 38.285 C32.463 39.228 31.1 40 30 40 L6 40 C4.9 40 4.463 39.228 5.029 38.285 Z" fill="none" stroke="#2a2840" stroke-width="2" stroke-opacity="0.3"/></g><path d="M7 10 H41 M13 5 L7 10 L13 15 M35 5 L41 10 L35 15" fill="none" stroke="#ffaa40" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

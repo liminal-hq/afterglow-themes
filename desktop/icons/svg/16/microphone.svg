@@ -1,0 +1,10 @@
+<!--
+Afterglow icons, variant E (the M1 folder language for every icon): microphone, Microphone (16 px profile)
+
+(c) Copyright 2026 Liminal HQ, Scott Morris
+SPDX-License-Identifier: Apache-2.0 OR MIT
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><clipPath id="e-microphone-16-c1"><path d="M16.5 11.5 C16.5 7.375 19.875 4 24 4 L24 4 C28.125 4 31.5 7.375 31.5 11.5 L31.5 22.5 C31.5 26.625 28.125 30 24 30 L24 30 C19.875 30 16.5 26.625 16.5 22.5 Z" clip-rule="evenodd"/></clipPath></defs>
+<path d="M13 21 a11 11 0 0 0 22 0" fill="none" stroke="#8d97a8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 32 V40 M17 40 H31" fill="none" stroke="#8d97a8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.5 11.5 C16.5 7.375 19.875 4 24 4 L24 4 C28.125 4 31.5 7.375 31.5 11.5 L31.5 22.5 C31.5 26.625 28.125 30 24 30 L24 30 C19.875 30 16.5 26.625 16.5 22.5 Z" fill="#e4e2ec" fill-rule="evenodd"/><g clip-path="url(#e-microphone-16-c1)"><path d="M16.5 11.5 C16.5 7.375 19.875 4 24 4 L24 4 C28.125 4 31.5 7.375 31.5 11.5 L31.5 22.5 C31.5 26.625 28.125 30 24 30 L24 30 C19.875 30 16.5 26.625 16.5 22.5 Z" fill="none" stroke="#2a2840" stroke-width="6" stroke-opacity="0.6"/></g><path d="M20 11.9 C20 11.405 20.405 11 20.9 11 L27.1 11 C27.595 11 28 11.405 28 11.9 L28 11.9 C28 12.395 27.595 12.8 27.1 12.8 L20.9 12.8 C20.405 12.8 20 12.395 20 11.9 Z" fill="#8f8da6" fill-rule="evenodd"/><path d="M20 16.9 C20 16.405 20.405 16 20.9 16 L27.1 16 C27.595 16 28 16.405 28 16.9 L28 16.9 C28 17.395 27.595 17.8 27.1 17.8 L20.9 17.8 C20.405 17.8 20 17.395 20 16.9 Z" fill="#8f8da6" fill-rule="evenodd"/><path d="M20 21.9 C20 21.405 20.405 21 20.9 21 L27.1 21 C27.595 21 28 21.405 28 21.9 L28 21.9 C28 22.395 27.595 22.8 27.1 22.8 L20.9 22.8 C20.405 22.8 20 22.395 20 21.9 Z" fill="#8f8da6" fill-rule="evenodd"/>
+</svg>

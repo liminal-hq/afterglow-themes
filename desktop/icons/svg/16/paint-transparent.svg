@@ -1,0 +1,10 @@
+<!--
+Afterglow icons, variant E (the M1 folder language for every icon): paint-transparent, Draw opaque (16 px profile)
+
+(c) Copyright 2026 Liminal HQ, Scott Morris
+SPDX-License-Identifier: Apache-2.0 OR MIT
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><clipPath id="e-paint-transparent-16-c1"><path d="M7 10.5 C7 8.575 8.575 7 10.5 7 L37.5 7 C39.425 7 41 8.575 41 10.5 L41 37.5 C41 39.425 39.425 41 37.5 41 L10.5 41 C8.575 41 7 39.425 7 37.5 Z" clip-rule="evenodd"/></clipPath><clipPath id="e-paint-transparent-16-c2"><path d="M15 24 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z" clip-rule="evenodd"/></clipPath></defs>
+<path d="M7 10.5 C7 8.575 8.575 7 10.5 7 L37.5 7 C39.425 7 41 8.575 41 10.5 L41 37.5 C41 39.425 39.425 41 37.5 41 L10.5 41 C8.575 41 7 39.425 7 37.5 Z" fill="#f2eff4" fill-rule="evenodd"/><g clip-path="url(#e-paint-transparent-16-c1)"><path d="M7 10.5 C7 8.575 8.575 7 10.5 7 L37.5 7 C39.425 7 41 8.575 41 10.5 L41 37.5 C41 39.425 39.425 41 37.5 41 L10.5 41 C8.575 41 7 39.425 7 37.5 Z" fill="none" stroke="#2a2840" stroke-width="6" stroke-opacity="0.6"/></g><path d="M15 24 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z" fill="#ffaa40" fill-rule="evenodd"/><g clip-path="url(#e-paint-transparent-16-c2)"><path d="M15 24 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z" fill="none" stroke="#7d5422" stroke-width="6" stroke-opacity="0.6"/></g>
+</svg>

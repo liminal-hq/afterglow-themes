@@ -1,0 +1,298 @@
+[
+	{
+		"id": "key-back",
+		"label": "Key: Backspace",
+		"slot": "osk 201",
+		"stock": "base/applications/osk/res/back.ico"
+	},
+	{
+		"id": "key-bottom",
+		"label": "Key: Down",
+		"slot": "osk 214",
+		"stock": "base/applications/osk/res/bottom.ico"
+	},
+	{
+		"id": "key-caps",
+		"label": "Key: Caps Lock",
+		"slot": "osk 203",
+		"stock": "base/applications/osk/res/caps_lock.ico"
+	},
+	{
+		"id": "key-home",
+		"label": "Key: Home",
+		"slot": "osk 208",
+		"stock": "base/applications/osk/res/home.ico"
+	},
+	{
+		"id": "key-left",
+		"label": "Key: Left",
+		"slot": "osk 211",
+		"stock": "base/applications/osk/res/left.ico"
+	},
+	{
+		"id": "key-menu",
+		"label": "Key: Menu",
+		"slot": "osk 207",
+		"stock": "base/applications/osk/res/menu.ico"
+	},
+	{
+		"id": "key-pgdown",
+		"label": "Key: Page Down",
+		"slot": "osk 210",
+		"stock": "base/applications/osk/res/pg_down.ico"
+	},
+	{
+		"id": "key-pgup",
+		"label": "Key: Page Up",
+		"slot": "osk 209",
+		"stock": "base/applications/osk/res/pg_up.ico"
+	},
+	{
+		"id": "key-return",
+		"label": "Key: Return",
+		"slot": "osk 204",
+		"stock": "base/applications/osk/res/return.ico"
+	},
+	{
+		"id": "key-right",
+		"label": "Key: Right",
+		"slot": "osk 213",
+		"stock": "base/applications/osk/res/right.ico"
+	},
+	{
+		"id": "key-shift",
+		"label": "Key: Shift",
+		"slot": "osk 205",
+		"stock": "base/applications/osk/res/shift.ico"
+	},
+	{
+		"id": "key-tab",
+		"label": "Key: Tab",
+		"slot": "osk 202",
+		"stock": "base/applications/osk/res/tab.ico"
+	},
+	{
+		"id": "key-top",
+		"label": "Key: Up",
+		"slot": "osk 212",
+		"stock": "base/applications/osk/res/top.ico"
+	},
+	{
+		"id": "paint-hstretch",
+		"label": "Stretch, horizontal",
+		"slot": "mspaint 535",
+		"stock": "base/applications/mspaint/img/horzstretch.ico"
+	},
+	{
+		"id": "paint-vstretch",
+		"label": "Stretch, vertical",
+		"slot": "mspaint 536",
+		"stock": "base/applications/mspaint/img/vertstretch.ico"
+	},
+	{
+		"id": "paint-hskew",
+		"label": "Skew, horizontal",
+		"slot": "mspaint 537",
+		"stock": "base/applications/mspaint/img/horzskew.ico"
+	},
+	{
+		"id": "paint-vskew",
+		"label": "Skew, vertical",
+		"slot": "mspaint 538",
+		"stock": "base/applications/mspaint/img/vertskew.ico"
+	},
+	{
+		"id": "paint-transparent",
+		"label": "Draw opaque",
+		"slot": "mspaint 526",
+		"stock": "base/applications/mspaint/img/transparent.ico"
+	},
+	{
+		"id": "paint-nontransparent",
+		"label": "Draw transparent",
+		"slot": "mspaint 527",
+		"stock": "base/applications/mspaint/img/nontransparent.ico"
+	},
+	{
+		"id": "collate",
+		"label": "Collated copies",
+		"slot": "comdlg32 PD32_COLLATE",
+		"stock": "dll/win32/comdlg32/res/icons/pd32_collate.ico"
+	},
+	{
+		"id": "nocollate",
+		"label": "Uncollated copies",
+		"slot": "comdlg32 PD32_NOCOLLATE",
+		"stock": "dll/win32/comdlg32/res/icons/pd32_nocollate.ico"
+	},
+	{
+		"id": "microphone",
+		"label": "Microphone",
+		"slot": "mmsys 4369, mmsys 4378, mmsys 4380",
+		"stock": "dll/cpl/mmsys/resources/4369.ico"
+	},
+	{
+		"id": "midi",
+		"label": "MIDI",
+		"slot": "mmsys 3007",
+		"stock": "dll/cpl/mmsys/resources/4353.ico"
+	},
+	{
+		"id": "ime-open",
+		"label": "Input method, on",
+		"slot": "indicdll 10",
+		"stock": "base/applications/kbswitch/indicdll/res/10.ico"
+	},
+	{
+		"id": "ime-closed",
+		"label": "Input method, off",
+		"slot": "indicdll 11",
+		"stock": "base/applications/kbswitch/indicdll/res/11.ico"
+	},
+	{
+		"id": "ime-disabled",
+		"label": "Input method, disabled",
+		"slot": "indicdll 12",
+		"stock": "base/applications/kbswitch/indicdll/res/12.ico"
+	},
+	{
+		"id": "ime-a-half",
+		"label": "Hangul, half width",
+		"slot": "indicdll 13",
+		"stock": "base/applications/kbswitch/indicdll/res/13.ico"
+	},
+	{
+		"id": "ime-a-full",
+		"label": "Hangul, full width",
+		"slot": "indicdll 14",
+		"stock": "base/applications/kbswitch/indicdll/res/14.ico"
+	},
+	{
+		"id": "ime-jr-half",
+		"label": "Jr, half width",
+		"slot": "indicdll 15",
+		"stock": "base/applications/kbswitch/indicdll/res/15.ico"
+	},
+	{
+		"id": "ime-jr-full",
+		"label": "Jr, full width",
+		"slot": "indicdll 16",
+		"stock": "base/applications/kbswitch/indicdll/res/16.ico"
+	},
+	{
+		"id": "ime-unicode",
+		"label": "Unicode input",
+		"slot": "msctfime 256",
+		"stock": "base/ctf/msctfime/res/unicode.ico"
+	},
+	{
+		"id": "vfd-config",
+		"label": "Virtual floppy drive settings",
+		"slot": "vfd 106",
+		"stock": "modules/rosapps/lib/vfdlib/res/config.ico"
+	},
+	{
+		"id": "fontedit",
+		"label": "VGA font editor",
+		"slot": "vgafontedit 100",
+		"stock": "modules/rosapps/applications/devutils/vgafontedit/res/main.ico"
+	},
+	{
+		"id": "sound",
+		"label": "Sound device 1",
+		"slot": "mmsys 4354",
+		"stock": "dll/cpl/mmsys/resources/4354.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "sound",
+		"label": "Sound device 2",
+		"slot": "mmsys 4363",
+		"stock": "dll/cpl/mmsys/resources/4363.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "sound",
+		"label": "Sound device 3",
+		"slot": "mmsys 4368",
+		"stock": "dll/cpl/mmsys/resources/4368.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "volume",
+		"label": "Speaker",
+		"slot": "mmsys 4624",
+		"stock": "dll/cpl/mmsys/resources/speaker.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "joystick",
+		"label": "Game controller",
+		"slot": "mmsys 4361",
+		"stock": "dll/cpl/mmsys/resources/4361.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "camera",
+		"label": "Camera",
+		"slot": "mmsys 4364",
+		"stock": "dll/cpl/mmsys/resources/4364.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "shutdown",
+		"label": "Shutdown sound",
+		"slot": "mmsys 3009",
+		"stock": "dll/cpl/mmsys/resources/4394.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "down",
+		"label": "Down",
+		"slot": "msctfime 257",
+		"stock": "base/ctf/msctfime/res/down.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "floppy-disk",
+		"label": "Disk image",
+		"slot": "vfd 105",
+		"stock": "modules/rosapps/lib/vfdlib/res/image.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "floppy",
+		"label": "Floppy drive",
+		"slot": "vfd 104",
+		"stock": "modules/rosapps/lib/vfdlib/res/vfd.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "font",
+		"label": "Font document",
+		"slot": "vgafontedit 101",
+		"stock": "modules/rosapps/applications/devutils/vgafontedit/res/doc.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "program",
+		"label": "MDI program",
+		"slot": "template_mdi 107",
+		"stock": "modules/rosapps/templates/mdi/res/mdi.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "program",
+		"label": "MDI small icon",
+		"slot": "template_mdi 108",
+		"stock": "modules/rosapps/templates/mdi/res/small.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "wordpad",
+		"label": "WordPad (template)",
+		"slot": "old_wordpad 50",
+		"stock": "modules/rosapps/templates/old_wordpad/res/wordpad.ico",
+		"note": "reuse"
+	}
+]

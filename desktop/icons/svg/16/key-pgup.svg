@@ -1,0 +1,10 @@
+<!--
+Afterglow icons, variant E (the M1 folder language for every icon): key-pgup, Key: Page Up (16 px profile)
+
+(c) Copyright 2026 Liminal HQ, Scott Morris
+SPDX-License-Identifier: Apache-2.0 OR MIT
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs></defs>
+<path d="M24 41 V15" fill="none" stroke="#1a1828" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 26 L24 15 L35 26" fill="none" stroke="#1a1828" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7 H36" fill="none" stroke="#1a1828" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
