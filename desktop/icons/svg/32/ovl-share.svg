@@ -1,0 +1,10 @@
+<!--
+Afterglow icons, variant E (the M1 folder language for every icon): ovl-share, Overlay, shared (32 px profile)
+
+(c) Copyright 2026 Liminal HQ, Scott Morris
+SPDX-License-Identifier: Apache-2.0 OR MIT
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><filter id="e-ovl-share-32-b1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1"/></filter><linearGradient id="e-ovl-share-32-g937adb856fc6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#937adb"/><stop offset="1" stop-color="#856fc6"/></linearGradient><clipPath id="e-ovl-share-32-c1"><path d="M26 35 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z" clip-rule="evenodd"/></clipPath></defs>
+<ellipse cx="36" cy="44.4" rx="7.74" ry="1.5" fill="#0a1230" opacity="0.2" filter="url(#e-ovl-share-32-b1)"/><path d="M26 35 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z" fill="#a78bfa" fill-rule="evenodd"/><g clip-path="url(#e-ovl-share-32-c1)"><path d="M26 35 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z" fill="url(#e-ovl-share-32-g937adb856fc6)" fill-rule="evenodd" transform="translate(1.5 1.5)"/></g><g clip-path="url(#e-ovl-share-32-c1)"><path d="M26 35 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z" fill="none" stroke="#3a3157" stroke-width="3" stroke-opacity="0.45"/></g><path d="M28.52 38.36 a2.4 2.4 0 1 0 4.8 0 a2.4 2.4 0 1 0 -4.8 0 Z" fill="#fbfaf6" fill-rule="evenodd"/><path d="M36.68 38.36 a2.4 2.4 0 1 0 4.8 0 a2.4 2.4 0 1 0 -4.8 0 Z" fill="#fbfaf6" fill-rule="evenodd"/><path d="M32.6 31.16 a2.4 2.4 0 1 0 4.8 0 a2.4 2.4 0 1 0 -4.8 0 Z" fill="#fbfaf6" fill-rule="evenodd"/><path d="M30.92 38.36 L35 31.16 L39.08 38.36 Z" fill="none" stroke="#fbfaf6" stroke-width="1.575" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

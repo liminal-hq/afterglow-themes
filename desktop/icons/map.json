@@ -29,7 +29,16 @@
 				"module": "access.cpl",
 				"group": 110,
 				"evidence": ["source", "binary"]
-			}
+			},
+			"also": [
+				{
+					"module": "shell32.dll",
+					"group": 268,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_ACCESSIBILITY",
+					"use": "IDI_SHELL_ACCESSIBILITY"
+				}
+			]
 		},
 		{
 			"id": "acpower",
@@ -99,7 +108,16 @@
 				"module": "appwiz.cpl",
 				"group": 1500,
 				"evidence": ["source", "binary"]
-			}
+			},
+			"also": [
+				{
+					"module": "shell32.dll",
+					"group": 271,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_ADD_REM_PROGRAMS",
+					"use": "IDI_SHELL_ADD_REM_PROGRAMS"
+				}
+			]
 		},
 		{
 			"id": "admintools",
@@ -236,6 +254,13 @@
 					"evidence": ["source", "binary"],
 					"name": "IDI_CAT_AUDIO",
 					"use": "Applications Manager category: Audio"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 277,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_TUNES",
+					"use": "IDI_SHELL_TUNES"
 				}
 			]
 		},
@@ -251,6 +276,20 @@
 				"bitmaps": [214, 215, 216, 217],
 				"cell": 0,
 				"evidence": ["source", "binary"]
+			}
+		},
+		{
+			"id": "backup",
+			"label": "Back up",
+			"group": "File operations",
+			"status": "named",
+			"replaces": "Backup",
+			"kind": "picture",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 165,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_TOOLS_BACKUP"
 			}
 		},
 		{
@@ -556,6 +595,27 @@
 					"group": "CDROM",
 					"evidence": ["source", "binary"],
 					"use": "The Windows 3.1 file dialog's drive list: CD drive"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 222,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_DVD_ROM",
+					"use": "IDI_SHELL_DVD_ROM"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 291,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_DVD_DRIVE",
+					"use": "IDI_SHELL_DVD_DRIVE"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 294,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_CD_ROM",
+					"use": "IDI_SHELL_CD_ROM"
 				}
 			]
 		},
@@ -566,7 +626,16 @@
 			"status": "unmapped",
 			"replaces": null,
 			"kind": null,
-			"resource": null
+			"resource": null,
+			"also": [
+				{
+					"module": "shell32.dll",
+					"group": 293,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_CD",
+					"use": "IDI_SHELL_CD"
+				}
+			]
 		},
 		{
 			"id": "certificate",
@@ -735,6 +804,20 @@
 			}
 		},
 		{
+			"id": "chart",
+			"label": "Chart",
+			"group": "File types",
+			"status": "named",
+			"replaces": "Chart (IDI_SHELL_CHART)",
+			"kind": "file-type",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 171,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_CHART"
+			}
+		},
+		{
 			"id": "check",
 			"label": "Check",
 			"group": "Toolbar glyphs",
@@ -802,6 +885,20 @@
 			]
 		},
 		{
+			"id": "chkdsk",
+			"label": "Check disk",
+			"group": "File operations",
+			"status": "named",
+			"replaces": "Check disk",
+			"kind": "picture",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 166,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_TOOLS_CHKDSK"
+			}
+		},
+		{
 			"id": "clicklock",
 			"label": "ClickLock",
 			"group": "Dialog pictures",
@@ -847,6 +944,29 @@
 				"module": "cmd.exe",
 				"group": 1,
 				"evidence": ["source", "binary"]
+			},
+			"also": [
+				{
+					"module": "shell32.dll",
+					"group": 278,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_CMD",
+					"use": "IDI_SHELL_CMD"
+				}
+			]
+		},
+		{
+			"id": "computer-locked",
+			"label": "Computer, locked",
+			"group": "Dialog pictures",
+			"status": "named",
+			"replaces": "Locked computer",
+			"kind": "picture",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 48,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_LOCKED"
 			}
 		},
 		{
@@ -861,6 +981,20 @@
 				"group": 10,
 				"evidence": ["source"],
 				"name": "IDI_ICON1"
+			}
+		},
+		{
+			"id": "computertext",
+			"label": "Computer name",
+			"group": "Dialog pictures",
+			"status": "named",
+			"replaces": "Computer name",
+			"kind": "picture",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 282,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_COMPUTER_TEXT"
 			}
 		},
 		{
@@ -933,6 +1067,20 @@
 			]
 		},
 		{
+			"id": "contrast",
+			"label": "Light and dark",
+			"group": "Dialog pictures",
+			"status": "named",
+			"replaces": "Light and dark picture (ICON_284)",
+			"kind": "picture",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 284,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_ICON_284"
+			}
+		},
+		{
 			"id": "controlpanel",
 			"label": "Control Panel",
 			"group": "Desktop and shell",
@@ -955,6 +1103,20 @@
 					"module": "control.exe",
 					"group": 100,
 					"evidence": ["source", "binary"]
+				},
+				{
+					"module": "shell32.dll",
+					"group": 36,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_CONTROL_PANEL2",
+					"use": "IDI_SHELL_CONTROL_PANEL2"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 321,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_CONTROL_PANEL4",
+					"use": "IDI_SHELL_CONTROL_PANEL4"
 				}
 			]
 		},
@@ -970,6 +1132,20 @@
 				"bitmaps": [214, 215, 216, 217],
 				"cell": 45,
 				"evidence": ["source", "binary"]
+			}
+		},
+		{
+			"id": "copy-delete",
+			"label": "Copy, then delete",
+			"group": "File operations",
+			"status": "named",
+			"replaces": "Copy, then delete",
+			"kind": "picture",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 145,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_FILE_COPY_DELTE"
 			}
 		},
 		{
@@ -1032,6 +1208,20 @@
 			]
 		},
 		{
+			"id": "defrag",
+			"label": "Defragment",
+			"group": "File operations",
+			"status": "named",
+			"replaces": "Defragment",
+			"kind": "picture",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 167,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_TOOLS_DEFRAG"
+			}
+		},
+		{
 			"id": "del",
 			"label": "Delete",
 			"group": "Explorer toolbar",
@@ -1043,7 +1233,44 @@
 				"bitmaps": [214, 215, 216, 217],
 				"cell": 10,
 				"evidence": ["source", "binary"]
-			}
+			},
+			"also": [
+				{
+					"module": "shell32.dll",
+					"group": 16710,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_DELETE1",
+					"use": "IDI_SHELL_DELETE1"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 16715,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_DELETE2",
+					"use": "IDI_SHELL_DELETE2"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 16717,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_DELETE3",
+					"use": "IDI_SHELL_DELETE3"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 16718,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_DELETE4",
+					"use": "IDI_SHELL_DELETE4"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 16721,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_DELETE5",
+					"use": "IDI_SHELL_DELETE5"
+				}
+			]
 		},
 		{
 			"id": "delpermanent",
@@ -1057,7 +1284,16 @@
 				"group": 161,
 				"evidence": ["source", "binary"],
 				"name": "IDI_SHELL_CONFIRM_DELETE"
-			}
+			},
+			"also": [
+				{
+					"module": "shell32.dll",
+					"group": 338,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_DELETE_PERMANENTLY",
+					"use": "IDI_SHELL_DELETE_PERMANENTLY"
+				}
+			]
 		},
 		{
 			"id": "desktop",
@@ -1237,6 +1473,13 @@
 					"evidence": ["source", "binary"],
 					"name": "IDI_DISCONNECT_NET_DRIVES",
 					"use": "Disconnect Network Drives"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 331,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_DISCONNECT",
+					"use": "IDI_SHELL_DISCONNECT"
 				}
 			]
 		},
@@ -1271,6 +1514,13 @@
 					"evidence": ["source", "binary"],
 					"name": "IDI_CAT_THEMES",
 					"use": "Applications Manager category: Themes"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 250,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_DISPLAY",
+					"use": "IDI_SHELL_DISPLAY"
 				}
 			]
 		},
@@ -1314,6 +1564,20 @@
 					"group": 133,
 					"evidence": ["source", "binary"],
 					"use": "Properties of several files at once (IDI_SHELL_MULTIPLE_FILES)"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 223,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_PAGES",
+					"use": "IDI_SHELL_PAGES"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 243,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_FILES",
+					"use": "IDI_SHELL_FILES"
 				}
 			]
 		},
@@ -1380,6 +1644,20 @@
 					"evidence": ["source", "binary"],
 					"name": "IDI_NEXT",
 					"use": "Event Properties: next event"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 231,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_ARROWN_DOWN",
+					"use": "IDI_SHELL_ARROWN_DOWN"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 232,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_ARROWN_DOWN1",
+					"use": "IDI_SHELL_ARROWN_DOWN1"
 				}
 			]
 		},
@@ -1527,8 +1805,29 @@
 					"evidence": ["source"],
 					"name": "IDI_MAIN",
 					"use": "Explorer main icon"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 46,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_EXPLORER",
+					"use": "IDI_SHELL_EXPLORER"
 				}
 			]
+		},
+		{
+			"id": "extprops",
+			"label": "Extended properties",
+			"group": "File operations",
+			"status": "named",
+			"replaces": "Extended properties",
+			"kind": "picture",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 174,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_EXTENDED_PROPERTIES"
+			}
 		},
 		{
 			"id": "favorites",
@@ -1550,6 +1849,79 @@
 					"use": "Start menu: Favourites"
 				}
 			]
+		},
+		{
+			"id": "file-move",
+			"label": "Move file",
+			"group": "File operations",
+			"status": "named",
+			"replaces": "Move a file",
+			"kind": "picture",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 241,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_FILE_MOVE"
+			},
+			"also": [
+				{
+					"module": "shell32.dll",
+					"group": 1005,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_FILE_MOVE1",
+					"use": "also takes this icon"
+				}
+			]
+		},
+		{
+			"id": "file-rename",
+			"label": "Rename file",
+			"group": "File operations",
+			"status": "named",
+			"replaces": "Rename a file",
+			"kind": "picture",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 242,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_RENAME"
+			}
+		},
+		{
+			"id": "filecheck",
+			"label": "File, checked",
+			"group": "File types",
+			"status": "named",
+			"replaces": "Checked file (IDI_SHELL_FILE_CHECK, FILE_OK)",
+			"kind": "file-type",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 253,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_FILE_CHECK"
+			},
+			"also": [
+				{
+					"module": "shell32.dll",
+					"group": 1007,
+					"evidence": ["source"],
+					"use": "also takes this icon"
+				}
+			]
+		},
+		{
+			"id": "findcomputer",
+			"label": "Find a computer",
+			"group": "File operations",
+			"status": "named",
+			"replaces": "Find a computer",
+			"kind": "picture",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 135,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_FIND_COMPUTER"
+			}
 		},
 		{
 			"id": "fit",
@@ -1606,6 +1978,27 @@
 					"group": "FLOPPY",
 					"evidence": ["source", "binary"],
 					"use": "The Windows 3.1 file dialog's drive list: floppy"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 6,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_5_12_FLOPPY",
+					"use": "IDI_SHELL_5_12_FLOPPY"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 233,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_FDD",
+					"use": "IDI_SHELL_FDD"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 305,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_FDD2",
+					"use": "IDI_SHELL_FDD2"
 				}
 			]
 		},
@@ -1763,6 +2156,104 @@
 			]
 		},
 		{
+			"id": "folder-dialup",
+			"label": "Dial-up connections",
+			"group": "Drives and folders",
+			"status": "named",
+			"replaces": "Dial-up connections folder",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 34,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_DIALUP_FOLDER"
+			}
+		},
+		{
+			"id": "folder-move",
+			"label": "Move folder",
+			"group": "File operations",
+			"status": "named",
+			"replaces": "Move a folder",
+			"kind": "picture",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 146,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_FOLDER_MOVE1"
+			}
+		},
+		{
+			"id": "folder-pointer",
+			"label": "Folder, go to",
+			"group": "Drives and folders",
+			"status": "named",
+			"replaces": "Folder with a pointer",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 264,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_FOLDER_POINT"
+			}
+		},
+		{
+			"id": "folder-rename",
+			"label": "Rename folder",
+			"group": "File operations",
+			"status": "named",
+			"replaces": "Rename a folder",
+			"kind": "picture",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 147,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_FOLDER_RENAME"
+			}
+		},
+		{
+			"id": "folder-settings",
+			"label": "Settings folder",
+			"group": "Drives and folders",
+			"status": "named",
+			"replaces": "Settings folder",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 148,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_SETTINGS_FOLDER"
+			}
+		},
+		{
+			"id": "folder-wait",
+			"label": "Folder, working",
+			"group": "Drives and folders",
+			"status": "named",
+			"replaces": "Folder, waiting (IDI_SHELL_FOLDER_WAIT)",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 31,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_FOLDER_WAIT"
+			}
+		},
+		{
+			"id": "folder-web",
+			"label": "Web folder",
+			"group": "Drives and folders",
+			"status": "named",
+			"replaces": "Web folders",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 193,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_WEB_FOLDERS"
+			}
+		},
+		{
 			"id": "folderopen",
 			"label": "Folder (open)",
 			"group": "Drives and folders",
@@ -1864,6 +2355,13 @@
 					"evidence": ["source", "binary"],
 					"name": "IDI_TT",
 					"use": "Font Viewer"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 157,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_FONT_FILE2",
+					"use": "IDI_SHELL_FONT_FILE2"
 				}
 			]
 		},
@@ -1945,7 +2443,16 @@
 			"status": "named",
 			"replaces": "Explorer address bar: the Go button, a 20 x 20 bitmap of its own (see bitmaps: browseui.dll 230 and 231)",
 			"kind": "bitmap",
-			"resource": null
+			"resource": null,
+			"also": [
+				{
+					"module": "shell32.dll",
+					"group": 290,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_GO",
+					"use": "IDI_SHELL_GO"
+				}
+			]
 		},
 		{
 			"id": "group",
@@ -2040,6 +2547,13 @@
 					"evidence": ["source", "binary"],
 					"name": "IDI_HHICON",
 					"use": "HTML Help window"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 263,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_HELP1",
+					"use": "IDI_SHELL_HELP1"
 				}
 			]
 		},
@@ -2104,6 +2618,13 @@
 					"evidence": ["source", "binary"],
 					"name": "IDI_HOTPLUG",
 					"use": "Safely Remove Hardware window"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 27,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_HARDWARE_REMOVE",
+					"use": "IDI_SHELL_HARDWARE_REMOVE"
 				}
 			]
 		},
@@ -2185,6 +2706,13 @@
 					"group": 5,
 					"evidence": ["source", "binary"],
 					"use": ".gif, .png"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 226,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_PICTURE_FILE",
+					"use": "IDI_SHELL_PICTURE_FILE"
 				}
 			]
 		},
@@ -2498,6 +3026,13 @@
 					"evidence": ["source"],
 					"name": "IDI_NOT_CONNECTED",
 					"use": "Logon: not connected"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 49,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_DISCONN",
+					"use": "IDI_SHELL_DISCONN"
 				}
 			]
 		},
@@ -2845,7 +3380,16 @@
 				"module": "main.cpl",
 				"group": 100,
 				"evidence": ["source", "binary"]
-			}
+			},
+			"also": [
+				{
+					"module": "shell32.dll",
+					"group": 229,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_MOUSE",
+					"use": "IDI_SHELL_MOUSE"
+				}
+			]
 		},
 		{
 			"id": "mouse-hide",
@@ -3124,6 +3668,13 @@
 					"group": 100,
 					"evidence": ["source", "binary"],
 					"use": "Network Connections folder"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 175,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_NETWORK_CONNECTIONS",
+					"use": "IDI_SHELL_NETWORK_CONNECTIONS"
 				}
 			]
 		},
@@ -3166,7 +3717,16 @@
 				"module": "shell32.dll",
 				"group": 54,
 				"evidence": ["source", "binary"]
-			}
+			},
+			"also": [
+				{
+					"module": "shell32.dll",
+					"group": 11,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_NETDRIVE_OFF",
+					"use": "IDI_SHELL_NETDRIVE_OFF"
+				}
+			]
 		},
 		{
 			"id": "netsetup",
@@ -3207,8 +3767,36 @@
 					"group": 172,
 					"evidence": ["source", "binary"],
 					"use": "items under Entire Network"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 14,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_ENTIRE_NETWORK",
+					"use": "IDI_SHELL_ENTIRE_NETWORK"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 19,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_COMPUTERS_NEAR_ME",
+					"use": "IDI_SHELL_COMPUTERS_NEAR_ME"
 				}
 			]
+		},
+		{
+			"id": "network-newfolder",
+			"label": "New network place",
+			"group": "Drives and folders",
+			"status": "named",
+			"replaces": "New network folder",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 258,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_NEW_NETWORK_FOLDER"
+			}
 		},
 		{
 			"id": "newfolder",
@@ -3217,7 +3805,16 @@
 			"status": "named",
 			"replaces": "toolbar strip cells (see bitmaps: the strips that list this glyph in strips.py)",
 			"kind": "strip",
-			"resource": null
+			"resource": null,
+			"also": [
+				{
+					"module": "shell32.dll",
+					"group": 319,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_NEW_FOLDER",
+					"use": "IDI_SHELL_NEW_FOLDER"
+				}
+			]
 		},
 		{
 			"id": "none",
@@ -3350,6 +3947,20 @@
 			}
 		},
 		{
+			"id": "openwith",
+			"label": "Open with",
+			"group": "File operations",
+			"status": "named",
+			"replaces": "Open with",
+			"kind": "picture",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 134,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_OPEN_WITH"
+			}
+		},
+		{
 			"id": "osk",
 			"label": "On-Screen Keyboard",
 			"group": "Programs",
@@ -3360,7 +3971,16 @@
 				"module": "osk.exe",
 				"group": 200,
 				"evidence": ["source", "binary"]
-			}
+			},
+			"also": [
+				{
+					"module": "shell32.dll",
+					"group": 283,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_OSK",
+					"use": "IDI_SHELL_OSK"
+				}
+			]
 		},
 		{
 			"id": "othersystem",
@@ -3402,6 +4022,20 @@
 				"group": 502,
 				"evidence": ["source", "binary"],
 				"name": "IDI_SETUPAPI_INFO_OVERLAY"
+			}
+		},
+		{
+			"id": "ovl-share",
+			"label": "Overlay, shared",
+			"group": "Devices",
+			"status": "named",
+			"replaces": "Sharing overlay (IDI_SHELL_SHARE)",
+			"kind": "overlay",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 29,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_SHARE"
 			}
 		},
 		{
@@ -3501,6 +4135,20 @@
 			"resource": null
 		},
 		{
+			"id": "piechart",
+			"label": "Pie chart",
+			"group": "File types",
+			"status": "named",
+			"replaces": "Pie chart (IDI_SHELL_PIE_CHART)",
+			"kind": "file-type",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 275,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_PIE_CHART"
+			}
+		},
+		{
 			"id": "play",
 			"label": "Play",
 			"group": "Toolbar glyphs",
@@ -3512,7 +4160,16 @@
 				"group": 3005,
 				"evidence": ["source", "binary"],
 				"name": "IDI_PLAY_ICON"
-			}
+			},
+			"also": [
+				{
+					"module": "shell32.dll",
+					"group": 246,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_ICON_246",
+					"use": "IDI_SHELL_ICON_246"
+				}
+			]
 		},
 		{
 			"id": "plus",
@@ -3961,6 +4618,34 @@
 					"evidence": ["source"],
 					"name": "IDI_RECBINICO",
 					"use": "Add or Remove: remove"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 143,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_TRASH_FOLDER",
+					"use": "IDI_SHELL_TRASH_FOLDER"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 144,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_TRASH_FILE_FOLDER",
+					"use": "IDI_SHELL_TRASH_FILE_FOLDER"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 191,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_EMPTY_RECYCLE_BIN1",
+					"use": "IDI_SHELL_EMPTY_RECYCLE_BIN1"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 254,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_EMPTY_RECYCLE_BIN3",
+					"use": "IDI_SHELL_EMPTY_RECYCLE_BIN3"
 				}
 			]
 		},
@@ -3983,6 +4668,20 @@
 					"group": 142,
 					"evidence": ["source", "binary"],
 					"use": "the confirmation before a file goes to the Recycle Bin (ASK_TRASH_*, IDI_SHELL_TRASH_FILE)"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 192,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_FULL_RECYCLE_BIN1",
+					"use": "IDI_SHELL_FULL_RECYCLE_BIN1"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 240,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_FULL_RECYCLE_BIN2",
+					"use": "IDI_SHELL_FULL_RECYCLE_BIN2"
 				}
 			]
 		},
@@ -4209,7 +4908,16 @@
 				"module": "wordpad.exe",
 				"group": 103,
 				"evidence": ["source", "binary"]
-			}
+			},
+			"also": [
+				{
+					"module": "shell32.dll",
+					"group": 2,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_RICH_TEXT",
+					"use": "IDI_SHELL_RICH_TEXT"
+				}
+			]
 		},
 		{
 			"id": "run",
@@ -4229,6 +4937,13 @@
 					"group": 25,
 					"evidence": ["source", "binary"],
 					"use": "the Run dialog's picture (RunFileDlg, IDI_SHELL_RUN)"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 160,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_RUN2",
+					"use": "IDI_SHELL_RUN2"
 				}
 			]
 		},
@@ -4373,6 +5088,20 @@
 			}
 		},
 		{
+			"id": "screencolors",
+			"label": "Screen colours",
+			"group": "Dialog pictures",
+			"status": "named",
+			"replaces": "Screen colours",
+			"kind": "picture",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 270,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_SCREEN_COLORS"
+			}
+		},
+		{
 			"id": "search",
 			"label": "Search",
 			"group": "Explorer toolbar",
@@ -4404,6 +5133,20 @@
 					"evidence": ["source", "binary"],
 					"name": "IDI_SEARCHICON",
 					"use": "Add Hardware wizard: searching"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 281,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_WINDOWS_SEARCH",
+					"use": "IDI_SHELL_WINDOWS_SEARCH"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 337,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_SEARCH_DIRECTORY",
+					"use": "IDI_SHELL_SEARCH_DIRECTORY"
 				}
 			]
 		},
@@ -4453,6 +5196,13 @@
 					"evidence": ["source", "binary"],
 					"name": "IDI_SERVICE",
 					"use": "Service properties, Dependencies: a service"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 274,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_SYSTEM_GEAR",
+					"use": "IDI_SHELL_SYSTEM_GEAR"
 				}
 			]
 		},
@@ -4509,6 +5259,13 @@
 					"evidence": ["source", "binary"],
 					"name": "IDI_AUDITFAILUREICON",
 					"use": "Event Viewer list: audit failure"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 194,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_SECURITY",
+					"use": "IDI_SHELL_SECURITY"
 				}
 			]
 		},
@@ -4554,6 +5311,27 @@
 					"group": 22,
 					"evidence": ["source", "binary"],
 					"use": "the classic Shut Down dialog (IDI_SHUTDOWN)"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 28,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_SHUTDOWN",
+					"use": "IDI_SHELL_SHUTDOWN"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 221,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_TURN_OFF",
+					"use": "IDI_SHELL_TURN_OFF"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 8240,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_SHUTDOWN2",
+					"use": "IDI_SHELL_SHUTDOWN2"
 				}
 			]
 		},
@@ -4569,7 +5347,16 @@
 				"group": 104,
 				"evidence": ["source", "binary"],
 				"name": "IDI_HIBERNATE"
-			}
+			},
+			"also": [
+				{
+					"module": "shell32.dll",
+					"group": 26,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_SLEEP",
+					"use": "IDI_SHELL_SLEEP"
+				}
+			]
 		},
 		{
 			"id": "snapshot",
@@ -4695,6 +5482,13 @@
 					"evidence": ["source", "binary"],
 					"name": "IDI_SELECTEDFORINST",
 					"use": "Applications Manager tree: Selected for installation"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 173,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_FAVORITES2",
+					"use": "IDI_SHELL_FAVORITES2"
 				}
 			]
 		},
@@ -4835,6 +5629,20 @@
 			]
 		},
 		{
+			"id": "tree",
+			"label": "Tree",
+			"group": "Dialog pictures",
+			"status": "named",
+			"replaces": "Folder tree (IDI_SHELL_TREE)",
+			"kind": "picture",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 42,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_TREE"
+			}
+		},
+		{
 			"id": "trynet",
 			"label": "Network",
 			"group": "System tray",
@@ -4876,7 +5684,16 @@
 				"bitmaps": [214, 215, 216, 217],
 				"cell": 8,
 				"evidence": ["source", "binary"]
-			}
+			},
+			"also": [
+				{
+					"module": "shell32.dll",
+					"group": 255,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_ICON_255",
+					"use": "IDI_SHELL_ICON_255"
+				}
+			]
 		},
 		{
 			"id": "uninstall",
@@ -5004,6 +5821,27 @@
 					"evidence": ["source"],
 					"name": "IDI_ICON5",
 					"use": "Setup: user accounts page"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 220,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_USERS2",
+					"use": "IDI_SHELL_USERS2"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 269,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_USERS",
+					"use": "IDI_SHELL_USERS"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 279,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_USER_ACCOUNTS",
+					"use": "IDI_SHELL_USER_ACCOUNTS"
 				}
 			]
 		},
@@ -5039,6 +5877,13 @@
 					"evidence": ["source", "binary"],
 					"name": "IDI_CAT_VIDEO",
 					"use": "Applications Manager category: Video"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 227,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_MULTIMEDIA_FILE",
+					"use": "IDI_SHELL_MULTIMEDIA_FILE"
 				}
 			]
 		},
@@ -5081,6 +5926,20 @@
 				"bitmaps": [214, 215, 216, 217],
 				"cell": 22,
 				"evidence": ["source", "binary"]
+			}
+		},
+		{
+			"id": "viewsettings",
+			"label": "View settings",
+			"group": "File operations",
+			"status": "named",
+			"replaces": "View settings",
+			"kind": "picture",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 177,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_VIEW_SETTINGS"
 			}
 		},
 		{

@@ -1,0 +1,10 @@
+<!--
+Afterglow icons, variant E (the M1 folder language for every icon): piechart, Pie chart (16 px profile)
+
+(c) Copyright 2026 Liminal HQ, Scott Morris
+SPDX-License-Identifier: Apache-2.0 OR MIT
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><clipPath id="e-piechart-16-c1"><path d="M6.5 23 a17.5 17.5 0 1 0 35 0 a17.5 17.5 0 1 0 -35 0 Z" clip-rule="evenodd"/></clipPath><clipPath id="e-piechart-16-c2"><path d="M24 23 L24 5.5 A17.5 17.5 0 1 1 16.604 38.86 Z" clip-rule="evenodd"/></clipPath><clipPath id="e-piechart-16-c3"><path d="M24 23 L16.604 38.86 A17.5 17.5 0 0 1 7.096 18.471 Z" clip-rule="evenodd"/></clipPath></defs>
+<path d="M6.5 23 a17.5 17.5 0 1 0 35 0 a17.5 17.5 0 1 0 -35 0 Z" fill="#8a73ce" fill-rule="evenodd"/><g clip-path="url(#e-piechart-16-c1)"><path d="M6.5 23 a17.5 17.5 0 1 0 35 0 a17.5 17.5 0 1 0 -35 0 Z" fill="none" stroke="#3a3157" stroke-width="6" stroke-opacity="0.6"/></g><path d="M24 23 L24 5.5 A17.5 17.5 0 1 1 16.604 38.86 Z" fill="#ffaa40" fill-rule="evenodd"/><g clip-path="url(#e-piechart-16-c2)"><path d="M24 23 L24 5.5 A17.5 17.5 0 1 1 16.604 38.86 Z" fill="none" stroke="#7d5422" stroke-width="6" stroke-opacity="0.6"/></g><path d="M24 23 L16.604 38.86 A17.5 17.5 0 0 1 7.096 18.471 Z" fill="#f43f5e" fill-rule="evenodd"/><g clip-path="url(#e-piechart-16-c3)"><path d="M24 23 L16.604 38.86 A17.5 17.5 0 0 1 7.096 18.471 Z" fill="none" stroke="#782131" stroke-width="6" stroke-opacity="0.6"/></g>
+</svg>

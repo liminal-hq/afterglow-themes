@@ -1,0 +1,10 @@
+<!--
+Afterglow icons, variant E (the M1 folder language for every icon): contrast, Light and dark (32 px profile)
+
+(c) Copyright 2026 Liminal HQ, Scott Morris
+SPDX-License-Identifier: Apache-2.0 OR MIT
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><filter id="e-contrast-32-b1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1"/></filter><linearGradient id="e-contrast-32-gebe9efdcdae6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ebe9ef"/><stop offset="1" stop-color="#dcdae6"/></linearGradient><clipPath id="e-contrast-32-c1"><path d="M8 13 C8 10.25 10.25 8 13 8 L35 8 C37.75 8 40 10.25 40 13 L40 35 C40 37.75 37.75 40 35 40 L13 40 C10.25 40 8 37.75 8 35 Z" clip-rule="evenodd"/></clipPath></defs>
+<ellipse cx="25" cy="41.4" rx="14.62" ry="1.5" fill="#0a1230" opacity="0.3" filter="url(#e-contrast-32-b1)"/><path d="M8 13 C8 10.25 10.25 8 13 8 L35 8 C37.75 8 40 10.25 40 13 L40 35 C40 37.75 37.75 40 35 40 L13 40 C10.25 40 8 37.75 8 35 Z" fill="#fbfaf6" fill-rule="evenodd"/><g clip-path="url(#e-contrast-32-c1)"><path d="M8 13 C8 10.25 10.25 8 13 8 L35 8 C37.75 8 40 10.25 40 13 L40 35 C40 37.75 37.75 40 35 40 L13 40 C10.25 40 8 37.75 8 35 Z" fill="url(#e-contrast-32-gebe9efdcdae6)" fill-rule="evenodd" transform="translate(1.5 1.5)"/></g><g clip-path="url(#e-contrast-32-c1)"><path d="M8 13 C8 10.25 10.25 8 13 8 L35 8 C37.75 8 40 10.25 40 13 L40 35 C40 37.75 37.75 40 35 40 L13 40 C10.25 40 8 37.75 8 35 Z" fill="none" stroke="#2a2840" stroke-width="3" stroke-opacity="0.45"/></g><g clip-path="url(#e-contrast-32-c1)"><path d="M40 8 V40 H8 Z" fill="#1a1828" fill-rule="evenodd"/></g>
+</svg>
