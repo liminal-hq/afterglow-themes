@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Afterglow card back: rings
+
+(c) Copyright 2026 Liminal HQ, Scott Morris
+SPDX-License-Identifier: Apache-2.0 OR MIT
+
+Master in the bitmap's pixels (72 x 112), drawn at 4x; replaces cards.dll bitmap 55 (Background_2), one of the neutral backs Solitaire's Deck dialog offers.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="448" viewBox="0 0 72 112">
+<title>Afterglow card back: rings</title>
+<defs><linearGradient id="sky" x1="0" y1="4" x2="0" y2="108" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1f2554"/><stop offset="0.5" stop-color="#42396c"/><stop offset="1" stop-color="#1f2554"/></linearGradient><clipPath id="panel"><rect x="6.5" y="6.5" width="59" height="99" rx="1.5"/></clipPath></defs>
+<rect x="0" y="0" width="72" height="112" fill="#fbfaf6"/><rect x="3.5" y="3.5" width="65" height="105" rx="3" fill="url(#sky)"/><rect x="5.75" y="5.75" width="60.5" height="100.5" rx="2" fill="none" stroke="#ffd08e" stroke-width="1"/><g clip-path="url(#panel)"><circle cx="36" cy="56" r="9" fill="none" stroke="#4a4580" stroke-width="1.5" stroke-opacity="0.95"/><circle cx="36" cy="56" r="14" fill="none" stroke="#ffaa40" stroke-width="1.41" stroke-opacity="0.9"/><circle cx="36" cy="56" r="19" fill="none" stroke="#4a4580" stroke-width="1.32" stroke-opacity="0.85"/><circle cx="36" cy="56" r="24" fill="none" stroke="#ffaa40" stroke-width="1.23" stroke-opacity="0.8"/><circle cx="36" cy="56" r="29" fill="none" stroke="#4a4580" stroke-width="1.14" stroke-opacity="0.75"/><circle cx="36" cy="56" r="34" fill="none" stroke="#ffaa40" stroke-width="1.05" stroke-opacity="0.7"/><circle cx="36" cy="56" r="39" fill="none" stroke="#4a4580" stroke-width="0.96" stroke-opacity="0.65"/><circle cx="36" cy="56" r="44" fill="none" stroke="#ffaa40" stroke-width="0.87" stroke-opacity="0.6"/><circle cx="36" cy="56" r="49" fill="none" stroke="#4a4580" stroke-width="0.78" stroke-opacity="0.55"/><circle cx="36" cy="56" r="54" fill="none" stroke="#ffaa40" stroke-width="0.69" stroke-opacity="0.5"/><circle cx="36" cy="56" r="59" fill="none" stroke="#4a4580" stroke-width="0.6" stroke-opacity="0.45"/><circle cx="36" cy="56" r="64" fill="none" stroke="#ffaa40" stroke-width="0.51" stroke-opacity="0.4"/></g><circle cx="36" cy="56" r="5" fill="#ffaa40"/><ellipse cx="34.5" cy="54" rx="2" ry="1.1" fill="#ffe7c4" fill-opacity="0.8"/>
+</svg>

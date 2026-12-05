@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Afterglow card back: waves
+
+(c) Copyright 2026 Liminal HQ, Scott Morris
+SPDX-License-Identifier: Apache-2.0 OR MIT
+
+Master in the bitmap's pixels (72 x 112), drawn at 4x; replaces cards.dll bitmap 61 (Background_8), one of the neutral backs Solitaire's Deck dialog offers.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="448" viewBox="0 0 72 112">
+<title>Afterglow card back: waves</title>
+<defs><linearGradient id="sky" x1="0" y1="4" x2="0" y2="108" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#42396c"/><stop offset="1" stop-color="#161a40"/></linearGradient><clipPath id="panel"><rect x="6.5" y="6.5" width="59" height="99" rx="1.5"/></clipPath></defs>
+<rect x="0" y="0" width="72" height="112" fill="#fbfaf6"/><rect x="3.5" y="3.5" width="65" height="105" rx="3" fill="url(#sky)"/><rect x="5.75" y="5.75" width="60.5" height="100.5" rx="2" fill="none" stroke="#ffd08e" stroke-width="1"/><g clip-path="url(#panel)"><path d="M-4 14 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0" fill="none" stroke="#ffaa40" stroke-width="1.2" stroke-opacity="0.9" stroke-linecap="round"/><path d="M1 24.5 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0" fill="none" stroke="#4a4580" stroke-width="1.2" stroke-opacity="0.6" stroke-linecap="round"/><path d="M-4 35 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0" fill="none" stroke="#4a4580" stroke-width="1.2" stroke-opacity="0.6" stroke-linecap="round"/><path d="M1 45.5 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0" fill="none" stroke="#ffaa40" stroke-width="1.2" stroke-opacity="0.9" stroke-linecap="round"/><path d="M-4 56 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0" fill="none" stroke="#4a4580" stroke-width="1.2" stroke-opacity="0.6" stroke-linecap="round"/><path d="M1 66.5 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0" fill="none" stroke="#4a4580" stroke-width="1.2" stroke-opacity="0.6" stroke-linecap="round"/><path d="M-4 77 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0" fill="none" stroke="#ffaa40" stroke-width="1.2" stroke-opacity="0.9" stroke-linecap="round"/><path d="M1 87.5 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0" fill="none" stroke="#4a4580" stroke-width="1.2" stroke-opacity="0.6" stroke-linecap="round"/><path d="M-4 98 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0 q4 -5 8 0" fill="none" stroke="#4a4580" stroke-width="1.2" stroke-opacity="0.6" stroke-linecap="round"/></g>
+</svg>
