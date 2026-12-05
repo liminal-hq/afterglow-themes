@@ -538,6 +538,13 @@
 					"evidence": ["source"],
 					"name": "IDI_INTERNET",
 					"use": "Explorer: the Internet"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 178,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_INTERNET_CHART",
+					"use": "IDI_SHELL_INTERNET_CHART"
 				}
 			]
 		},
@@ -562,6 +569,92 @@
 					"use": "Applications Manager category: Finance"
 				}
 			]
+		},
+		{
+			"id": "camcorder",
+			"label": "Camcorder",
+			"group": "Devices",
+			"status": "named",
+			"replaces": "Camcorder",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 317,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_CAMCORDER"
+			}
+		},
+		{
+			"id": "camera",
+			"label": "Camera",
+			"group": "Devices",
+			"status": "named",
+			"replaces": "Camera",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 248,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_CAMERA"
+			},
+			"also": [
+				{
+					"module": "shell32.dll",
+					"group": 309,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_CAMERA1",
+					"use": "also takes this icon"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 316,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_IMAGING_DEVICES",
+					"use": "also takes this icon"
+				}
+			]
+		},
+		{
+			"id": "card-cf",
+			"label": "CompactFlash card",
+			"group": "Devices",
+			"status": "named",
+			"replaces": "CompactFlash card",
+			"kind": "drive",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 303,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_COMPACT_FLASH"
+			}
+		},
+		{
+			"id": "card-sd",
+			"label": "SD card",
+			"group": "Devices",
+			"status": "named",
+			"replaces": "SD or MMC card",
+			"kind": "drive",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 307,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_SD_MMC"
+			}
+		},
+		{
+			"id": "card-sm",
+			"label": "SmartMedia card",
+			"group": "Devices",
+			"status": "named",
+			"replaces": "SmartMedia card",
+			"kind": "drive",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 308,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_SMART_MEDIA"
+			}
 		},
 		{
 			"id": "cd",
@@ -616,8 +709,73 @@
 					"evidence": ["source"],
 					"name": "IDI_SHELL_CD_ROM",
 					"use": "IDI_SHELL_CD_ROM"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 302,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_CD_ROM1",
+					"use": "IDI_SHELL_CD_ROM1"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 304,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_DVD_ROM1",
+					"use": "IDI_SHELL_DVD_ROM1"
 				}
 			]
+		},
+		{
+			"id": "cd-addmusic",
+			"label": "Add music to a CD",
+			"group": "Discs and media",
+			"status": "named",
+			"replaces": "Add music to a CD",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 292,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_CD_ADD_MUSIC"
+			}
+		},
+		{
+			"id": "cd-audio",
+			"label": "Audio CD",
+			"group": "Discs and media",
+			"status": "named",
+			"replaces": "Audio CD",
+			"kind": "drive",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 41,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_CD_MUSIC"
+			},
+			"also": [
+				{
+					"module": "shell32.dll",
+					"group": 228,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_CD_MUSIC2",
+					"use": "also takes this icon"
+				}
+			]
+		},
+		{
+			"id": "cd-delete",
+			"label": "Delete from a CD",
+			"group": "Discs and media",
+			"status": "named",
+			"replaces": "Delete from a CD",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 262,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_CD_DELETE"
+			}
 		},
 		{
 			"id": "cd-disc",
@@ -636,6 +794,85 @@
 					"use": "IDI_SHELL_CD"
 				}
 			]
+		},
+		{
+			"id": "cd-edit",
+			"label": "Edit a CD",
+			"group": "Discs and media",
+			"status": "named",
+			"replaces": "Edit a CD",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 260,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_CD_EDIT"
+			}
+		},
+		{
+			"id": "cd-erase",
+			"label": "Erase a CD",
+			"group": "Discs and media",
+			"status": "named",
+			"replaces": "Erase a CD",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 261,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_CD_ERASE"
+			}
+		},
+		{
+			"id": "cd-go",
+			"label": "Go to the CD",
+			"group": "Discs and media",
+			"status": "named",
+			"replaces": "Go to the CD",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 266,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_CD_POINT"
+			},
+			"also": [
+				{
+					"module": "shell32.dll",
+					"group": 320,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_CD_POINT1",
+					"use": "also takes this icon"
+				}
+			]
+		},
+		{
+			"id": "cd-r",
+			"label": "CD-R",
+			"group": "Discs and media",
+			"status": "named",
+			"replaces": "CD-R drive",
+			"kind": "drive",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 295,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_CDR"
+			}
+		},
+		{
+			"id": "cd-rw",
+			"label": "CD-RW",
+			"group": "Discs and media",
+			"status": "named",
+			"replaces": "CD-RW drive",
+			"kind": "drive",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 296,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_CDRW"
+			}
 		},
 		{
 			"id": "certificate",
@@ -967,6 +1204,20 @@
 				"group": 48,
 				"evidence": ["source"],
 				"name": "IDI_SHELL_LOCKED"
+			}
+		},
+		{
+			"id": "computer-sync",
+			"label": "Synchronize the computer",
+			"group": "Network and web",
+			"status": "named",
+			"replaces": "Synchronize the computer",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 179,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_COMPUTER_SYNC"
 			}
 		},
 		{
@@ -1690,6 +1941,62 @@
 			}
 		},
 		{
+			"id": "drive-none",
+			"label": "No drive",
+			"group": "Discs and media",
+			"status": "named",
+			"replaces": "No drive",
+			"kind": "drive",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 234,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_NO_DRIVE"
+			}
+		},
+		{
+			"id": "dvd-r",
+			"label": "DVD-R",
+			"group": "Discs and media",
+			"status": "named",
+			"replaces": "DVD-R drive",
+			"kind": "drive",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 298,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_DVDR_ROM"
+			}
+		},
+		{
+			"id": "dvd-ram",
+			"label": "DVD-RAM",
+			"group": "Discs and media",
+			"status": "named",
+			"replaces": "DVD-RAM drive",
+			"kind": "drive",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 297,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_DVD_RAM"
+			}
+		},
+		{
+			"id": "dvd-rw",
+			"label": "DVD-RW",
+			"group": "Discs and media",
+			"status": "named",
+			"replaces": "DVD-RW drive",
+			"kind": "drive",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 318,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_DVDRW_ROM"
+			}
+		},
+		{
 			"id": "dxdiag",
 			"label": "ReactX Diagnostic",
 			"group": "Programs",
@@ -1847,6 +2154,59 @@
 					"group": 322,
 					"evidence": ["source", "binary"],
 					"use": "Start menu: Favourites"
+				}
+			]
+		},
+		{
+			"id": "fax",
+			"label": "Fax",
+			"group": "Printers and fax",
+			"status": "named",
+			"replaces": "Fax",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 196,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_FAX"
+			},
+			"also": [
+				{
+					"module": "shell32.dll",
+					"group": 197,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_FAX_OK",
+					"use": "also takes this icon"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 1011,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_FAX2",
+					"use": "also takes this icon"
+				}
+			]
+		},
+		{
+			"id": "fax-net",
+			"label": "Network fax",
+			"group": "Printers and fax",
+			"status": "named",
+			"replaces": "Network fax",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 199,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_NET_FAX"
+			},
+			"also": [
+				{
+					"module": "shell32.dll",
+					"group": 198,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_NET_FAX_OK",
+					"use": "also takes this icon"
 				}
 			]
 		},
@@ -2591,7 +2951,16 @@
 				"group": 1316,
 				"evidence": ["source", "binary"],
 				"name": "ICO_HOME"
-			}
+			},
+			"also": [
+				{
+					"module": "shell32.dll",
+					"group": 259,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_NETWORK_HOME",
+					"use": "IDI_SHELL_NETWORK_HOME"
+				}
+			]
 		},
 		{
 			"id": "hotplug",
@@ -2816,6 +3185,48 @@
 			]
 		},
 		{
+			"id": "internet-date",
+			"label": "Internet date",
+			"group": "Network and web",
+			"status": "named",
+			"replaces": "Internet date",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 276,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_INTERNET_DATE"
+			}
+		},
+		{
+			"id": "internet-move",
+			"label": "Move to the Internet",
+			"group": "Network and web",
+			"status": "named",
+			"replaces": "Move to the Internet",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 244,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_MOVE_INTERNET"
+			}
+		},
+		{
+			"id": "internet-ok",
+			"label": "Internet status",
+			"group": "Network and web",
+			"status": "named",
+			"replaces": "Internet status",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 273,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_INTERNET_STATUS"
+			}
+		},
+		{
 			"id": "joystick",
 			"label": "Game Controllers",
 			"group": "Control Panel applets",
@@ -2964,6 +3375,13 @@
 					"evidence": ["source", "binary"],
 					"name": "IDI_NETWORK",
 					"use": "TCP/IP properties"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 176,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_NETWORK_CHART",
+					"use": "IDI_SHELL_NETWORK_CHART"
 				}
 			]
 		},
@@ -3158,6 +3576,13 @@
 					"evidence": ["source"],
 					"name": "IDI_MAILSMALL",
 					"use": "also takes this icon"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 265,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_SENDMAIL",
+					"use": "IDI_SHELL_SENDMAIL"
 				}
 			]
 		},
@@ -3510,6 +3935,20 @@
 			}
 		},
 		{
+			"id": "mp3player",
+			"label": "Music player",
+			"group": "Devices",
+			"status": "named",
+			"replaces": "Music player",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 299,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_MP3_PLAYER"
+			}
+		},
+		{
 			"id": "mplay32",
 			"label": "Media Player",
 			"group": "Programs",
@@ -3546,6 +3985,20 @@
 				"module": "mstsc.exe",
 				"group": 2000,
 				"evidence": ["source", "binary"]
+			}
+		},
+		{
+			"id": "music-web",
+			"label": "Music on the web",
+			"group": "Network and web",
+			"status": "named",
+			"replaces": "Music on the web",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 247,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_WEB_MUSIC"
 			}
 		},
 		{
@@ -3586,6 +4039,13 @@
 					"evidence": ["source"],
 					"name": "IDI_COMPUTER",
 					"use": "Explorer: the computer"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 180,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_COMPUTER_WINDOW",
+					"use": "IDI_SHELL_COMPUTER_WINDOW"
 				}
 			]
 		},
@@ -4135,6 +4595,48 @@
 			"resource": null
 		},
 		{
+			"id": "pda",
+			"label": "Handheld",
+			"group": "Devices",
+			"status": "named",
+			"replaces": "Handheld",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 314,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_PDA"
+			}
+		},
+		{
+			"id": "phone",
+			"label": "Mobile phone",
+			"group": "Devices",
+			"status": "named",
+			"replaces": "Mobile phone",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 310,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_PHONE"
+			}
+		},
+		{
+			"id": "pictures-web",
+			"label": "Pictures on the web",
+			"group": "Network and web",
+			"status": "named",
+			"replaces": "Pictures on the web",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 251,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_WEB_PICS"
+			}
+		},
+		{
 			"id": "piechart",
 			"label": "Pie chart",
 			"group": "File types",
@@ -4207,6 +4709,20 @@
 			}
 		},
 		{
+			"id": "print-pictures",
+			"label": "Print pictures",
+			"group": "Printers and fax",
+			"status": "named",
+			"replaces": "Print pictures",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 252,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_PRINT_PICS"
+			}
+		},
+		{
 			"id": "printer",
 			"label": "Printer",
 			"group": "Devices",
@@ -4233,8 +4749,147 @@
 					"evidence": ["source"],
 					"name": "IDI_PRINTER",
 					"use": "Taskbar: a printer"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 245,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_PRINTER3",
+					"use": "IDI_SHELL_PRINTER3"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 272,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_PRINTER_MOUSE",
+					"use": "IDI_SHELL_PRINTER_MOUSE"
 				}
 			]
+		},
+		{
+			"id": "printer-add",
+			"label": "Add printer",
+			"group": "Printers and fax",
+			"status": "named",
+			"replaces": "Add printer",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 139,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_PRINTER_ADD"
+			}
+		},
+		{
+			"id": "printer-file",
+			"label": "Print to file",
+			"group": "Printers and fax",
+			"status": "named",
+			"replaces": "Print to file",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 141,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_FILE_PRINTER"
+			},
+			"also": [
+				{
+					"module": "shell32.dll",
+					"group": 170,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_FILE_PRINTER_OK",
+					"use": "also takes this icon"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 1006,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_FILE_PRINT",
+					"use": "also takes this icon"
+				}
+			]
+		},
+		{
+			"id": "printer-net",
+			"label": "Network printer",
+			"group": "Printers and fax",
+			"status": "named",
+			"replaces": "Network printer",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 140,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_NET_PRINTER"
+			},
+			"also": [
+				{
+					"module": "shell32.dll",
+					"group": 169,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_NET_PRINTER_OK",
+					"use": "also takes this icon"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 1010,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_PRINT_SHARE",
+					"use": "also takes this icon"
+				}
+			]
+		},
+		{
+			"id": "printer-ok",
+			"label": "Printer, ready",
+			"group": "Printers and fax",
+			"status": "named",
+			"replaces": "Printer, ready",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 168,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_PRINTER_OK"
+			},
+			"also": [
+				{
+					"module": "shell32.dll",
+					"group": 1002,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_PRINTER_OK2",
+					"use": "also takes this icon"
+				}
+			]
+		},
+		{
+			"id": "printer-pause",
+			"label": "Printer, paused",
+			"group": "Printers and fax",
+			"status": "named",
+			"replaces": "Printer, paused",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 1008,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_PRINT_PAUSE"
+			}
+		},
+		{
+			"id": "printer-play",
+			"label": "Printer, resumed",
+			"group": "Printers and fax",
+			"status": "named",
+			"replaces": "Printer, resumed",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 1009,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_PRINT_PLAY"
+			}
 		},
 		{
 			"id": "printer-problem",
@@ -4248,6 +4903,20 @@
 				"group": 104,
 				"evidence": ["source"],
 				"name": "IDI_PRINTER_PROBLEM"
+			}
+		},
+		{
+			"id": "printer-web",
+			"label": "Web printer",
+			"group": "Printers and fax",
+			"status": "named",
+			"replaces": "Web printer",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 311,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_WEB_PRINTER"
 			}
 		},
 		{
@@ -4948,6 +5617,20 @@
 			]
 		},
 		{
+			"id": "scanner",
+			"label": "Scanner",
+			"group": "Devices",
+			"status": "named",
+			"replaces": "Scanner",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 315,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_SCANNER"
+			}
+		},
+		{
 			"id": "scr-3dtext",
 			"label": "3D Text",
 			"group": "Screen savers",
@@ -5149,6 +5832,43 @@
 					"use": "IDI_SHELL_SEARCH_DIRECTORY"
 				}
 			]
+		},
+		{
+			"id": "server",
+			"label": "Server",
+			"group": "Devices",
+			"status": "named",
+			"replaces": "Server",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 300,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_SERVER"
+			},
+			"also": [
+				{
+					"module": "shell32.dll",
+					"group": 301,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_SERVER1",
+					"use": "also takes this icon"
+				}
+			]
+		},
+		{
+			"id": "server-ok",
+			"label": "Server, ready",
+			"group": "Network and web",
+			"status": "named",
+			"replaces": "Server, ready",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 1003,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_SERVER_OK"
+			}
 		},
 		{
 			"id": "servman",
@@ -5357,6 +6077,20 @@
 					"use": "IDI_SHELL_SLEEP"
 				}
 			]
+		},
+		{
+			"id": "slideshow",
+			"label": "Slide show",
+			"group": "Network and web",
+			"status": "named",
+			"replaces": "Slide show",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 249,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_SLIDE_SHOW"
+			}
 		},
 		{
 			"id": "snapshot",
@@ -6151,6 +6885,13 @@
 					"evidence": ["source", "binary"],
 					"name": "IDI_ICON",
 					"use": "RunOnce progress dialog"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 47,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_UPDATE",
+					"use": "IDI_SHELL_UPDATE"
 				}
 			]
 		},
@@ -6174,6 +6915,36 @@
 					"evidence": ["source", "binary"],
 					"name": "IDI_XSL_FILE",
 					"use": "File Types: XSL Stylesheet, .xsl (msxml3.dll,1)"
+				}
+			]
+		},
+		{
+			"id": "zipdrive",
+			"label": "Zip drive",
+			"group": "Devices",
+			"status": "named",
+			"replaces": "Zip and Jaz drives",
+			"kind": "drive",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 313,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_ZIP_DRIVE"
+			},
+			"also": [
+				{
+					"module": "shell32.dll",
+					"group": 230,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_ZIP_DRIVE2",
+					"use": "also takes this icon"
+				},
+				{
+					"module": "shell32.dll",
+					"group": 312,
+					"evidence": ["source"],
+					"name": "IDI_SHELL_JAZ_DRIVE",
+					"use": "also takes this icon"
 				}
 			]
 		},
