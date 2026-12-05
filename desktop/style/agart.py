@@ -555,6 +555,14 @@ def rebar_gripper():
 	return a
 
 
+def taskbar_gripper():
+	"""The rebar handle on the taskbar: a lifted dot over a night one, so it reads on the dark band (the classic handle is dark on light)."""
+	a = canvas(4, 4)
+	a[1, 1] = P["night"]
+	a[2, 2] = mix(P["raised3"], P["white"], 0.3)
+	return a
+
+
 def status_pane():
 	"""A sunken pane outline (shadow on the top and left, light on the bottom and right), so status bars match classic ones."""
 	a = canvas(6, 6)
@@ -771,6 +779,7 @@ def all_art(scheme="Dusk", scrollbars=False):
 		"controls/thumb.bmp": trackbar_thumb(),
 		"controls/thumb-v.bmp": trackbar_thumb(True),
 		"shell/taskbar.bmp": taskbar_background(),
+		"shell/gripper.bmp": taskbar_gripper(),
 		"shell/sizer-bottom.bmp": taskbar_sizer("bottom"),
 		"shell/sizer-top.bmp": taskbar_sizer("top"),
 		"shell/sizer-left.bmp": taskbar_sizer("left"),
