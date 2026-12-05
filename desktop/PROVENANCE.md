@@ -23,7 +23,7 @@
 
 ## Boot logo
 
-`boot/boot-logo.svg` is original Liminal HQ art, drawn as a vector from the geometry of a spike that drew the same design in palette indices, with its text outlined from Noto Sans (Light and Medium; the font licence allows embedding outlines). No ReactOS bitmap or wordmark was copied, traced or recoloured. `boot/palette.json` is the 16-colour palette, each entry exact in six bits. `boot/render.py` renders the bitmaps, recorded in `boot/SHA256SUMS`.
+`boot/boot-logo.svg` is original Liminal HQ art, drawn as a vector from the geometry of a spike that drew the same design in palette indices, with its text outlined from Noto Sans (Light and Medium; the font licence allows embedding outlines). No ReactOS bitmap or wordmark was copied, traced or recoloured. `boot/palette.json` is the 16-colour palette, each entry exact in six bits. `boot/boot-logo-xmas.svg` is the same logo with a Santa hat drawn on the sun, and `boot/hibernate.svg` is a line of type and a box, outlined from DejaVu Sans; both are original, with no ReactOS art in them. `boot/render.py` renders the bitmaps, recorded in `boot/SHA256SUMS`.
 
 ## Setup art
 
