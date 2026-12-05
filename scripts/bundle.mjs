@@ -466,6 +466,7 @@ function buildReactosDesktop() {
 			'reactos-desktop-icons.md',
 			'reactos-desktop-dialogs.md',
 			'reactos-desktop-setup.md',
+			'reactos-desktop-avi.md',
 			'reactos-desktop-cards.md',
 			'reactos-desktop-appearance.md',
 			'reactos-desktop-sounds.md',
