@@ -336,10 +336,10 @@ else
 	status=1
 fi
 
-# The icon set: gen_e.py (with gen_v2.py, gen_v3.py, hint16_v2.py, gen_v4.py, gen_v5.py and gen_v6.py) redraws every SVG master and the
+# The icon set: gen_e.py (with gen_v2.py, gen_v3.py, hint16_v2.py, gen_v4.py, gen_v5.py, gen_v6.py and the gen_sweep_*.py files) redraws every SVG master and the
 # contact sheet and arrows.py the three shortcut arrow masters (compared byte for byte, and with SHA256SUMS.masters). The panel masters are
-# hashed as they are, like the dialog art, because gen_panels.py outlines their words from DejaVu Sans. Then render.py draws the 253 .ico
-# files, the 75 one-frame 24 px .ico files, the Go bitmap, the toolbar strips and the panels, which are compared with SHA256SUMS. The .ico
+# hashed as they are, like the dialog art, because gen_panels.py outlines their words from DejaVu Sans. Then render.py draws every .ico file,
+# the one-frame 24 px .ico files, the Go bitmap, the toolbar strips and the panels, which are compared with SHA256SUMS. The .ico
 # bytes were identical with rsvg-convert 2.58 and 2.63.
 mkdir -p "$out/icons-gen"
 python3 desktop/icons/gen_e.py "$out/icons-gen" >/dev/null
@@ -362,7 +362,7 @@ else
 fi
 python3 desktop/icons/render.py "$out/icons"
 if (cd "$out/icons" && sha256sum --check --quiet "$root/desktop/icons/SHA256SUMS"); then
-	echo "the 253 Afterglow .ico files, the 75 24 px frames, the Go bitmap, the toolbar strips and the panels match desktop/icons/SHA256SUMS"
+	echo "the Afterglow .ico files, the 24 px frames, the Go bitmap, the toolbar strips and the panels match desktop/icons/SHA256SUMS"
 else
 	echo "the .ico files do not match desktop/icons/SHA256SUMS: a master or the renderer changed, so look at $out/icons, then record the new hashes with (cd OUT_DIR && sha256sum ico/*.ico ico24/*.ico bmp/*.bmp > desktop/icons/SHA256SUMS)"
 	status=1

@@ -2,7 +2,7 @@
 # Afterglow icon set, variant E: every icon drawn in the language of the M1 folder, with hinted 16 px redraws and the sheet.
 # The icons added in v2 are drawn in gen_v2.py, the dialog pictures of v3 in gen_v3.py, the full image's art of v4 in gen_v4.py, the
 # namespace, registry and dialog art of v5 in gen_v5.py and the Folder Options, device, Applications Manager, Mouse Keys and toolbar art of
-# v6 in gen_v6.py, with this file's Pen and registered here; hint16_v2.py holds the hand-tuned 16 px frames.
+# v6 in gen_v6.py and the icon sweep's in the gen_sweep_*.py files, with this file's Pen and registered here; hint16_v2.py holds the hand-tuned 16 px frames.
 #
 # (c) Copyright 2026 Liminal HQ, Scott Morris
 # SPDX-License-Identifier: Apache-2.0 OR MIT
@@ -1107,6 +1107,12 @@ V5 = load_module("gen_v5")  # the namespace folders, registry values, Go button 
 V5.register(types.SimpleNamespace(**globals()))
 V6 = load_module("gen_v6")  # Folder Options, the device classes, the Applications Manager, Mouse Keys and the toolbar glyphs v5 left in stock
 V6.register(types.SimpleNamespace(**globals()))
+# The icon sweep: every gen_sweep_*.py beside this file (new masters for the slots set E had not reached), in name order, each registering through the
+# same register(gen) contract as gen_v2.py to gen_v6.py. A file added here needs no change in this one.
+SWEEP = []
+for _name in sorted(f[:-3] for f in os.listdir(HERE) if f.startswith("gen_sweep_") and f.endswith(".py")):
+	SWEEP.append(load_module(_name))
+	SWEEP[-1].register(types.SimpleNamespace(**globals()))
 # the Explorer toolbar glyphs, which also get a 24 px profile for browseui's 24 px strips, and the Go button, whose 20 px bitmap is drawn from it
 TOOLBAR_24 = V2.TOOLBAR_24 + V5.TOOLBAR_24 + [k for k in V6.TOOLBAR_24 if k not in V2.TOOLBAR_24 + V5.TOOLBAR_24]
 LABEL = {k: l for _, items in GROUPS for k, l in items}
