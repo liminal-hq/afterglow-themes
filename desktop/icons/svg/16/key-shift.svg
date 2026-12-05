@@ -6,5 +6,5 @@ SPDX-License-Identifier: Apache-2.0 OR MIT
 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
 <defs></defs>
-<path d="M24 8 L40 26 H31 V40 H17 V26 H8 Z" fill="none" stroke="#1a1828" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 8 L40 26 H31 V40 H17 V26 H8 Z" fill="none" stroke="#1a1828" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

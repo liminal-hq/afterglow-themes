@@ -26,7 +26,7 @@ def key_glyph(icon_id, label, strokes, fills=()):
 		for fill in fills:
 			p.fill(fill, K.INDIGO[800])
 		for d in strokes:
-			p.line(d, K.INDIGO[800], 4.6)
+			p.line(d, K.INDIGO[800], 6 if p.size == 16 else 4.6)
 	PACK.icons.append((icon_id, "bare", "flat", draw, label, KEYS))
 
 
