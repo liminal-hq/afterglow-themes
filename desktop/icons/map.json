@@ -9396,6 +9396,54 @@
 			"use": "the Internet Explorer toolbar: Back, Forward, Stop, Refresh, Home, Print"
 		},
 		{
+			"id": "explorer-lg",
+			"file": "desktop/icons/strips.py",
+			"bitmap": "bmp/explorer-lg.bmp",
+			"module": "browseui.dll",
+			"resource": 214,
+			"name": "IDB_SHELL_EXPLORER_LG",
+			"size": [1128, 24],
+			"bits": 32,
+			"evidence": ["source", "binary"],
+			"use": "the Explorer toolbar, 24 px: 47 cells in the order toolsband.cpp indexes them"
+		},
+		{
+			"id": "explorer-lg",
+			"file": "desktop/icons/strips.py",
+			"bitmap": "bmp/explorer-lg.bmp",
+			"module": "browseui.dll",
+			"resource": 215,
+			"name": "IDB_SHELL_EXPLORER_LG_HOT",
+			"size": [1128, 24],
+			"bits": 32,
+			"evidence": ["source", "binary"],
+			"use": "the Explorer toolbar under the pointer, 24 px (Afterglow draws no hot state, as the stock pair is one picture)"
+		},
+		{
+			"id": "explorer-sm",
+			"file": "desktop/icons/strips.py",
+			"bitmap": "bmp/explorer-sm.bmp",
+			"module": "browseui.dll",
+			"resource": 216,
+			"name": "IDB_SHELL_EXPLORER_SM",
+			"size": [752, 16],
+			"bits": 32,
+			"evidence": ["source", "binary"],
+			"use": "the Explorer toolbar, 16 px: 47 cells"
+		},
+		{
+			"id": "explorer-sm",
+			"file": "desktop/icons/strips.py",
+			"bitmap": "bmp/explorer-sm.bmp",
+			"module": "browseui.dll",
+			"resource": 217,
+			"name": "IDB_SHELL_EXPLORER_SM_HOT",
+			"size": [752, 16],
+			"bits": 32,
+			"evidence": ["source", "binary"],
+			"use": "the Explorer toolbar under the pointer, 16 px"
+		},
+		{
 			"id": "aclui-principals",
 			"file": "desktop/icons/strips.py",
 			"bitmap": "bmp/aclui-principals.bmp",
