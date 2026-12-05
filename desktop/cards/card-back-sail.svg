@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Afterglow card back: sail
+
+(c) Copyright 2026 Liminal HQ, Scott Morris
+SPDX-License-Identifier: Apache-2.0 OR MIT
+
+Master in the bitmap's pixels (72 x 112), drawn at 4x; replaces cards.dll bitmap 64 (Background_11), one of the neutral backs Solitaire's Deck dialog offers.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="448" viewBox="0 0 72 112">
+<title>Afterglow card back: sail</title>
+<defs><linearGradient id="sky" x1="0" y1="4" x2="0" y2="66" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1f2554"/><stop offset="0.6" stop-color="#42396c"/><stop offset="1" stop-color="#7a4562"/></linearGradient><linearGradient id="water" x1="0" y1="66" x2="0" y2="108" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#262c5e"/><stop offset="1" stop-color="#141634"/></linearGradient><clipPath id="panel"><rect x="6.5" y="6.5" width="59" height="99" rx="1.5"/></clipPath></defs>
+<rect x="0" y="0" width="72" height="112" fill="#fbfaf6"/><rect x="3.5" y="3.5" width="65" height="105" rx="3" fill="url(#sky)"/><rect x="5.75" y="5.75" width="60.5" height="100.5" rx="2" fill="none" stroke="#ffd08e" stroke-width="1"/><g clip-path="url(#panel)"><rect x="6" y="66" width="60" height="42" fill="url(#water)"/><circle cx="52" cy="66" r="7" fill="#ffaa40"/><rect x="6" y="65.4" width="60" height="1.2" fill="#ffd08e" fill-opacity="0.8"/><path d="M34 28 V62" stroke="#e4e2ec" stroke-width="1.1"/><path d="M35.5 30 L47 58 H35.5 Z" fill="#ffd08e"/><path d="M32.5 36 L24 58 H32.5 Z" fill="#d28c36"/><path d="M22 62 H48 L44 67 H26 Z" fill="#1f2230"/><rect x="30" y="72" width="14" height="1.3" rx="0.65" fill="#ffaa40" fill-opacity="0.7"/><rect x="26" y="77" width="22" height="1.3" rx="0.65" fill="#ffaa40" fill-opacity="0.5"/></g>
+</svg>

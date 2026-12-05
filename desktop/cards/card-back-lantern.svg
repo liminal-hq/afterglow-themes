@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Afterglow card back: lantern
+
+(c) Copyright 2026 Liminal HQ, Scott Morris
+SPDX-License-Identifier: Apache-2.0 OR MIT
+
+Master in the bitmap's pixels (72 x 112), drawn at 4x; replaces cards.dll bitmap 57 (Background_4), one of the neutral backs Solitaire's Deck dialog offers.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="448" viewBox="0 0 72 112">
+<title>Afterglow card back: lantern</title>
+<defs><linearGradient id="sky" x1="0" y1="4" x2="0" y2="108" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1f2554"/><stop offset="1" stop-color="#42396c"/></linearGradient><clipPath id="panel"><rect x="6.5" y="6.5" width="59" height="99" rx="1.5"/></clipPath><radialGradient id="glow" cx="36" cy="56" r="34" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffaa40" stop-opacity="0.55"/><stop offset="1" stop-color="#ffaa40" stop-opacity="0"/></radialGradient></defs>
+<rect x="0" y="0" width="72" height="112" fill="#fbfaf6"/><rect x="3.5" y="3.5" width="65" height="105" rx="3" fill="url(#sky)"/><rect x="5.75" y="5.75" width="60.5" height="100.5" rx="2" fill="none" stroke="#ffd08e" stroke-width="1"/><g clip-path="url(#panel)"><rect x="6" y="6" width="60" height="100" fill="url(#glow)"/><circle cx="15" cy="17" r="0.7" fill="#ffe7c4"/><circle cx="25" cy="12" r="0.5" fill="#ffe7c4"/><circle cx="49" cy="15" r="0.8" fill="#ffe7c4"/><circle cx="58" cy="25" r="0.5" fill="#ffe7c4"/><circle cx="12" cy="33" r="0.5" fill="#ffe7c4"/><circle cx="41" cy="26" r="0.5" fill="#ffe7c4"/><circle cx="60" cy="41" r="0.6" fill="#ffe7c4"/><circle cx="21" cy="44" r="0.45" fill="#ffe7c4"/><path d="M36 6 V28" stroke="#4a4580" stroke-width="0.8"/><rect x="31" y="26" width="10" height="3" rx="1.2" fill="#7d5422"/><rect x="31" y="83" width="10" height="3" rx="1.2" fill="#7d5422"/><ellipse cx="36" cy="56" rx="16" ry="27" fill="#d28c36"/><ellipse cx="36" cy="56" rx="10" ry="27" fill="#ffaa40"/><ellipse cx="36" cy="56" rx="4" ry="27" fill="#ffd08e"/><rect x="20" y="40" width="32" height="1.1" fill="#7d5422" fill-opacity="0.6"/><rect x="20" y="72" width="32" height="1.1" fill="#7d5422" fill-opacity="0.6"/><path d="M36 86 V94 M33 94 H39" stroke="#ffaa40" stroke-width="1" stroke-linecap="round"/></g>
+</svg>

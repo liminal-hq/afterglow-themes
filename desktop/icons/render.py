@@ -39,6 +39,7 @@ BITMAPS = {"go": 20}  # glyphs a resource holds as a bitmap of its own, and that
 PANELS = os.path.join(HERE, "panels")
 sys.path.insert(0, HERE)
 sys.dont_write_bytecode = True
+import games  # noqa: E402  Minesweeper's board, drawn pixel by pixel
 import strips  # noqa: E402  the toolbar strips and small bitmaps composed from the frames
 
 
@@ -151,6 +152,7 @@ def render(out_dir):
 		with open(os.path.join(bmp_dir, icon + ".bmp"), "wb") as f:
 			f.write(bitmap(image))
 	strips.write(bmp_dir, pixels)
+	games.write(bmp_dir)
 	with open(os.path.join(PANELS, "panels.json")) as f:
 		panels = json.load(f)  # each panel's size, key colour and ground, written by gen_panels.py
 	for name, panel in sorted(panels.items()):

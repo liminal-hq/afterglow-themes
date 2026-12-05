@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Afterglow card back: ridges
+
+(c) Copyright 2026 Liminal HQ, Scott Morris
+SPDX-License-Identifier: Apache-2.0 OR MIT
+
+Master in the bitmap's pixels (72 x 112), drawn at 4x; replaces cards.dll bitmap 59 (Background_6), one of the neutral backs Solitaire's Deck dialog offers.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="448" viewBox="0 0 72 112">
+<title>Afterglow card back: ridges</title>
+<defs><linearGradient id="sky" x1="0" y1="4" x2="0" y2="90" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#42396c"/><stop offset="0.6" stop-color="#7a4562"/><stop offset="1" stop-color="#a8605a"/></linearGradient><clipPath id="panel"><rect x="6.5" y="6.5" width="59" height="99" rx="1.5"/></clipPath></defs>
+<rect x="0" y="0" width="72" height="112" fill="#fbfaf6"/><rect x="3.5" y="3.5" width="65" height="105" rx="3" fill="url(#sky)"/><rect x="5.75" y="5.75" width="60.5" height="100.5" rx="2" fill="none" stroke="#ffd08e" stroke-width="1"/><g clip-path="url(#panel)"><circle cx="48" cy="36" r="6" fill="#ffaa40"/><path d="M6 56 L6 51.5 L11 47.49 L16 47.862 L21 52.21 L26 55.782 L31 54.675 L36 50.098 L41 47.053 L46 48.868 L51 53.559 L56 56 L61 53.523 L66 48.836 L66 108 L6 108 Z" fill="#42396c"/><path d="M6 66 L6 58.033 L11 60.66 L16 64.751 L21 65.836 L26 62.729 L31 58.825 L36 58.391 L41 61.901 L46 65.519 L51 65.291 L56 61.467 L61 58.225 L66 59.108 L66 108 L6 108 Z" fill="#3a3a74"/><path d="M6 78 L6 75.394 L11 77.921 L16 76.709 L21 73.083 L26 71.005 L31 72.746 L36 76.404 L41 77.981 L46 75.754 L51 72.157 L56 71.12 L61 73.777 L66 77.224 L66 108 L6 108 Z" fill="#262c5e"/><path d="M6 90 L6 89.777 L11 87.249 L16 84.449 L21 84.436 L26 87.225 L31 89.768 L36 89.286 L41 86.305 L46 84.084 L51 85.049 L56 88.146 L61 89.991 L66 88.567 L66 108 L6 108 Z" fill="#161a40"/></g>
+</svg>
