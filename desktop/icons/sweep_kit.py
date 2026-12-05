@@ -32,6 +32,7 @@ class Pack:
 		self.keylined = set()
 		self.keylined16 = set()
 		self.new_groups = []  # (group, after)
+		self.over16 = []  # (id, base id, badge kind, material): 16 px frames built from the base's hinted frame and a pixel badge
 
 	def icon(self, icon_id, label, group, kind="tile", tier="tile", keyline=False):
 		def register_draw(draw):
@@ -44,6 +45,8 @@ class Pack:
 	def composed(self, icon_id, label, group, base, over, tier="body"):
 		"""An icon that is an existing master with an overlay (a badge, a mark) drawn over it."""
 		self.icons.append((icon_id, "built", tier, composed(base, over), label, group))
+		if getattr(over, "kind", None):
+			self.over16.append((icon_id, base, over.kind, over.mat))
 
 	def frame16(self, icon_id, rows, keyline=False):
 		rows = ["".join(row) for row in rows]
@@ -64,6 +67,11 @@ class Pack:
 			gen.I[icon_id] = (kind, tier, draw)
 			listings[group].append((icon_id, label))
 		gen.KEYLINED.update(self.keylined)
+		for icon_id, base, kind, material in self.over16:
+			if icon_id in self.art16 or not (base in gen.V16.ART or base in gen.M1_H16 or base in gen.H16):
+				continue
+			gen.V16.ART[icon_id] = badge_frame16(gen, base, kind, material)
+			gen.HINTED.append(icon_id)
 		for icon_id, rows in self.art16.items():
 			gen.V16.ART[icon_id] = rows
 			if icon_id not in gen.HINTED:
@@ -183,10 +191,59 @@ def g_page(p, cx, cy, s=1.0):
 	p.face(poly([(cx - 3 * s, cy - 3.8 * s, 0.8), (cx + 3 * s, cy - 3.8 * s, 0.8), (cx + 3 * s, cy + 3.8 * s, 0.8), (cx - 3 * s, cy + 3.8 * s, 0.8)]), G["paper"], band=False)
 
 
+def g_lens(p, cx, cy, s=1.0, colour=None):
+	colour = colour or GLYPH
+	p.line("M%s %s a%s %s 0 1 0 %s 0 a%s %s 0 1 0 %s 0 Z" % (_n(cx - 1.2 * s - 2.6 * s), _n(cy - 1.2 * s), _n(2.6 * s), _n(2.6 * s), _n(5.2 * s), _n(2.6 * s), _n(2.6 * s), _n(-5.2 * s)),
+		colour, W(p, 1.7 * s))
+	p.line("M%s %s L%s %s" % (_n(cx + 1.0 * s), _n(cy + 1.0 * s), _n(cx + 4 * s), _n(cy + 4 * s)), colour, W(p, 2.2 * s))
+
+
+def g_caret(p, cx, cy, s=1.0, colour=None):
+	colour = colour or GLYPH
+	p.line("M%s %s V%s M%s %s H%s M%s %s H%s" % (_n(cx), _n(cy - 3.4 * s), _n(cy + 3.4 * s), _n(cx - 2.2 * s), _n(cy - 3.4 * s), _n(cx + 2.2 * s), _n(cx - 2.2 * s), _n(cy + 3.4 * s), _n(cx + 2.2 * s)),
+		colour, W(p, 1.8 * s))
+
+
+def g_globe(p, cx, cy, s=1.0, colour=None):
+	colour = colour or GLYPH
+	p.line("M%s %s a%s %s 0 1 0 %s 0 a%s %s 0 1 0 %s 0 Z" % (_n(cx - 3.8 * s), _n(cy), _n(3.8 * s), _n(3.8 * s), _n(7.6 * s), _n(3.8 * s), _n(3.8 * s), _n(-7.6 * s)), colour, W(p, 1.3 * s))
+	p.line("M%s %s H%s M%s %s V%s" % (_n(cx - 3.8 * s), _n(cy), _n(cx + 3.8 * s), _n(cx), _n(cy - 3.8 * s), _n(cy + 3.8 * s)), colour, W(p, 1.1 * s))
+
+
+def g_blocks(p, cx, cy, s=1.0, colour=None):
+	colour = colour or GLYPH
+	for dx, dy in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
+		p.fill(RR(cx + dx * 2.2 * s - 1.7 * s, cy + dy * 2.2 * s - 1.7 * s, 3.4 * s, 3.4 * s, 0.6 * s), colour)
+
+
+def g_palette(p, cx, cy, s=1.0, colour=None):
+	for dx, dy, tone in ((-2.4, -1.6, ORANGE[200]), (2.4, -1.6, RED[200]), (0, 2.6, PURPLE[300])):
+		p.fill(circ(cx + dx * s, cy + dy * s, 2.1 * s), tone)
+
+
+def g_text(p, cx, cy, s=1.0, colour=None):
+	colour = colour or LINE
+	for dy in (-2.6, 0.4, 3.4):
+		p.fill(RR(cx - 3.8 * s, cy + dy * s - 0.9 * s, 7.6 * s if dy < 3 else 4.8 * s, 1.8 * s, 0.9 * s), colour)
+
+
+def g_phone(p, cx, cy, s=1.0, colour=None):
+	colour = colour or GLYPH
+	p.line("M%s %s C%s %s %s %s %s %s" % (_n(cx - 3.2 * s), _n(cy - 2.4 * s), _n(cx - 3.2 * s), _n(cy + 3 * s), _n(cx + 0.6 * s), _n(cy + 3.4 * s), _n(cx + 3.2 * s), _n(cy + 3.2 * s)), colour, W(p, 2.4 * s))
+	p.fill(circ(cx - 3.2 * s, cy - 2.6 * s, 1.5 * s), colour)
+	p.fill(circ(cx + 3.2 * s, cy + 3.2 * s, 1.5 * s), colour)
+
+
+def g_gearmark(p, cx, cy, s=1.0, colour=None):
+	gear(p, cx, cy, 5.2 * s, 3.9 * s, 1.7 * s, "paper")
+
+
 GLYPHS = {"check": g_check, "plus": g_plus, "minus": g_minus, "cross": g_cross, "down": g_down, "up": g_up, "right": g_right, "left": g_left, "question": g_question,
-	"bang": g_bang, "info": g_info, "net": g_net, "clock": g_clock, "lock": g_lock, "note": g_note, "play": g_play, "pause": g_pause}
+	"bang": g_bang, "info": g_info, "net": g_net, "clock": g_clock, "lock": g_lock, "note": g_note, "play": g_play, "pause": g_pause, "lens": g_lens, "caret": g_caret, "globe": g_globe, "blocks": g_blocks, "palette": g_palette, "text": g_text,
+	"phone": g_phone, "gear": g_gearmark}
 BADGE_MAT = {"check": "gold", "plus": "gold", "minus": "rose", "cross": "rose", "down": "gold", "up": "gold", "right": "gold", "left": "gold", "question": "gold",
-	"bang": "rose", "info": "violet", "net": "violet", "clock": "paper", "lock": "violet", "note": "violet", "play": "gold", "pause": "gold"}
+	"bang": "rose", "info": "violet", "net": "violet", "clock": "paper", "lock": "violet", "note": "violet", "play": "gold", "pause": "gold", "lens": "gold", "caret": "gold", "globe": "violet", "blocks": "gold", "palette": "paper", "text": "paper",
+	"phone": "violet", "gear": "gold"}
 
 
 def with_badge(p, kind, cx=35, cy=35, r=7.5, m=None, s=1.0):
@@ -217,6 +274,7 @@ def badge_over(kind, cx=35, cy=35, r=7.5, m=None, s=1.0):
 	"""An overlay function for Pack.composed: the badge alone."""
 	def over(p):
 		with_badge(p, kind, cx, cy, r, m, s)
+	over.kind, over.mat = kind, m or BADGE_MAT[kind]
 	return over
 
 
@@ -322,3 +380,66 @@ def compose(layers, base=None):
 
 def flat(grid):
 	return (grid, False)
+
+
+# ---- 16 px badges: the base's hand-placed frame with a seven pixel disc and a small glyph set over its lower right -------------------------------------
+DISC7 = ("..###..", ".#####.", "#######", "#######", "#######", ".#####.", "..###..")
+GLYPH16 = {
+	"check": [(2, 3), (3, 4), (4, 3), (5, 2)], "plus": [(3, 2), (2, 3), (3, 3), (4, 3), (3, 4)], "minus": [(2, 3), (3, 3), (4, 3)],
+	"cross": [(2, 2), (4, 2), (3, 3), (2, 4), (4, 4)], "right": [(1, 3), (2, 3), (3, 3), (4, 3), (5, 3), (4, 2), (4, 4)],
+	"left": [(1, 3), (2, 3), (3, 3), (4, 3), (5, 3), (2, 2), (2, 4)], "up": [(3, 1), (2, 2), (4, 2), (3, 2), (3, 3), (3, 4), (3, 5)],
+	"down": [(3, 1), (3, 2), (3, 3), (3, 4), (2, 4), (4, 4), (3, 5)], "bang": [(3, 1), (3, 2), (3, 3), (3, 5)],
+	"lens": [(2, 1), (3, 1), (4, 1), (2, 2), (4, 2), (2, 3), (3, 3), (4, 3), (5, 4)], "caret": [(2, 1), (3, 1), (4, 1), (3, 2), (3, 3), (3, 4), (2, 5), (3, 5), (4, 5)],
+	"clock": [(3, 1), (3, 2), (3, 3), (4, 3)], "gear": [(3, 1), (1, 3), (5, 3), (3, 5), (2, 2), (3, 2), (4, 2), (2, 3), (4, 3), (2, 4), (3, 4), (4, 4)],
+	"globe": [(2, 1), (3, 1), (4, 1), (1, 2), (5, 2), (1, 3), (2, 3), (3, 3), (4, 3), (5, 3), (1, 4), (5, 4), (2, 5), (3, 5), (4, 5), (3, 2), (3, 4)],
+	"phone": [(2, 2), (2, 3), (3, 4), (4, 4), (5, 4)], "net": [(3, 1), (2, 2), (4, 2), (1, 4), (2, 4), (3, 4), (4, 4), (5, 4)],
+	"blocks": [(2, 2), (4, 2), (2, 4), (4, 4)], "text": [(2, 2), (3, 2), (4, 2), (2, 4), (3, 4)], "question": [(2, 1), (3, 1), (4, 2), (3, 3), (3, 5)],
+	"lock": [(3, 1), (2, 2), (4, 2), (2, 3), (3, 3), (4, 3), (2, 4), (3, 4), (4, 4)], "note": [(3, 1), (4, 1), (3, 2), (3, 3), (2, 4), (3, 4)],
+	"play": [(2, 1), (2, 2), (2, 3), (2, 4), (2, 5), (3, 2), (3, 3), (3, 4), (4, 3)], "pause": [(2, 1), (2, 2), (2, 3), (2, 4), (2, 5), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5)],
+	"palette": [(2, 2), (4, 2), (3, 4)],
+}
+PALETTE16 = {(2, 2): "ORANGE200", (4, 2): "RED200", (3, 4): "PURPLE300"}
+
+
+def _frame_pixels(svg):
+	"""{(x, y): colour} from a hinted frame's rects."""
+	import re
+	pixels = {}
+	for match in re.finditer(r'<rect x="(\d+)" y="(\d+)" width="(\d+)" height="(\d+)" fill="(#[0-9a-fA-F]{6})"', svg):
+		x, y, w, h = (int(match.group(i)) for i in range(1, 5))
+		for dx in range(w):
+			for dy in range(h):
+				pixels[(x + dx, y + dy)] = match.group(5).lower()
+	return pixels
+
+
+def badge_frame16(gen, base, kind, material, left=8, top=8):
+	"""16 rows for `base` with a seven pixel badge: the disc in the material's base and its baked edge, the glyph in dark gold on gold, light on
+	rose and violet, and dark indigo on paper. Colours the alphabet has no letter for get a character of their own."""
+	pixels = _frame_pixels(gen.hinted(base))
+	mat = gen.MATS[material]
+	disc = {(x, y) for y, row in enumerate(DISC7) for x, c in enumerate(row) if c == "#"}
+	for x, y in disc:
+		edge = any((x + dx, y + dy) not in disc for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+		pixels[(left + x, top + y)] = (mat.px_edge() if edge else mat.base).lower()
+	ink = gen.GLYPH_D if material in ("gold", "goldl") else gen.INDIGO[400] if material == "paper" else gen.GLYPH
+	for x, y in GLYPH16[kind]:
+		tone = ink
+		if kind == "palette":
+			tone = {"ORANGE200": gen.ORANGE[200], "RED200": gen.RED[200], "PURPLE300": gen.PURPLE[300]}[PALETTE16[(x, y)]]
+		pixels[(left + x, top + y)] = tone.lower()
+	chars = {value.lower(): key for key, value in gen.V16.COLOURS.items() if key not in "kK"}
+	rows = []
+	for y in range(16):
+		row = ""
+		for x in range(16):
+			colour = pixels.get((x, y))
+			if colour is None:
+				row += "."
+				continue
+			if colour not in chars:
+				chars[colour] = chr(0x3400 + len(chars))
+				gen.V16.COLOURS[chars[colour]] = colour
+			row += chars[colour]
+		rows.append(row)
+	return rows
