@@ -39,6 +39,15 @@ STRIPS = {
 	"cert-error": (32, [("certificate", "error")], "key", (255, 0, 255), CREAM),
 	"cert-warning": (32, [("certificate", "warning")], "key", (255, 0, 255), CREAM),
 }
+# browseui's Explorer toolbar: 47 cells in the order toolsband.cpp indexes them (the hot strips are the same pixels, as the stock pair is). Where the
+# stock cell repeats another (the three views, Search twice) the cell repeats the glyph too.
+EXPLORER = ["back", "forward", "star", "favadd", "newwindow", "cut", "copyclip", "paste", "undo", "redo", "del", "doc", "folderopen", "install",
+	"printpreview", "properties", "help", "search", "search", "printer", "view-large", "view-small", "views", "viewdetails", "sortname", "sorttype",
+	"sortsize", "sortdate", "up", "mapdrive", "disconnect", "newfolder", "views", "go", "transfer", "handheld", "handheldsync", "views", "views",
+	"textab", "viewdetails", "docin", "docout", "folders", "move", "copy", "folderopts"]
+assert len(EXPLORER) == 47
+STRIPS["explorer-sm"] = (16, EXPLORER, "alpha", None, None)
+STRIPS["explorer-lg"] = (24, EXPLORER, "alpha", None, None)
 STRIPS["std-large"] = (24,) + STRIPS["std-small"][1:]
 STRIPS["view-large"] = (24,) + STRIPS["view-small"][1:]
 STRIPS["hist-large"] = (24,) + STRIPS["hist-small"][1:]

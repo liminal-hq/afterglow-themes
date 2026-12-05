@@ -1,0 +1,10 @@
+<!--
+Afterglow icons, variant E (the M1 folder language for every icon): textab, Text and names (24 px profile)
+
+(c) Copyright 2026 Liminal HQ, Scott Morris
+SPDX-License-Identifier: Apache-2.0 OR MIT
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><filter id="e-textab-24-b1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1"/></filter><linearGradient id="e-textab-24-gf5f2f5efedf3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5f2f5"/><stop offset="1" stop-color="#efedf3"/></linearGradient><clipPath id="e-textab-24-c1"><path d="M5 11 C5 8.8 6.8 7 9 7 L39 7 C41.2 7 43 8.8 43 11 L43 37 C43 39.2 41.2 41 39 41 L9 41 C6.8 41 5 39.2 5 37 Z" clip-rule="evenodd"/></clipPath></defs>
+<ellipse cx="25" cy="42.4" rx="15.48" ry="1.5" fill="#0a1230" opacity="0.2" filter="url(#e-textab-24-b1)"/><path d="M5 11 C5 8.8 6.8 7 9 7 L39 7 C41.2 7 43 8.8 43 11 L43 37 C43 39.2 41.2 41 39 41 L9 41 C6.8 41 5 39.2 5 37 Z" fill="#fbfaf6" fill-rule="evenodd"/><g clip-path="url(#e-textab-24-c1)"><path d="M5 11 C5 8.8 6.8 7 9 7 L39 7 C41.2 7 43 8.8 43 11 L43 37 C43 39.2 41.2 41 39 41 L9 41 C6.8 41 5 39.2 5 37 Z" fill="url(#e-textab-24-gf5f2f5efedf3)" fill-rule="evenodd" transform="translate(2 2)"/></g><g clip-path="url(#e-textab-24-c1)"><path d="M5 11 C5 8.8 6.8 7 9 7 L39 7 C41.2 7 43 8.8 43 11 L43 37 C43 39.2 41.2 41 39 41 L9 41 C6.8 41 5 39.2 5 37 Z" fill="none" stroke="#66619b" stroke-width="6" stroke-opacity="1"/></g><path d="M10 34 L15.5 14 L21 34 M12 27.5 H19" fill="none" stroke="#1a1828" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 14 V34 H31 a5 5 0 0 0 0 -10 H26 M26 24 H30 a4.5 4.5 0 0 0 0 -10 H26" fill="none" stroke="#1a1828" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
