@@ -84,8 +84,20 @@ function pixelsRle4(bmp, width = WIDTH, height = HEIGHT) {
 test('the master and palette match their recorded hashes', () => {
 	const recorded = sums('SHA256SUMS.masters');
 	assert.deepEqual(Object.keys(recorded).sort(), [
+		'bitmaps/bar.svg',
+		'bitmaps/footer.svg',
+		'bitmaps/header-line-type.svg',
+		'bitmaps/header-type.svg',
+		'bitmaps/header.svg',
+		'bitmaps/hibernate-type.svg',
+		'bitmaps/hibernate.svg',
+		'bitmaps/line.svg',
+		'bitmaps/progress.svg',
+		'bitmaps/shutdown-type.svg',
+		'bitmaps/shutdown.svg',
 		'boot-logo.svg',
 		'copyright.svg',
+		'gen_bitmaps.py',
 		'gen_copyright.py',
 		'palette.json',
 	]);
@@ -311,6 +323,46 @@ test(
 		} finally {
 			rmSync(first, { recursive: true, force: true });
 			rmSync(second, { recursive: true, force: true });
+		}
+	},
+);
+
+// The other boot bitmaps keep the stock sizes (the kernel lays the screen out from them), are RLE4 in the logo's table and match the hashes
+const OTHERS = {
+	progress: [138, 15],
+	line: [640, 6],
+	bar: [22, 9],
+	header: [640, 55],
+	footer: [640, 3],
+	shutdown: [213, 11],
+	hibernate: [278, 15],
+};
+
+test(
+	'the other boot bitmaps are RLE4 at the stock sizes in the logo palette and match the hashes',
+	needTools,
+	() => {
+		const out = render();
+		try {
+			const recorded = sums('SHA256SUMS');
+			const logo = readFileSync(join(out, 'afterglow-logo-rle4.bmp'));
+			for (const [name, [width, height]] of Object.entries(OTHERS)) {
+				const file = `afterglow-${name}-rle4.bmp`;
+				const bmp = readFileSync(join(out, file));
+				assert.equal(bmp.readInt32LE(18), width, `${file} width`);
+				assert.equal(bmp.readInt32LE(22), height, `${file} height`);
+				assert.equal(bmp.readUInt16LE(28), 4, `${file} depth`);
+				assert.equal(bmp.readUInt32LE(30), 2, `${file} is RLE4`);
+				assert.equal(
+					bmp.subarray(54, 118).compare(logo, 54, 118),
+					0,
+					`${file} has the logo palette`,
+				);
+				assert.deepEqual([bmp[bmp.length - 2], bmp[bmp.length - 1]], [0, 1], `${file} ends`);
+				assert.equal(sha256(bmp), recorded[file], `${file} drifted`);
+			}
+		} finally {
+			rmSync(out, { recursive: true, force: true });
 		}
 	},
 );
