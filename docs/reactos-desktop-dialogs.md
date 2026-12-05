@@ -20,6 +20,8 @@ The bitmaps of three ReactOS 0.4.16 dialogs that still showed stock art: the Abo
 
 The buttons are set E faces: `gen_dialogs.py` draws each one with the icon set's `Pen` (`desktop/icons/gen_e.py`) at the 32 px profile with the keyline, so the rose, gold and violet are the icon materials and every button reaches 3:1 on the grey panel. Pressed is a step darker and flat with the mark a pixel lower, focused (which the dialog also shows on hover) a step lighter with a pale rim, and disabled greyed.
 
+`rdc-header.svg` (390 × 70, 24-bit) replaces the Remote Desktop Connection banner (`mstsc.exe` bitmap 1100, `IDB_HEADER`): the dusk gradient with the set's monitor at the left, the same monitor ghosted at the right and a gold horizon line over the dark rule. The middle is left clear for the dialog's own text. The colour spectrum beside it (`IDB_SPECT` 1101, a hue chart behind the colour-depth control) is a functional picture and stays stock.
+
 ## What the dialogs fix, and what they leave
 
 - **The panel is RGB(244, 244, 244).** Both dialogs paint their labels on a brush of that grey, and their colours (the title in RGB(244, 244, 244), the labels in RGB(38, 38, 38)) are compiled into the code. So the panel stays exactly that grey, and the header and footer stay dark enough for the light title.

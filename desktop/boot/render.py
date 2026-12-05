@@ -193,6 +193,67 @@ def render_copyright(out_dir, colours):
 	return report
 
 
+# The other boot bitmaps (gen_bitmaps.py): output file, art master, and the type layers drawn over it (a layer's ink is a palette colour).
+BITMAPS = {
+	"progress": ("progress.svg", []),
+	"line": ("line.svg", []),
+	"bar": ("bar.svg", []),
+	"header": ("header.svg", ["header-type.svg", "header-line-type.svg"]),
+	"footer": ("footer.svg", []),
+	"shutdown": ("shutdown.svg", ["shutdown-type.svg"]),
+	"hibernate": ("hibernate.svg", ["hibernate-type.svg"]),
+}
+BITMAP_DIR = "bitmaps"
+
+
+def rasterise_rgba(path, width, height):
+	result = subprocess.run(["rsvg-convert", "--format", "png", "--width", str(width), "--height", str(height), path], check=True, stdout=subprocess.PIPE)
+	return Image.open(io.BytesIO(result.stdout)).convert("RGBA")
+
+
+def bitmap_rows(name, colours):
+	"""Palette indices for one of the other boot bitmaps: the art quantised to the nearest palette colour (it is drawn flat, so each pixel is
+	exact), then each type layer's cover of at least COPYRIGHT_THRESHOLD set to the layer's ink index."""
+	art, layers = BITMAPS[name]
+	path = os.path.join(HERE, BITMAP_DIR, art)
+	with open(path, encoding="utf-8") as f:
+		width, height = (int(v) // SCALE for v in re.search(r'<svg[^>]* width="(\d+)" height="(\d+)"', f.read(3000)).groups())
+	big = rasterise_rgba(path, width * SCALE, height * SCALE)
+	if big.getchannel("A").getextrema() != (255, 255):
+		sys.exit(f"render.py: {art} has transparent pixels, and a boot bitmap cannot")
+	six = [tuple(c >> 2 for c in rgb) for rgb in colours]
+	small = big.convert("RGB").resize((width, height), Image.BOX)
+	pixels = small.load()
+	rows = [[min(range(16), key=lambda i: (sum((a - b) ** 2 for a, b in zip(tuple(c >> 2 for c in pixels[x, y]), six[i])), i)) for x in range(width)] for y in range(height)]
+	for layer in layers:
+		lpath = os.path.join(HERE, BITMAP_DIR, layer)
+		with open(lpath, encoding="utf-8") as f:
+			ink = re.search(r'fill="#([0-9a-f]{6})"', f.read()).group(1)
+		index = colours.index(tuple(int(ink[i : i + 2], 16) for i in (0, 2, 4)))
+		alpha = rasterise_rgba(lpath, width * SCALE, height * SCALE).getchannel("A").resize((width, height), Image.BOX).load()
+		for y in range(height):
+			for x in range(width):
+				if alpha[x, y] / 255 >= COPYRIGHT_THRESHOLD:
+					rows[y][x] = index
+	return width, height, rows
+
+
+def render_bitmaps(out_dir, colours):
+	"""The other boot bitmaps as RLE4 files with their previews; returns the report lines."""
+	report = []
+	for name in BITMAPS:
+		width, height, rows = bitmap_rows(name, colours)
+		compressed = rle4(rows)
+		assert rle4_decode(compressed, width, height) == rows, f"the RLE4 stream does not decode to {name}"
+		with open(os.path.join(out_dir, f"afterglow-{name}-rle4.bmp"), "wb") as f:
+			f.write(bmp(width, height, colours, compressed, 2))
+		shown = Image.new("RGB", (width, height))
+		shown.putdata([display(colours)[i] for row in rows for i in row])
+		shown.save(os.path.join(out_dir, f"afterglow-{name}-1x.png"), optimize=False)
+		report.append(f"{name} {width} x {height}: indices {' '.join(map(str, sorted({i for row in rows for i in row})))}, RLE4 {len(compressed)} bytes\n")
+	return "".join(report)
+
+
 def render(out_dir):
 	spec, colours, box = load_palette()
 	width, height = spec["size"]
@@ -224,7 +285,7 @@ def render(out_dir):
 		f.write(report)
 	if dib > spec["slot"]:
 		sys.exit(f"render.py: the RLE4 DIB is {dib} bytes and the slot holds {spec['slot']}")
-	return report + render_copyright(out_dir, colours)
+	return report + render_copyright(out_dir, colours) + render_bitmaps(out_dir, colours)
 
 
 if __name__ == "__main__":

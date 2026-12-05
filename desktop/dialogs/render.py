@@ -29,6 +29,7 @@ TARGETS = (
 	("shutdown-mark", "shutdown-mark.svg", 48, 40),
 	("shutdown-strip", "shutdown-strip.svg", 33, 330),
 	("logoff-strip", "logoff-strip.svg", 33, 231),
+	("rdc-header", "rdc-header.svg", 390, 70),
 )
 # Where the dialogs put things at the default font (MS Shell Dlg 8 at 96 dpi: a dialog unit is 1.5 px across and 1.625 px down)
 MARK_AT = (264, 2)

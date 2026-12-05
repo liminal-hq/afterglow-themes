@@ -261,7 +261,7 @@ fi
 if (cd desktop/appearance && sha256sum --check --quiet SHA256SUMS.masters); then
 	echo "the Appearance masters in desktop/appearance match desktop/appearance/SHA256SUMS.masters"
 else
-	echo "an Appearance master in desktop/appearance changed: if that is intended, run (cd desktop/appearance && sha256sum theme-preview.svg preview-template.svg gen_previews.py render.py > SHA256SUMS.masters) and render the BMP again"
+	echo "an Appearance master in desktop/appearance changed: if that is intended, run (cd desktop/appearance && sha256sum theme-preview.svg preview-template.svg preview-classic.svg gen_previews.py render.py > SHA256SUMS.masters) and render the BMP again"
 	status=1
 fi
 python3 desktop/appearance/render.py "$out/appearance"
@@ -301,14 +301,14 @@ fi
 if (cd desktop/boot && sha256sum --check --quiet SHA256SUMS.masters); then
 	echo "the boot logo and copyright masters and the palette in desktop/boot match desktop/boot/SHA256SUMS.masters"
 else
-	echo "the boot logo or copyright master, the generator or the palette changed: if that is intended, run (cd desktop/boot && sha256sum boot-logo.svg copyright.svg gen_copyright.py palette.json > SHA256SUMS.masters) and render the bitmaps again"
+	echo "the boot logo or copyright master, the generator or the palette changed: if that is intended, run (cd desktop/boot && sha256sum boot-logo.svg copyright.svg gen_copyright.py palette.json bitmaps/*.svg gen_bitmaps.py > SHA256SUMS.masters) and render the bitmaps again"
 	status=1
 fi
 python3 desktop/boot/render.py "$out/boot" >/dev/null
 if (cd "$out/boot" && sha256sum --check --quiet "$root/desktop/boot/SHA256SUMS"); then
 	echo "the boot logo and copyright bitmaps match desktop/boot/SHA256SUMS"
 else
-	echo "a boot logo bitmap does not match desktop/boot/SHA256SUMS: the master or the renderer changed, so look at $out/boot, then record the new hashes with (cd OUT_DIR && sha256sum afterglow-logo-4bit.bmp afterglow-logo-rle4.bmp afterglow-copyright-rle4.bmp > desktop/boot/SHA256SUMS)"
+	echo "a boot logo bitmap does not match desktop/boot/SHA256SUMS: the master or the renderer changed, so look at $out/boot, then record the new hashes with (cd OUT_DIR && sha256sum afterglow-logo-4bit.bmp afterglow-logo-rle4.bmp afterglow-copyright-rle4.bmp afterglow-*-rle4.bmp > desktop/boot/SHA256SUMS, with each file once)"
 	status=1
 fi
 if python3 - "$out/boot/afterglow-logo-2x.png" docs/images/afterglow-boot-logo.png <<'PY'

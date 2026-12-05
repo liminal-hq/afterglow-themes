@@ -28,6 +28,10 @@ Each palette and mode is also a Windows-format `.theme` file in `desktop/themes/
 
 Not verified here: nothing has been seen in a running ReactOS. The previews were checked on a contact sheet only (and the Dark ones against the client look seen on a running disc, where windows are cream under dark chrome), and whether the Appearance page's code accepts the extra `.theme` sections is for the fork to confirm.
 
+## The Classic preview
+
+`desktop/appearance/preview-classic.svg` is the master of the picture Setup shows when Classic is selected (`syssetup.dll` `thmclassic.bmp`, `IDB_CLASSIC`, 180 × 163, 24-bit), in the same layout as the palette previews: the classic blue desktop, navy caption, cream face with two-tone bevels, and a plain Start button with no logo. It is drawn by hand with fixed colours (no tokens), and `render.py` writes it as `afterglow-preview-classic.bmp`.
+
 ## Changing the master
 
 ```sh
