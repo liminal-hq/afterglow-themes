@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Afterglow card back: aurora
+
+(c) Copyright 2026 Liminal HQ, Scott Morris
+SPDX-License-Identifier: Apache-2.0 OR MIT
+
+Master in the bitmap's pixels (72 x 112), drawn at 4x; replaces cards.dll bitmap 62 (Background_9), one of the neutral backs Solitaire's Deck dialog offers.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="448" viewBox="0 0 72 112">
+<title>Afterglow card back: aurora</title>
+<defs><linearGradient id="sky" x1="0" y1="4" x2="0" y2="108" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#141634"/><stop offset="1" stop-color="#1f2554"/></linearGradient><clipPath id="panel"><rect x="6.5" y="6.5" width="59" height="99" rx="1.5"/></clipPath></defs>
+<rect x="0" y="0" width="72" height="112" fill="#fbfaf6"/><rect x="3.5" y="3.5" width="65" height="105" rx="3" fill="url(#sky)"/><rect x="5.75" y="5.75" width="60.5" height="100.5" rx="2" fill="none" stroke="#ffd08e" stroke-width="1"/><g clip-path="url(#panel)"><circle cx="15" cy="17" r="0.7" fill="#ffe7c4"/><circle cx="25" cy="12" r="0.5" fill="#ffe7c4"/><circle cx="49" cy="15" r="0.8" fill="#ffe7c4"/><circle cx="58" cy="25" r="0.5" fill="#ffe7c4"/><circle cx="12" cy="33" r="0.5" fill="#ffe7c4"/><circle cx="41" cy="26" r="0.5" fill="#ffe7c4"/><circle cx="60" cy="41" r="0.6" fill="#ffe7c4"/><circle cx="21" cy="44" r="0.45" fill="#ffe7c4"/><path d="M14 6 C30 30 14 50 28 70 S40 100 24 108" fill="none" stroke="#8a73ce" stroke-width="9" stroke-opacity="0.55" stroke-linecap="round"/><path d="M28 6 C44 30 28 50 42 70 S54 100 38 108" fill="none" stroke="#f43f5e" stroke-width="9" stroke-opacity="0.4" stroke-linecap="round"/><path d="M42 6 C58 30 42 50 56 70 S68 100 52 108" fill="none" stroke="#ffaa40" stroke-width="9" stroke-opacity="0.5" stroke-linecap="round"/></g>
+</svg>

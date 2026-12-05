@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Afterglow card back: horizon
+
+(c) Copyright 2026 Liminal HQ, Scott Morris
+SPDX-License-Identifier: Apache-2.0 OR MIT
+
+Master in the bitmap's pixels (72 x 112), drawn at 4x; replaces cards.dll bitmap 56 (Background_3), one of the neutral backs Solitaire's Deck dialog offers.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="448" viewBox="0 0 72 112">
+<title>Afterglow card back: horizon</title>
+<defs><clipPath id="panel"><rect x="6.5" y="6.5" width="59" height="99" rx="1.5"/></clipPath></defs>
+<rect x="0" y="0" width="72" height="112" fill="#fbfaf6"/><rect x="3.5" y="3.5" width="65" height="105" rx="3" fill="#1f2554"/><rect x="5.75" y="5.75" width="60.5" height="100.5" rx="2" fill="none" stroke="#ffd08e" stroke-width="1"/><g clip-path="url(#panel)"><rect x="6" y="5" width="60" height="14.629" fill="#1f2554"/><rect x="6" y="19.429" width="60" height="14.629" fill="#262c5e"/><rect x="6" y="33.857" width="60" height="14.629" fill="#2e3468"/><rect x="6" y="48.286" width="60" height="14.629" fill="#42396c"/><rect x="6" y="62.714" width="60" height="14.629" fill="#5a3f6c"/><rect x="6" y="77.143" width="60" height="14.629" fill="#7a4562"/><rect x="6" y="91.571" width="60" height="14.629" fill="#8d5160"/><rect x="6" y="19.029" width="60" height="0.9" fill="#4a4580" fill-opacity="0.45"/><rect x="6" y="33.457" width="60" height="0.9" fill="#4a4580" fill-opacity="0.45"/><rect x="6" y="47.886" width="60" height="0.9" fill="#4a4580" fill-opacity="0.45"/><rect x="6" y="62.314" width="60" height="0.9" fill="#4a4580" fill-opacity="0.45"/><rect x="6" y="76.743" width="60" height="0.9" fill="#ffaa40" fill-opacity="0.95"/><rect x="6" y="91.171" width="60" height="0.9" fill="#4a4580" fill-opacity="0.45"/></g>
+</svg>
