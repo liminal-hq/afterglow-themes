@@ -1115,6 +1115,8 @@ for _name in sorted(f[:-3] for f in os.listdir(HERE) if f.startswith("gen_sweep_
 	SWEEP[-1].register(types.SimpleNamespace(**globals()))
 # the Explorer toolbar glyphs, which also get a 24 px profile for browseui's 24 px strips, and the Go button, whose 20 px bitmap is drawn from it
 TOOLBAR_24 = V2.TOOLBAR_24 + V5.TOOLBAR_24 + [k for k in V6.TOOLBAR_24 if k not in V2.TOOLBAR_24 + V5.TOOLBAR_24]
+for _module in SWEEP:  # a sweep file may name glyphs that need a 24 px profile too
+	TOOLBAR_24 += [k for k in getattr(_module, "TOOLBAR_24", []) if k not in TOOLBAR_24]
 LABEL = {k: l for _, items in GROUPS for k, l in items}
 
 HEAD = """<!--

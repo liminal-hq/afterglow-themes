@@ -7246,6 +7246,114 @@
 			"resource": null
 		},
 		{
+			"id": "favadd",
+			"label": "Add to Favourites",
+			"group": "Toolbar glyphs",
+			"status": "named",
+			"replaces": "toolbar strip cells (see bitmaps: the strips that list this glyph in strips.py)",
+			"kind": "strip",
+			"resource": null
+		},
+		{
+			"id": "newwindow",
+			"label": "New window",
+			"group": "Toolbar glyphs",
+			"status": "named",
+			"replaces": "toolbar strip cells (see bitmaps: the strips that list this glyph in strips.py)",
+			"kind": "strip",
+			"resource": null
+		},
+		{
+			"id": "viewdetails",
+			"label": "Details view",
+			"group": "Toolbar glyphs",
+			"status": "named",
+			"replaces": "toolbar strip cells (see bitmaps: the strips that list this glyph in strips.py)",
+			"kind": "strip",
+			"resource": null
+		},
+		{
+			"id": "sorttype",
+			"label": "Sort by type",
+			"group": "Toolbar glyphs",
+			"status": "named",
+			"replaces": "toolbar strip cells (see bitmaps: the strips that list this glyph in strips.py)",
+			"kind": "strip",
+			"resource": null
+		},
+		{
+			"id": "sortsize",
+			"label": "Sort by size",
+			"group": "Toolbar glyphs",
+			"status": "named",
+			"replaces": "toolbar strip cells (see bitmaps: the strips that list this glyph in strips.py)",
+			"kind": "strip",
+			"resource": null
+		},
+		{
+			"id": "sortdate",
+			"label": "Sort by date",
+			"group": "Toolbar glyphs",
+			"status": "named",
+			"replaces": "toolbar strip cells (see bitmaps: the strips that list this glyph in strips.py)",
+			"kind": "strip",
+			"resource": null
+		},
+		{
+			"id": "transfer",
+			"label": "Move or copy items",
+			"group": "Toolbar glyphs",
+			"status": "named",
+			"replaces": "toolbar strip cells (see bitmaps: the strips that list this glyph in strips.py)",
+			"kind": "strip",
+			"resource": null
+		},
+		{
+			"id": "handheld",
+			"label": "Portable device",
+			"group": "Toolbar glyphs",
+			"status": "named",
+			"replaces": "toolbar strip cells (see bitmaps: the strips that list this glyph in strips.py)",
+			"kind": "strip",
+			"resource": null
+		},
+		{
+			"id": "handheldsync",
+			"label": "Portable device, syncing",
+			"group": "Toolbar glyphs",
+			"status": "named",
+			"replaces": "toolbar strip cells (see bitmaps: the strips that list this glyph in strips.py)",
+			"kind": "strip",
+			"resource": null
+		},
+		{
+			"id": "docin",
+			"label": "Import into a document",
+			"group": "Toolbar glyphs",
+			"status": "named",
+			"replaces": "toolbar strip cells (see bitmaps: the strips that list this glyph in strips.py)",
+			"kind": "strip",
+			"resource": null
+		},
+		{
+			"id": "docout",
+			"label": "Export from a document",
+			"group": "Toolbar glyphs",
+			"status": "named",
+			"replaces": "toolbar strip cells (see bitmaps: the strips that list this glyph in strips.py)",
+			"kind": "strip",
+			"resource": null
+		},
+		{
+			"id": "textab",
+			"label": "Text and names",
+			"group": "Toolbar glyphs",
+			"status": "named",
+			"replaces": "toolbar strip cells (see bitmaps: the strips that list this glyph in strips.py)",
+			"kind": "strip",
+			"resource": null
+		},
+		{
 			"id": "sound",
 			"label": "Sound and Audio",
 			"group": "Control Panel applets",
@@ -9394,6 +9502,54 @@
 			"bits": 32,
 			"evidence": ["source", "binary"],
 			"use": "the Internet Explorer toolbar: Back, Forward, Stop, Refresh, Home, Print"
+		},
+		{
+			"id": "explorer-lg",
+			"file": "desktop/icons/strips.py",
+			"bitmap": "bmp/explorer-lg.bmp",
+			"module": "browseui.dll",
+			"resource": 214,
+			"name": "IDB_SHELL_EXPLORER_LG",
+			"size": [1128, 24],
+			"bits": 32,
+			"evidence": ["source", "binary"],
+			"use": "the Explorer toolbar, 24 px: 47 cells in the order toolsband.cpp indexes them"
+		},
+		{
+			"id": "explorer-lg",
+			"file": "desktop/icons/strips.py",
+			"bitmap": "bmp/explorer-lg.bmp",
+			"module": "browseui.dll",
+			"resource": 215,
+			"name": "IDB_SHELL_EXPLORER_LG_HOT",
+			"size": [1128, 24],
+			"bits": 32,
+			"evidence": ["source", "binary"],
+			"use": "the Explorer toolbar under the pointer, 24 px (Afterglow draws no hot state, as the stock pair is one picture)"
+		},
+		{
+			"id": "explorer-sm",
+			"file": "desktop/icons/strips.py",
+			"bitmap": "bmp/explorer-sm.bmp",
+			"module": "browseui.dll",
+			"resource": 216,
+			"name": "IDB_SHELL_EXPLORER_SM",
+			"size": [752, 16],
+			"bits": 32,
+			"evidence": ["source", "binary"],
+			"use": "the Explorer toolbar, 16 px: 47 cells"
+		},
+		{
+			"id": "explorer-sm",
+			"file": "desktop/icons/strips.py",
+			"bitmap": "bmp/explorer-sm.bmp",
+			"module": "browseui.dll",
+			"resource": 217,
+			"name": "IDB_SHELL_EXPLORER_SM_HOT",
+			"size": [752, 16],
+			"bits": 32,
+			"evidence": ["source", "binary"],
+			"use": "the Explorer toolbar under the pointer, 16 px"
 		},
 		{
 			"id": "aclui-principals",
