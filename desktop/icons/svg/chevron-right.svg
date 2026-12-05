@@ -1,0 +1,10 @@
+<!--
+Afterglow icons, variant E (the M1 folder language for every icon): chevron-right, Show more tray icons (48 master profile)
+
+(c) Copyright 2026 Liminal HQ, Scott Morris
+SPDX-License-Identifier: Apache-2.0 OR MIT
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs></defs>
+<path d="M17 10 L32 24 L17 38" fill="none" stroke="#2a2840" stroke-opacity="0.3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 10 L32 24 L17 38" fill="none" stroke="#fbfaf6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

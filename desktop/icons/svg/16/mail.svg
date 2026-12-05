@@ -1,0 +1,10 @@
+<!--
+Afterglow icons, variant E (the M1 folder language for every icon): mail, Mail (16 px profile)
+
+(c) Copyright 2026 Liminal HQ, Scott Morris
+SPDX-License-Identifier: Apache-2.0 OR MIT
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><clipPath id="e-mail-16-c1"><path d="M5 14.5 C5 12.575 6.575 11 8.5 11 L39.5 11 C41.425 11 43 12.575 43 14.5 L43 33.5 C43 35.425 41.425 37 39.5 37 L8.5 37 C6.575 37 5 35.425 5 33.5 Z" clip-rule="evenodd"/></clipPath><clipPath id="e-mail-16-c2"><path d="M20.8 27.5 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 Z" clip-rule="evenodd"/></clipPath></defs>
+<path d="M5 14.5 C5 12.575 6.575 11 8.5 11 L39.5 11 C41.425 11 43 12.575 43 14.5 L43 33.5 C43 35.425 41.425 37 39.5 37 L8.5 37 C6.575 37 5 35.425 5 33.5 Z" fill="#f2eff4" fill-rule="evenodd"/><g clip-path="url(#e-mail-16-c1)"><path d="M5 14.5 C5 12.575 6.575 11 8.5 11 L39.5 11 C41.425 11 43 12.575 43 14.5 L43 33.5 C43 35.425 41.425 37 39.5 37 L8.5 37 C6.575 37 5 35.425 5 33.5 Z" fill="none" stroke="#2a2840" stroke-width="6" stroke-opacity="0.6"/></g><path d="M8 15 L24 27.5 L40 15" fill="none" stroke="#8f8da6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.8 27.5 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 Z" fill="#ffaa40" fill-rule="evenodd"/><g clip-path="url(#e-mail-16-c2)"><path d="M20.8 27.5 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 Z" fill="none" stroke="#7d5422" stroke-width="6" stroke-opacity="0.6"/></g>
+</svg>

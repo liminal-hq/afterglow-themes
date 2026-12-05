@@ -41,6 +41,10 @@ class Pack:
 			return draw
 		return register_draw
 
+	def composed(self, icon_id, label, group, base, over, tier="body"):
+		"""An icon that is an existing master with an overlay (a badge, a mark) drawn over it."""
+		self.icons.append((icon_id, "built", tier, composed(base, over), label, group))
+
 	def frame16(self, icon_id, rows, keyline=False):
 		rows = ["".join(row) for row in rows]
 		assert len(rows) == 16 and all(len(row) == 16 for row in rows), icon_id
@@ -67,6 +71,15 @@ class Pack:
 		gen.KEYLINED_16.update(self.keylined16)
 
 
+_BOOST = [False]
+
+
+def W(p, width):
+	"""A glyph stroke width. Inside with_badge it stays at least one screen pixel at the pen's size (a glyph drawn for 48 would vanish at 16);
+	called directly, as gen_sweep_identity.py does, it is the width asked for."""
+	return max(width, 1.05 * p.u) if _BOOST[0] else width
+
+
 # ---- drawing pieces: badges and glyphs ---------------------------------------------------------------------------------------------------------
 def badge(p, cx=35, cy=35, r=7.5, m="violet"):
 	"""A status disc in the lower right corner: lifted, in one of set E's materials."""
@@ -79,72 +92,72 @@ def glyph_colour(m):
 
 
 def g_check(p, cx, cy, s=1.0, colour=None):
-	p.line("M%s %s L%s %s L%s %s" % (_n(cx - 3 * s), _n(cy + 0.2 * s), _n(cx - 0.8 * s), _n(cy + 2.6 * s), _n(cx + 3.4 * s), _n(cy - 2.6 * s)), colour or GLYPH, 2.2 * s)
+	p.line("M%s %s L%s %s L%s %s" % (_n(cx - 3 * s), _n(cy + 0.2 * s), _n(cx - 0.8 * s), _n(cy + 2.6 * s), _n(cx + 3.4 * s), _n(cy - 2.6 * s)), colour or GLYPH, W(p, 2.2 * s))
 
 
 def g_plus(p, cx, cy, s=1.0, colour=None):
-	p.line("M%s %s H%s M%s %s V%s" % (_n(cx - 3.2 * s), _n(cy), _n(cx + 3.2 * s), _n(cx), _n(cy - 3.2 * s), _n(cy + 3.2 * s)), colour or GLYPH, 2.2 * s)
+	p.line("M%s %s H%s M%s %s V%s" % (_n(cx - 3.2 * s), _n(cy), _n(cx + 3.2 * s), _n(cx), _n(cy - 3.2 * s), _n(cy + 3.2 * s)), colour or GLYPH, W(p, 2.2 * s))
 
 
 def g_minus(p, cx, cy, s=1.0, colour=None):
-	p.line("M%s %s H%s" % (_n(cx - 3.2 * s), _n(cy), _n(cx + 3.2 * s)), colour or GLYPH, 2.2 * s)
+	p.line("M%s %s H%s" % (_n(cx - 3.2 * s), _n(cy), _n(cx + 3.2 * s)), colour or GLYPH, W(p, 2.2 * s))
 
 
 def g_cross(p, cx, cy, s=1.0, colour=None):
 	d = 2.7 * s
-	p.line("M%s %s L%s %s M%s %s L%s %s" % (_n(cx - d), _n(cy - d), _n(cx + d), _n(cy + d), _n(cx + d), _n(cy - d), _n(cx - d), _n(cy + d)), colour or GLYPH, 2.2 * s)
+	p.line("M%s %s L%s %s M%s %s L%s %s" % (_n(cx - d), _n(cy - d), _n(cx + d), _n(cy + d), _n(cx + d), _n(cy - d), _n(cx - d), _n(cy + d)), colour or GLYPH, W(p, 2.2 * s))
 
 
 def g_down(p, cx, cy, s=1.0, colour=None):
-	p.line("M%s %s V%s M%s %s L%s %s L%s %s" % (_n(cx), _n(cy - 3.4 * s), _n(cy + 3.2 * s), _n(cx - 2.8 * s), _n(cy + 0.4 * s), _n(cx), _n(cy + 3.4 * s), _n(cx + 2.8 * s), _n(cy + 0.4 * s)), colour or GLYPH, 2.2 * s)
+	p.line("M%s %s V%s M%s %s L%s %s L%s %s" % (_n(cx), _n(cy - 3.4 * s), _n(cy + 3.2 * s), _n(cx - 2.8 * s), _n(cy + 0.4 * s), _n(cx), _n(cy + 3.4 * s), _n(cx + 2.8 * s), _n(cy + 0.4 * s)), colour or GLYPH, W(p, 2.2 * s))
 
 
 def g_up(p, cx, cy, s=1.0, colour=None):
-	p.line("M%s %s V%s M%s %s L%s %s L%s %s" % (_n(cx), _n(cy + 3.4 * s), _n(cy - 3.2 * s), _n(cx - 2.8 * s), _n(cy - 0.4 * s), _n(cx), _n(cy - 3.4 * s), _n(cx + 2.8 * s), _n(cy - 0.4 * s)), colour or GLYPH, 2.2 * s)
+	p.line("M%s %s V%s M%s %s L%s %s L%s %s" % (_n(cx), _n(cy + 3.4 * s), _n(cy - 3.2 * s), _n(cx - 2.8 * s), _n(cy - 0.4 * s), _n(cx), _n(cy - 3.4 * s), _n(cx + 2.8 * s), _n(cy - 0.4 * s)), colour or GLYPH, W(p, 2.2 * s))
 
 
 def g_right(p, cx, cy, s=1.0, colour=None):
-	p.line("M%s %s H%s M%s %s L%s %s L%s %s" % (_n(cx - 3.4 * s), _n(cy), _n(cx + 3.2 * s), _n(cx + 0.4 * s), _n(cy - 2.8 * s), _n(cx + 3.4 * s), _n(cy), _n(cx + 0.4 * s), _n(cy + 2.8 * s)), colour or GLYPH, 2.2 * s)
+	p.line("M%s %s H%s M%s %s L%s %s L%s %s" % (_n(cx - 3.4 * s), _n(cy), _n(cx + 3.2 * s), _n(cx + 0.4 * s), _n(cy - 2.8 * s), _n(cx + 3.4 * s), _n(cy), _n(cx + 0.4 * s), _n(cy + 2.8 * s)), colour or GLYPH, W(p, 2.2 * s))
 
 
 def g_left(p, cx, cy, s=1.0, colour=None):
-	p.line("M%s %s H%s M%s %s L%s %s L%s %s" % (_n(cx + 3.4 * s), _n(cy), _n(cx - 3.2 * s), _n(cx - 0.4 * s), _n(cy - 2.8 * s), _n(cx - 3.4 * s), _n(cy), _n(cx - 0.4 * s), _n(cy + 2.8 * s)), colour or GLYPH, 2.2 * s)
+	p.line("M%s %s H%s M%s %s L%s %s L%s %s" % (_n(cx + 3.4 * s), _n(cy), _n(cx - 3.2 * s), _n(cx - 0.4 * s), _n(cy - 2.8 * s), _n(cx - 3.4 * s), _n(cy), _n(cx - 0.4 * s), _n(cy + 2.8 * s)), colour or GLYPH, W(p, 2.2 * s))
 
 
 def g_question(p, cx, cy, s=1.0, colour=None):
 	colour = colour or GLYPH_D
 	p.line("M%s %s a%s %s 0 1 1 %s %s c%s %s %s %s %s %s" % (_n(cx - 2.8 * s), _n(cy - 2.6 * s), _n(2.9 * s), _n(2.9 * s), _n(4.6 * s), _n(2.3 * s), _n(-1.1 * s), _n(0.8 * s),
-		_n(-1.6 * s), _n(1.4 * s), _n(-1.6 * s), _n(2.8 * s)), colour, 2.3 * s)
+		_n(-1.6 * s), _n(1.4 * s), _n(-1.6 * s), _n(2.8 * s)), colour, W(p, 2.3 * s))
 	p.fill(circ(cx + 0.2 * s, cy + 4.9 * s, 1.35 * s), colour)
 
 
 def g_bang(p, cx, cy, s=1.0, colour=None):
 	colour = colour or GLYPH
-	p.line("M%s %s V%s" % (_n(cx), _n(cy - 3.6 * s), _n(cy + 1.2 * s)), colour, 2.4 * s)
+	p.line("M%s %s V%s" % (_n(cx), _n(cy - 3.6 * s), _n(cy + 1.2 * s)), colour, W(p, 2.4 * s))
 	p.fill(circ(cx, cy + 3.9 * s, 1.3 * s), colour)
 
 
 def g_info(p, cx, cy, s=1.0, colour=None):
 	colour = colour or GLYPH
 	p.fill(circ(cx, cy - 3.4 * s, 1.35 * s), colour)
-	p.line("M%s %s V%s" % (_n(cx), _n(cy - 0.8 * s), _n(cy + 3.8 * s)), colour, 2.4 * s)
+	p.line("M%s %s V%s" % (_n(cx), _n(cy - 0.8 * s), _n(cy + 3.8 * s)), colour, W(p, 2.4 * s))
 
 
 def g_net(p, cx, cy, s=1.0, colour=None):
 	colour = colour or GLYPH
 	for x, y in ((cx - 3.4 * s, cy + 2.8 * s), (cx + 3.4 * s, cy + 2.8 * s), (cx, cy - 3.2 * s)):
 		p.fill(circ(x, y, 2.0 * s), colour)
-	p.line("M%s %s L%s %s L%s %s Z" % (_n(cx - 3.4 * s), _n(cy + 2.8 * s), _n(cx), _n(cy - 3.2 * s), _n(cx + 3.4 * s), _n(cy + 2.8 * s)), colour, 1.1 * s)
+	p.line("M%s %s L%s %s L%s %s Z" % (_n(cx - 3.4 * s), _n(cy + 2.8 * s), _n(cx), _n(cy - 3.2 * s), _n(cx + 3.4 * s), _n(cy + 2.8 * s)), colour, W(p, 1.1 * s))
 
 
 def g_clock(p, cx, cy, s=1.0, colour=None):
-	p.line("M%s %s V%s H%s" % (_n(cx), _n(cy - 4 * s), _n(cy), _n(cx + 3 * s)), colour or HORIZON, 1.9 * s)
+	p.line("M%s %s V%s H%s" % (_n(cx), _n(cy - 4 * s), _n(cy), _n(cx + 3 * s)), colour or HORIZON, W(p, 1.9 * s))
 
 
 def g_lock(p, cx, cy, s=1.0, colour=None):
 	colour = colour or GLYPH
-	p.line("M%s %s v%s a%s %s 0 0 1 %s 0 v%s" % (_n(cx - 2.2 * s), _n(cy - 0.2 * s), _n(-1.6 * s), _n(2.2 * s), _n(2.2 * s), _n(4.4 * s), _n(1.6 * s)), colour, 1.7 * s)
-	p.fill(RR(cx - 3.6 * s, cy - 0.4 * s, 7.2 * s, 5.4 * s, 1.1 * s), colour)
+	p.line("M%s %s v%s a%s %s 0 0 1 %s 0 v%s" % (_n(cx - 2.2 * s), _n(cy - 0.2 * s), _n(-1.6 * s), _n(2.2 * s), _n(2.2 * s), _n(4.4 * s), _n(1.6 * s)), colour, W(p, 1.7 * s))
+	p.fill(RR(cx - 3.6 * s, cy - 0.4 * s, 7.2 * s, 5.4 * s, W(p, 1.1 * s)), colour)
 
 
 def g_x_mark(p, cx, cy, s=1.0):
@@ -154,7 +167,7 @@ def g_x_mark(p, cx, cy, s=1.0):
 def g_note(p, cx, cy, s=1.0, colour=None):
 	colour = colour or GLYPH
 	p.fill(circ(cx - 1.4 * s, cy + 3 * s, 2.0 * s), colour)
-	p.line("M%s %s V%s L%s %s" % (_n(cx + 0.5 * s), _n(cy + 3 * s), _n(cy - 4.2 * s), _n(cx + 3.6 * s), _n(cy - 2.4 * s)), colour, 1.6 * s)
+	p.line("M%s %s V%s L%s %s" % (_n(cx + 0.5 * s), _n(cy + 3 * s), _n(cy - 4.2 * s), _n(cx + 3.6 * s), _n(cy - 2.4 * s)), colour, W(p, 1.6 * s))
 
 
 def g_play(p, cx, cy, s=1.0, colour=None):
@@ -177,18 +190,34 @@ BADGE_MAT = {"check": "gold", "plus": "gold", "minus": "rose", "cross": "rose", 
 
 
 def with_badge(p, kind, cx=35, cy=35, r=7.5, m=None, s=1.0):
-	"""A lower-right badge: the disc in its usual material (gold to do or ask, rose for no, violet for information and network) and the glyph."""
+	"""A lower-right badge: the disc in its usual material (gold to do or ask, rose for no, violet for information and network, paper for a
+	clock) and the glyph. At 16 px the disc is made larger so the glyph keeps a pixel to stand on."""
 	m = m or BADGE_MAT[kind]
+	if p.size == 16:
+		r = max(r, 8.4)
+		cx, cy = min(cx, 48 - r - 2), min(cy, 48 - r - 2)
 	badge(p, cx, cy, r, m)
-	colour = glyph_colour(m) if kind not in ("question",) else None
-	if kind == "clock":
-		g_clock(p, cx, cy, s)
-	elif kind in ("question",):
-		g_question(p, cx, cy - 0.8 * s, s * 0.9, GLYPH_D if m in ("gold", "goldl") else GLYPH)
-	elif kind == "bang":
-		g_bang(p, cx, cy, s)
-	else:
-		GLYPHS[kind](p, cx, cy, s * r / 7.5, colour)
+	k = r / 7.5 * s
+	colour = glyph_colour(m)
+	_BOOST[0] = True
+	try:
+		if kind == "clock":
+			g_clock(p, cx, cy, k)
+		elif kind == "question":
+			g_question(p, cx, cy - 0.6 * k, k * 0.9, GLYPH_D if m in ("gold", "goldl") else GLYPH)
+		elif kind == "bang":
+			g_bang(p, cx, cy, k)
+		else:
+			GLYPHS[kind](p, cx, cy, k, colour)
+	finally:
+		_BOOST[0] = False
+
+
+def badge_over(kind, cx=35, cy=35, r=7.5, m=None, s=1.0):
+	"""An overlay function for Pack.composed: the badge alone."""
+	def over(p):
+		with_badge(p, kind, cx, cy, r, m, s)
+	return over
 
 
 def sun_window(p, cx, cy, r, sun):
@@ -203,18 +232,18 @@ def sun_window(p, cx, cy, r, sun):
 	p.raw("</g>")
 
 
-def folder_with(p, size, pre, draw_over):
-	"""The M1 folder, built as set E builds it, and then `draw_over(pen)` drawn on top: for the folder icons with a badge or a mark."""
-	defs, body = build("folder", size, pre + "f")
-	pen = Pen(pre, size)
-	draw_over(pen)
-	return defs + "".join(pen.defs.values()), body + "".join(pen.out)
+def composed(base, over, pre_tag="f"):
+	"""A 'built' icon function: the existing master `base` as set E builds it, then `over(pen)` drawn on top (a badge, a mark)."""
+	def built(size, pre):
+		defs, body = build(base, size, pre + pre_tag)
+		pen = Pen(pre, size)
+		over(pen)
+		return defs + "".join(pen.defs.values()), body + "".join(pen.out)
+	return built
 
 
 def over_folder(draw_over):
-	def built(size, pre):
-		return folder_with(None, size, pre, draw_over)
-	return built
+	return composed("folder", draw_over)
 
 
 # ---- a pixel toolkit for hand-placed 16 px frames ----------------------------------------------------------------------------------------------

@@ -1,0 +1,281 @@
+[
+	{
+		"id": "othersystem",
+		"label": "Other operating system",
+		"slot": "reactos 3002",
+		"stock": "base/setup/reactos/res/winlogo.ico"
+	},
+	{
+		"id": "partition",
+		"label": "Disk partition",
+		"slot": "reactos 3004",
+		"stock": "base/setup/reactos/res/partition.ico"
+	},
+	{
+		"id": "ownercard",
+		"label": "Name and organization",
+		"slot": "syssetup 11",
+		"stock": "dll/win32/syssetup/resources/2.ico"
+	},
+	{
+		"id": "computername",
+		"label": "Computer name",
+		"slot": "syssetup 10",
+		"stock": "dll/win32/syssetup/resources/1.ico"
+	},
+	{
+		"id": "printer-problem",
+		"label": "Printer with a problem",
+		"slot": "explorer 104",
+		"stock": "base/shell/explorer/res/ico/104.ico"
+	},
+	{
+		"id": "lanerror",
+		"label": "Network connection (error)",
+		"slot": "netshell 104",
+		"stock": "dll/shellext/netshell/res/neterror.ico"
+	},
+	{
+		"id": "netsetup",
+		"label": "Network setup",
+		"slot": "netshell 110",
+		"stock": "dll/shellext/netshell/res/netsetup.ico"
+	},
+	{
+		"id": "brokenimage",
+		"label": "Picture that cannot be shown",
+		"slot": "rapps 23",
+		"stock": "base/applications/rapps/res/brokenimg.ico"
+	},
+	{
+		"id": "subvolume",
+		"label": "Subvolume",
+		"slot": "shellbtrfs 101",
+		"stock": "dll/shellext/shellbtrfs/subvol.ico"
+	},
+	{
+		"id": "chevron-left",
+		"label": "Show fewer tray icons",
+		"slot": "explorer 250",
+		"stock": "base/shell/explorer/res/ico/250.ico"
+	},
+	{
+		"id": "chevron-right",
+		"label": "Show more tray icons",
+		"slot": "explorer 251, regedit 102",
+		"stock": "base/shell/explorer/res/ico/251.ico"
+	},
+	{
+		"id": "mail",
+		"label": "Mail",
+		"slot": "explorer 254, explorer 256",
+		"stock": "base/shell/explorer/res/ico/254.ico"
+	},
+	{
+		"id": "download",
+		"label": "Download",
+		"slot": "appwiz 1504",
+		"stock": "dll/cpl/appwiz/resources/1504.ico"
+	},
+	{
+		"id": "dragarrow",
+		"label": "Drag target",
+		"slot": "comctl32 501",
+		"stock": "dll/win32/comctl32/idi_dragarrow.ico"
+	},
+	{
+		"id": "dos-mark",
+		"label": "MS-DOS prompt",
+		"slot": "ntvdm 11, ntvdm 12, pifmgr 1",
+		"stock": "subsystems/mvdm/ntvdm/res/ros_dos.ico"
+	},
+	{
+		"id": "console",
+		"label": "Console applet",
+		"slot": "console 40",
+		"stock": "dll/cpl/console/res/terminal.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "hdd",
+		"label": "Setup: a disk (IDI_DISKDRIVE)",
+		"slot": "reactos 3003",
+		"stock": "base/setup/reactos/res/drive_disk.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "datetime",
+		"label": "Setup: date and time page",
+		"slot": "syssetup 12",
+		"stock": "dll/win32/syssetup/resources/3.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "usrmgr",
+		"label": "Setup: user accounts page",
+		"slot": "syssetup 14",
+		"stock": "dll/win32/syssetup/resources/5.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "check",
+		"label": "Setup: step done",
+		"slot": "syssetup 15",
+		"stock": "dll/win32/syssetup/resources/check-16x16.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "forward",
+		"label": "Setup: current step",
+		"slot": "syssetup 16",
+		"stock": "dll/win32/syssetup/resources/arrow-16x16.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "error",
+		"label": "Setup: step failed",
+		"slot": "syssetup 17",
+		"stock": "dll/win32/syssetup/resources/cross-16x16.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "explorer",
+		"label": "Explorer main icon",
+		"slot": "explorer 100",
+		"stock": "base/shell/explorer/res/ico/100.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "printer",
+		"label": "Taskbar: a printer",
+		"slot": "explorer 102",
+		"stock": "base/shell/explorer/res/ico/102.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "desktop",
+		"label": "Taskbar: the desktop",
+		"slot": "explorer 103",
+		"stock": "base/shell/explorer/res/ico/103.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "info",
+		"label": "Tray balloon: information",
+		"slot": "explorer 109",
+		"stock": "base/shell/explorer/res/ico/109.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "warning",
+		"label": "Tray balloon: warning",
+		"slot": "explorer 110",
+		"stock": "base/shell/explorer/res/ico/110.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "error",
+		"label": "Tray balloon: error",
+		"slot": "explorer 111",
+		"stock": "base/shell/explorer/res/ico/111.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "mycomputer",
+		"label": "Explorer: the computer",
+		"slot": "explorer 205",
+		"stock": "base/shell/explorer/res/ico/205.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "folder",
+		"label": "Explorer: a folder",
+		"slot": "explorer 252",
+		"stock": "base/shell/explorer/res/ico/252.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "browser",
+		"label": "Explorer: the Internet",
+		"slot": "explorer 253",
+		"stock": "base/shell/explorer/res/ico/253.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "program",
+		"label": "Add or Remove: a program",
+		"slot": "appwiz 1501",
+		"stock": "dll/cpl/appwiz/resources/1501.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "install",
+		"label": "Add or Remove: install",
+		"slot": "appwiz 1502",
+		"stock": "dll/cpl/appwiz/resources/1502.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "recycle",
+		"label": "Add or Remove: remove",
+		"slot": "appwiz 1503",
+		"stock": "dll/cpl/appwiz/resources/1503.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "addhw",
+		"label": "Logon: hardware",
+		"slot": "msgina 110",
+		"stock": "dll/win32/msgina/resources/110.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "lanoff",
+		"label": "Logon: not connected",
+		"slot": "msgina 13",
+		"stock": "dll/win32/msgina/resources/13.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "monitor",
+		"label": "Power Options: screen",
+		"slot": "powercfg 103",
+		"stock": "dll/cpl/powercfg/resources/screen.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "afterglow-mark",
+		"label": "Program Manager: the logo",
+		"slot": "progman 10",
+		"stock": "base/shell/progman/res/roslogo.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "console-app",
+		"label": "Console IME",
+		"slot": "conime 100",
+		"stock": "base/system/conime/res/conime.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "console-app",
+		"label": "FreeLoader debug tool",
+		"slot": "fdebug 107",
+		"stock": "boot/freeldr/fdebug/fdebug.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "sound",
+		"label": "CMI audio window",
+		"slot": "cmicontrol 150",
+		"stock": "drivers/wdm/audio/drivers/CMIDriver/cmicontrol/window.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "sound",
+		"label": "CMI audio applet",
+		"slot": "cmicpl 100",
+		"stock": "drivers/wdm/audio/drivers/CMIDriver/cmicontrol/window.ico",
+		"note": "reuse"
+	}
+]
