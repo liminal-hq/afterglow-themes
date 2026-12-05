@@ -24,6 +24,12 @@ The stock previews are 180 × 163, 24-bit and fully opaque: every pixel is the d
 
 Setup's Appearance page can offer each palette in a dark and a light mode. `desktop/appearance/render.py` therefore also writes ten more bitmaps, `afterglow-preview-<palette>[-light].bmp` (Dusk, Ember, Aurora, Graphite and Indigo, each dark and light), in the same 180 × 163 form. They come from one template, `preview-template.svg`, whose `{tokens}` `gen_previews.py` fills: the sky is sampled from the palette's smooth wallpaper (`assets/wallpapers/`), and the window, taskbar, Start button and sun colours come from the palette's colour scheme in `desktop/style/agdraw.py`, resolved the way `gen.py` resolves it, so a preview cannot drift from the style. The window body in all ten is the classic client area (dialog face `#d4d0c8`, white wells, black text, `style/ini/normal.ini` `[SysMetrics]`), inside the palette's own chrome, because the Dark schemes change only the chrome: showing a dark window body would promise something the disc does not build (dark windows are a possible later option). The original `afterglow-preview.bmp` (the Dusk master above) is written too, drawn the same way.
 
+## The gallery pictures
+
+Setup's Appearance page shows the choice as a gallery: one large picture beside a grid of thumbnails, one for each palette in the chosen mode and one for Classic. `render.py` writes them from the same template, so the colours cannot differ from the 180 × 163 previews: `afterglow-gallery-<name>.bmp` at 220 × 199 and `afterglow-thumb-<name>.bmp` at 72 × 65, for the ten palette and mode colours (`dusk`, `dusk-light` and so on) and for `classic`. Both are drawn at four times the size and averaged down, 24-bit, opaque and never `#ff00ff`, like the others. 220 × 199 is 1.222 times the template's 180 × 163 (a stretch of under 0.1 percent) and 72 × 65 is 0.4 times it.
+
+`classic` is Setup's Classic choice drawn in the same template with the ReactOS classic scheme's colours (desktop `#3a6ea5`, caption `#0a246a` to `#a6caf0`, face `#d4d0c8`) in place of a screenshot of the stock style: a flat desktop, a grey window with grey caption buttons and black glyphs, and a raised Start button with a small navy tile where a logo would be. It carries no ReactOS mark and no text. `gen_previews.py` builds it from the template with a few classic overrides (the Start button, the taskbar edge and label, the caption glyphs), so the Afterglow ten are byte for byte what they were.
+
 Each palette and mode is also a Windows-format `.theme` file in `desktop/themes/` (`render.py OUT_DIR` writes `dusk.theme`, `dusk-light.theme`, `ember.theme` and so on). A file has `[VisualStyles]` (`Path` is `%WINDIR%\Resources\Themes\Afterglow\afterglow.msstyles`, `ColorStyle` is the scheme's name such as `Ember Light`, `Size` is `Normal`), `[Control Panel\Desktop]` (the wallpaper `%SystemRoot%\Web\Wallpaper\Ember Light.bmp`, centred fill: `TileWallpaper=0`, `WallpaperStyle=10`) and `[Control Panel\Cursors]` (`DefaultValue=Afterglow Default`, the colourful default scheme by the name the fork registers it under, because ReactOS keeps its pointer schemes in the registry). The wallpaper names are the ones `desktop/wallpapers/render.py` writes. `scripts/render-themes.test.mjs` checks that every `ColorStyle` is a scheme the style has.
 
 Not verified here: nothing has been seen in a running ReactOS. The previews were checked on a contact sheet only (and the Dark ones against the client look seen on a running disc, where windows are cream under dark chrome), and whether the Appearance page's code accepts the extra `.theme` sections is for the fork to confirm.
@@ -32,7 +38,7 @@ Not verified here: nothing has been seen in a running ReactOS. The previews were
 
 ```sh
 python3 desktop/appearance/render.py desktop/build/appearance
-(cd desktop/build/appearance && sha256sum afterglow-preview*.bmp > ../../appearance/SHA256SUMS)
+(cd desktop/build/appearance && sha256sum afterglow-preview*.bmp afterglow-gallery-*.bmp afterglow-thumb-*.bmp > ../../appearance/SHA256SUMS)
 (cd desktop/appearance && sha256sum theme-preview.svg preview-template.svg gen_previews.py render.py > SHA256SUMS.masters)
 cp desktop/build/appearance/afterglow-appearance-preview.png docs/images/afterglow-appearance.png
 ```

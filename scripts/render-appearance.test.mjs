@@ -148,3 +148,38 @@ test(
 		}
 	},
 );
+
+test(
+	'the gallery pictures are 220 x 199 and 72 x 65 BMPs for ten palettes and Classic, with the recorded hashes and no key colour',
+	needTools,
+	() => {
+		const out = render();
+		try {
+			const recorded = sums('SHA256SUMS');
+			const seen = new Set();
+			for (const [kind, width, height] of [
+				['gallery', 220, 199],
+				['thumb', 72, 65],
+			]) {
+				for (const stem of [...stems, 'classic']) {
+					const name = `afterglow-${kind}-${stem}.bmp`;
+					const bmp = readFileSync(join(out, name));
+					const row = (width * 3 + 3) & ~3;
+					assert.equal(bmp.length, 54 + row * height, name);
+					assert.equal(bmp.readInt32LE(18), width);
+					assert.equal(bmp.readInt32LE(22), height);
+					assert.equal(bmp.readUInt16LE(28), 24);
+					assert.equal(sha256(bmp), recorded[name], `${name} drifted`);
+					for (let offset = 54; offset < bmp.length; offset += 3) {
+						const key = bmp[offset] === 255 && bmp[offset + 1] === 0 && bmp[offset + 2] === 255;
+						assert.ok(!key, `${name}: a #ff00ff pixel at byte ${offset}`);
+					}
+					seen.add(sha256(bmp));
+				}
+			}
+			assert.equal(seen.size, 22, 'every picture is its own');
+		} finally {
+			rmSync(out, { recursive: true, force: true });
+		}
+	},
+);
