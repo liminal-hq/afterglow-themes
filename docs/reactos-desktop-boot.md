@@ -70,14 +70,20 @@ ReactOS draws its own copyright, `copyright.bmp`, at the bottom left of the boot
 
 `render.py` draws it with the same box filter as the logo, then takes each pixel as index 15 where the type covers at least 43% of it and index 0 elsewhere. It uses only those two indices because the palette has no ramp between the backdrop and the cream, so a nearest-colour fringe would come out purple or gold. It writes `afterglow-copyright-rle4.bmp` (RLE4, 1,628 bytes of DIB, the logo's 16-entry palette; the screen shows every boot bitmap through the logo's palette), `afterglow-copyright-2x.png` and `afterglow-copyright-report.txt`. The kernel patch that draws it is not made here.
 
+## The Christmas logo and the hibernate strip
+
+`desktop/boot/boot-logo-xmas.svg` is the same logo with the sun in a red Santa hat, for the kernel's Christmas slot (`IDB_LOGO_XMAS`, shown from 20 to 31 December). It is Afterglow art only: no ReactOS orb, wordmark or hat. It keeps the logo's canvas (414 × 366), the progress bar's clear box and the wordmark, and it is drawn through `desktop/boot/palette-xmas.json`: `palette.json` with entry 10 turned from the rose innermost sky arc into the hat's red (`#c8323c`). The master draws that arc in entry 9's colour, so index 10 holds only the hat. Everything the kernel draws by index (the progress bar, the shutdown message, both copyright lines) uses the screen's palette, so on the Christmas screen the few pixels those bitmaps have at index 10 show red too. `render.py` writes `afterglow-logo-xmas-4bit.bmp`, `afterglow-logo-xmas-rle4.bmp`, the previews and `afterglow-logo-xmas-report.txt` beside the logo's, under the same slot.
+
+`desktop/boot/hibernate.svg` (made by `gen_hibernate.py`) is the 278 × 15 strip ReactOS keeps as `IDB_HIBERNATE_BAR` and never draws: "Hibernating…" in the face of the copyright line and an empty box. `render.py` draws it with the indices 0, 13 and 15 only (cream type, gold frame) and writes `afterglow-hibernate-rle4.bmp`.
+
 ## Changing the master
 
 Edit the SVG, keeping every fill on a palette entry and the progress box empty, then render and record the new hashes:
 
 ```sh
 python3 desktop/boot/render.py desktop/build/boot
-(cd desktop/boot && sha256sum boot-logo.svg copyright.svg gen_copyright.py palette.json > SHA256SUMS.masters)
-(cd desktop/build/boot && sha256sum afterglow-logo-4bit.bmp afterglow-logo-rle4.bmp afterglow-copyright-rle4.bmp > ../../boot/SHA256SUMS)
+(cd desktop/boot && sha256sum boot-logo.svg boot-logo-xmas.svg copyright.svg hibernate.svg gen_copyright.py gen_hibernate.py palette.json palette-xmas.json > SHA256SUMS.masters)
+(cd desktop/build/boot && sha256sum afterglow-logo-4bit.bmp afterglow-logo-rle4.bmp afterglow-copyright-rle4.bmp afterglow-logo-xmas-4bit.bmp afterglow-logo-xmas-rle4.bmp afterglow-hibernate-rle4.bmp > ../../boot/SHA256SUMS)
 cp desktop/build/boot/afterglow-logo-2x.png docs/images/afterglow-boot-logo.png
 cp desktop/build/boot/afterglow-copyright-2x.png docs/images/afterglow-boot-copyright.png
 ```
