@@ -245,6 +245,31 @@ def about_banner(font_dir):
 	return HEAD % (title, note) + '<svg xmlns="http://www.w3.org/2000/svg" width="1652" height="288" viewBox="0 0 1652 288">\n<title>%s</title>\n<defs>%s</defs>\n%s\n</svg>\n' % (title, defs, body)
 
 
+def rdc_monitor(x, y, scale, opacity):
+	"""A small desktop monitor in the set's colours (a bezel, a dusk screen with the half sun, a stand), at (x, y), 48 units wide before scale."""
+	sky = "".join('<circle cx="24" cy="26" r="%s" fill="%s"/>' % (radius, colour) for radius, colour in ((17, "#2e3468"), (13.5, SKY4), (10, "#5a3f6c"), (6.8, SKY7)))
+	return ('<g transform="translate(%s %s) scale(%s)" opacity="%s"><rect x="14" y="36" width="20" height="4" fill="%s"/><rect x="8" y="39" width="32" height="4" rx="2" fill="%s"/>'
+		'<rect x="2" y="2" width="44" height="35" rx="4.5" fill="%s"/><rect x="5.5" y="5.5" width="37" height="28" rx="2" fill="%s"/>'
+		'<clipPath id="rdcscreen%s"><rect x="5.5" y="5.5" width="37" height="28" rx="2"/></clipPath><g clip-path="url(#rdcscreen%s)">%s<circle cx="24" cy="26" r="4.6" fill="%s"/>'
+		'<rect x="5.5" y="25.6" width="37" height="1.2" fill="%s"/></g></g>') % (x, y, scale, opacity, VOIDN[300], VOIDN[300], INDIGO[200], SKY1, int(x), int(x), sky, ORANGE[200], BRAND_GOLD)
+
+
+def rdc_header():
+	"""The Remote Desktop Connection banner, 390 x 70 (mstsc.exe IDB_HEADER 1100): a dusk gradient with the monitor at the left, the same monitor
+	ghosted at the right, a gold horizon line and the dark rule at the foot where the stock banner has its own rule. The dialog's own text is
+	drawn over the middle, which is left clear."""
+	defs = ('<linearGradient id="rdc" x1="0" y1="0" x2="390" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="%s"/><stop offset="0.55" stop-color="%s"/>'
+		'<stop offset="1" stop-color="#523d6c"/></linearGradient>') % (HEADER_TOP, HEADER_FOOT)
+	body = "".join([
+		'<rect x="0" y="0" width="390" height="70" fill="url(#rdc)"/>',
+		rdc_monitor(8, 9, 1.0, 1),
+		rdc_monitor(318, 2, 1.25, 0.28),
+		'<rect x="0" y="67" width="390" height="1" fill="%s"/>' % HORIZON,
+		'<rect x="0" y="68" width="390" height="2" fill="%s"/>' % RULE,
+	])
+	return document("Afterglow Remote Desktop Connection banner", "Master in the bitmap's pixels (390 x 70), drawn at 4x; replaces mstsc.exe bitmap 1100 (IDB_HEADER).", 390, 70, body, defs)
+
+
 def main():
 	if len(sys.argv) not in (2, 3):
 		sys.exit("usage: gen_dialogs.py OUT_DIR [FONT_DIR]")
@@ -253,6 +278,7 @@ def main():
 	files = {
 		"about-banner.svg": about_banner(find_font_dir(sys.argv[2] if len(sys.argv) == 3 else None)),
 		"shutdown-bg.svg": background(),
+		"rdc-header.svg": rdc_header(),
 		"shutdown-mark.svg": mark(),
 		"shutdown-strip.svg": shutdown_strip(MATS["violet"], "s", "Afterglow Shut Down dialog buttons (selected)",
 			"Master in the bitmap's pixels (33 x 330, ten 33 px cells), drawn at 4x; replaces msgina.dll bitmap 20004\n(IDB_IMAGE_STRIP): Shut Down (rose, power), Restart (gold, the restart arrow), Sleep (violet, the moon), normal, pressed and focused,\nthen Sleep disabled."),

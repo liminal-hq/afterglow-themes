@@ -111,8 +111,18 @@ def write_gallery(out_dir):
 					f.write(bmp24(small))
 
 
+def write_classic(out_dir):
+	"""The Classic style's preview (syssetup.dll thmclassic.bmp): preview-classic.svg, drawn by hand in the classic scheme's colours."""
+	small = rasterise("preview-classic.svg", SIZE[0] * SCALE, SIZE[1] * SCALE).resize(SIZE, Image.BOX)
+	if any(c == KEY for _, c in small.getcolors(SIZE[0] * SIZE[1])):
+		sys.exit("render.py: the Classic preview contains #ff00ff, which the Appearance page would key out")
+	with open(os.path.join(out_dir, "afterglow-preview-classic.bmp"), "wb") as f:
+		f.write(bmp24(small))
+
+
 def render(out_dir):
 	os.makedirs(out_dir, exist_ok=True)
+	write_classic(out_dir)
 	big = rasterise(MASTER, SIZE[0] * SCALE, SIZE[1] * SCALE)
 	small = big.resize(SIZE, Image.BOX)
 	if any(colour == KEY for _, colour in small.getcolors(SIZE[0] * SIZE[1])):
