@@ -1,0 +1,81 @@
+[
+	{
+		"id": "afterglow-mark",
+		"label": "Afterglow mark",
+		"slot": "user32 105, reactos.exe 3001, osk 206",
+		"stock": "win32ss/user/user32/resources/oic_reactos.ico"
+	},
+	{
+		"id": "setup",
+		"label": "Setup",
+		"slot": "reactos.exe 3000",
+		"stock": "base/setup/reactos/res/setup.ico"
+	},
+	{
+		"id": "regional-formats",
+		"label": "Regional Options (formats)",
+		"slot": "intl.cpl 200",
+		"stock": "dll/cpl/intl/resources/applet.ico"
+	},
+	{
+		"id": "regional",
+		"label": "Regional (globe)",
+		"slot": "syssetup 13, Setup locale page",
+		"stock": "dll/win32/syssetup/resources/4.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "regional-ca",
+		"label": "Regional, Canada",
+		"slot": "no slot yet (Setup, by location)"
+	},
+	{
+		"id": "regional-fr",
+		"label": "Regional, France",
+		"slot": "no slot yet (Setup, by location)"
+	},
+	{
+		"id": "regional-gb",
+		"label": "Regional, United Kingdom",
+		"slot": "no slot yet (Setup, by location)"
+	},
+	{
+		"id": "helpfile",
+		"label": "Help file",
+		"slot": "shell32 289, 1004",
+		"stock": "dll/win32/shell32/res/icons/289.ico"
+	},
+	{
+		"id": "sharedfolder",
+		"label": "Shared folder",
+		"slot": "shell32 267",
+		"stock": "dll/win32/shell32/res/icons/267.ico"
+	},
+	{
+		"id": "games",
+		"label": "Games and Fun",
+		"slot": "rapps 56",
+		"stock": "base/applications/rapps/res/cats/games.ico"
+	},
+	{
+		"id": "sol",
+		"label": "Solitaire (16 px redrawn)",
+		"slot": "sol.exe 100",
+		"stock": "base/applications/games/solitaire/solitaire.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "spider",
+		"label": "Spider (16 px redrawn)",
+		"slot": "spider.exe 100",
+		"stock": "base/applications/games/spider/spider.ico",
+		"note": "reuse"
+	},
+	{
+		"id": "winmine",
+		"label": "Minesweeper (16 px redrawn)",
+		"slot": "winmine.exe 1",
+		"stock": "base/applications/games/winmine/rc/winemine.ico",
+		"note": "reuse"
+	}
+]

@@ -117,6 +117,34 @@
 			]
 		},
 		{
+			"id": "afterglow-mark",
+			"label": "Afterglow mark",
+			"group": "Desktop and shell",
+			"status": "named",
+			"replaces": "The ReactOS logo icon (IDI_WINLOGO)",
+			"kind": "shell",
+			"resource": {
+				"module": "user32.dll",
+				"group": 105,
+				"evidence": ["source"]
+			},
+			"also": [
+				{
+					"module": "reactos.exe",
+					"group": 3001,
+					"evidence": ["source"],
+					"name": "IDI_ROSICON",
+					"use": "Setup: the logo in the Setup window"
+				},
+				{
+					"module": "osk.exe",
+					"group": 206,
+					"evidence": ["source"],
+					"use": "On-Screen Keyboard: the logo key"
+				}
+			]
+		},
+		{
 			"id": "appmanager",
 			"label": "Applications Manager",
 			"group": "Desktop and shell",
@@ -1667,6 +1695,20 @@
 			}
 		},
 		{
+			"id": "games",
+			"label": "Games and Fun",
+			"group": "Programs",
+			"status": "named",
+			"replaces": "Applications Manager category: Games and Fun",
+			"kind": "program",
+			"resource": {
+				"module": "rapps.exe",
+				"group": 56,
+				"evidence": ["source"],
+				"name": "IDI_CAT_GAMES"
+			}
+		},
+		{
 			"id": "go",
 			"label": "Go",
 			"group": "Explorer toolbar",
@@ -1761,6 +1803,28 @@
 					"evidence": ["source", "binary"],
 					"name": "IDI_HHICON",
 					"use": "HTML Help window"
+				}
+			]
+		},
+		{
+			"id": "helpfile",
+			"label": "Help file",
+			"group": "File types",
+			"status": "named",
+			"replaces": "Help files (.hlp and .chm)",
+			"kind": "file-type",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 289,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_HELP_FILE"
+			},
+			"also": [
+				{
+					"module": "shell32.dll",
+					"group": 1004,
+					"evidence": ["source"],
+					"use": "Help file, second picture"
 				}
 			]
 		},
@@ -3613,13 +3677,54 @@
 			"label": "Regional Options",
 			"group": "Control Panel applets",
 			"status": "named",
-			"replaces": "Control Panel applet: Regional Options",
+			"replaces": "Setup locale page picture (IDI_ICON4)",
+			"kind": "picture",
+			"resource": {
+				"module": "syssetup.dll",
+				"group": 13,
+				"evidence": ["source"],
+				"name": "IDI_ICON4"
+			}
+		},
+		{
+			"id": "regional-ca",
+			"label": "Regional, Canada",
+			"group": "Regional variants",
+			"status": "unmapped",
+			"replaces": null,
+			"kind": null,
+			"resource": null
+		},
+		{
+			"id": "regional-formats",
+			"label": "Regional Options (formats)",
+			"group": "Regional variants",
+			"status": "named",
+			"replaces": "Control Panel applet: Regional and Language Options",
 			"kind": "applet",
 			"resource": {
 				"module": "intl.cpl",
 				"group": 200,
-				"evidence": ["source", "binary"]
+				"evidence": ["source"]
 			}
+		},
+		{
+			"id": "regional-fr",
+			"label": "Regional, France",
+			"group": "Regional variants",
+			"status": "unmapped",
+			"replaces": null,
+			"kind": null,
+			"resource": null
+		},
+		{
+			"id": "regional-gb",
+			"label": "Regional, United Kingdom",
+			"group": "Regional variants",
+			"status": "unmapped",
+			"replaces": null,
+			"kind": null,
+			"resource": null
 		},
 		{
 			"id": "regkey",
@@ -3948,6 +4053,33 @@
 			]
 		},
 		{
+			"id": "setup",
+			"label": "Setup",
+			"group": "Programs",
+			"status": "named",
+			"replaces": "ReactOS Setup (IDI_MAIN)",
+			"kind": "program",
+			"resource": {
+				"module": "reactos.exe",
+				"group": 3000,
+				"evidence": ["source"]
+			}
+		},
+		{
+			"id": "sharedfolder",
+			"label": "Shared folder",
+			"group": "Drives and folders",
+			"status": "named",
+			"replaces": "Shared folder",
+			"kind": "shell",
+			"resource": {
+				"module": "shell32.dll",
+				"group": 267,
+				"evidence": ["source"],
+				"name": "IDI_SHELL_SHARED_FOLDER"
+			}
+		},
+		{
 			"id": "shield",
 			"label": "Security",
 			"group": "Dialogs",
@@ -4073,16 +4205,7 @@
 				"module": "sol.exe",
 				"group": 100,
 				"evidence": ["source", "binary"]
-			},
-			"also": [
-				{
-					"module": "rapps.exe",
-					"group": 56,
-					"evidence": ["source", "binary"],
-					"name": "IDI_CAT_GAMES",
-					"use": "Applications Manager category: Games and Fun"
-				}
-			]
+			}
 		},
 		{
 			"id": "sortname",
