@@ -85,8 +85,10 @@ test('the master and palette match their recorded hashes', () => {
 	const recorded = sums('SHA256SUMS.masters');
 	assert.deepEqual(Object.keys(recorded).sort(), [
 		'bitmaps/bar.svg',
+		'bitmaps/footer-server.svg',
 		'bitmaps/footer.svg',
 		'bitmaps/header-line-type.svg',
+		'bitmaps/header-server.svg',
 		'bitmaps/header-type.svg',
 		'bitmaps/header.svg',
 		'bitmaps/line.svg',
@@ -404,6 +406,8 @@ const OTHERS = {
 	bar: [22, 9],
 	header: [640, 55],
 	footer: [640, 3],
+	hserver: [640, 55],
+	fserver: [640, 2],
 	shutdown: [213, 11],
 };
 

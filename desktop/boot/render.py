@@ -228,6 +228,8 @@ BITMAPS = {
 	"bar": ("bar.svg", []),
 	"header": ("header.svg", ["header-type.svg", "header-line-type.svg"]),
 	"footer": ("footer.svg", []),
+	"hserver": ("header-server.svg", ["header-type.svg", "header-line-type.svg"]),
+	"fserver": ("footer-server.svg", []),
 	"shutdown": ("shutdown.svg", ["shutdown-type.svg"]),
 }
 BITMAP_DIR = "bitmaps"

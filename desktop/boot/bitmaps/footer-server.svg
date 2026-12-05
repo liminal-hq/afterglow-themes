@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Afterglow boot screen bitmap master: Afterglow boot screen: the server text-mode footer
+
+(c) Copyright 2026 Liminal HQ, Scott Morris
+SPDX-License-Identifier: Apache-2.0 OR MIT
+
+Drawn at 4x (2560 x 8) in the colours of palette.json; render.py makes the 640 x 2, 16-colour, RLE4 bitmap the kernel draws.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="8" viewBox="0 0 640 2" shape-rendering="crispEdges">
+<title>Afterglow boot screen: the server text-mode footer</title>
+<rect x="0" y="0" width="640" height="1" fill="#e89930"/>
+<rect x="0" y="1" width="640" height="1" fill="#b8893a"/>
+</svg>

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Draw the other ReactOS boot screen bitmaps as masters: the progress frame, the rotating line, the "safe to turn off" message, the
-# text-mode header, footer and square-cell bars. Writes bitmaps/NAME.svg (flat pixel art in palette colours, 4x) and, for
+# text-mode header, footer and square-cell bars, and the server header and footer. Writes bitmaps/NAME.svg (flat pixel art in palette colours, 4x) and, for
 # a bitmap that carries type, bitmaps/NAME-type.svg (the type alone, outlined, cream on clear).
 #
 # (c) Copyright 2026 Liminal HQ, Scott Morris
@@ -143,16 +143,17 @@ def cells():
 	return c
 
 
-def header():
-	"""The text-mode header, 640 x 55: a dusk sky over the screen's own dusk (palette index 7), a half-set sun on a gold horizon at the right."""
-	c = Canvas(640, 55, 7)
+def header(screen=7):
+	"""The text-mode header, 640 x 55: a dusk sky over the screen's own dusk (palette index `screen`: 7 for a workstation, where the kernel fills
+	BV_COLOR_DARK_GRAY, and 6 for a server, where it fills BV_COLOR_CYAN), a half-set sun on a gold horizon at the right."""
+	c = Canvas(640, 55, screen)
 	bands = [(0, 3), (8, 4), (16, 5), (24, 6), (32, 7), (40, 8)]
 	for y0, index in bands:
 		c.rect(0, y0, 640, y0 + 8, index)
 	c.rect(0, 48, 640, 52, 9)
 	c.rect(0, 52, 640, 54, 10)
 	c.rect(0, 51, 640, 52, 11)
-	c.rect(0, 54, 640, 55, 7)
+	c.rect(0, 54, 640, 55, screen)
 	# the sun, half set, with a lit cap
 	sx, sy, r = 566, 51, 22
 	for y in range(sy - r, sy + 1):
@@ -174,6 +175,14 @@ def footer():
 	return c
 
 
+def footer_server():
+	"""The server text-mode footer, 640 x 2, the stock server footer's size: the same gold hairline, with no row of footer fill under it."""
+	c = Canvas(640, 2, 1)
+	c.rect(0, 0, 640, 1, 12)
+	c.rect(0, 1, 640, 2, 11)
+	return c
+
+
 def main():
 	if len(sys.argv) not in (2, 3):
 		sys.exit("usage: gen_bitmaps.py OUT_DIR [FONT_DIR]")
@@ -189,7 +198,8 @@ def main():
 			handle.write(text)
 
 	for name, canvas, title in (("progress", frame(138), "the progress frame"), ("line", line(), "the rotating line"), ("bar", cells(), "the square-cell bar"),
-			("header", header(), "the text-mode header"), ("footer", footer(), "the text-mode footer")):
+			("header", header(), "the text-mode header"), ("footer", footer(), "the text-mode footer"),
+			("header-server", header(6), "the server text-mode header"), ("footer-server", footer_server(), "the server text-mode footer")):
 		write(name + ".svg", canvas.svg("Afterglow boot screen: " + title, palette))
 
 	# the shutdown message: 213 x 11, the stock bitmap's size, cream type on the backdrop
