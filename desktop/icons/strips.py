@@ -20,6 +20,8 @@ import struct
 
 from PIL import Image
 
+import programs
+
 CREAM = (212, 208, 200)
 WHITE = (255, 255, 255)
 # name: (cell size, [cell icon ids or (icon id, overlay id)], form, key colour or None, ground)
@@ -113,3 +115,4 @@ def write(bmp_dir, frames):
 	for name, (size, cells, form, key, ground) in STRIPS.items():
 		with open("%s/%s.bmp" % (bmp_dir, name), "wb") as f:
 			f.write(bitmap(compose(frames, name), form, key, ground))
+	programs.write(bmp_dir)  # the program toolbars drawn pixel by pixel
