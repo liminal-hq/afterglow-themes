@@ -254,6 +254,8 @@ The palette was gathered by scanning the [Liminal HQ](https://github.com/liminal
 
 See [docs/theme-format.md](docs/theme-format.md) for how the palette becomes OpenCode tokens and the design decisions behind the themes.
 
+The design language as a whole (the palette and what each colour means, the sun on the horizon, shapes and light, windows, type, motion and sound, words, and what to do and not do) is in [docs/afterglow-design-language.md](docs/afterglow-design-language.md), for anyone building a new Afterglow thing.
+
 ## Development
 
 The themes are generated, so edit the palette and rebuild rather than editing the JSON by hand.
