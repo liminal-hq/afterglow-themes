@@ -114,6 +114,28 @@ execFileSync('zip', [
 	join(root, 'LICENSE-MIT'),
 ]);
 
+// The Cinnamon themes ship as one zip of two folders, unpacked straight into a themes folder
+const cinnamonThemes = readdirSync(join(root, 'cinnamon', 'themes'));
+if (!cinnamonThemes.length) throw new Error('No Cinnamon themes found. Run `bun run build` first.');
+const cinnamonZip = join(out, `afterglow-cinnamon-v${version}.zip`);
+execFileSync('zip', ['-q', '-r', cinnamonZip, ...cinnamonThemes], {
+	cwd: join(root, 'cinnamon', 'themes'),
+});
+execFileSync('zip', [
+	'-q',
+	'-j',
+	cinnamonZip,
+	join(root, 'LICENSE-APACHE'),
+	join(root, 'LICENSE-MIT'),
+]);
+
+// The icon theme and its folder colours are their own zip, because they are unpacked into an icons folder and work on any desktop
+const iconZip = join(out, `afterglow-icons-v${version}.zip`);
+execFileSync('zip', ['-q', '-r', iconZip, ...readdirSync(join(root, 'cinnamon', 'icons'))], {
+	cwd: join(root, 'cinnamon', 'icons'),
+});
+execFileSync('zip', ['-q', '-j', iconZip, join(root, 'LICENSE-APACHE'), join(root, 'LICENSE-MIT')]);
+
 // A Firefox theme is an .xpi (a zip with the manifest and images at its root), one per theme. These
 // are unsigned, so release Firefox only loads them as temporary add-ons until they are signed.
 const firefoxThemes = readdirSync(join(root, 'firefox', 'themes'));

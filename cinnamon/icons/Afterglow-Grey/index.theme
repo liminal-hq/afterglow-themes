@@ -1,0 +1,37 @@
+[Icon Theme]
+Name=Afterglow-Grey
+Comment=Afterglow icons by Liminal HQ, with grey folders
+Inherits=Afterglow,Mint-Y,Adwaita,gnome,hicolor
+Example=folder
+Directories=places/16,places/scalable,apps/16,apps/scalable,categories/scalable
+
+[places/16]
+Context=Places
+Size=16
+Type=Fixed
+
+[places/scalable]
+Context=Places
+Size=48
+MinSize=16
+MaxSize=512
+Type=Scalable
+
+[apps/16]
+Context=Applications
+Size=16
+Type=Fixed
+
+[apps/scalable]
+Context=Applications
+Size=48
+MinSize=16
+MaxSize=512
+Type=Scalable
+
+[categories/scalable]
+Context=Categories
+Size=48
+MinSize=16
+MaxSize=512
+Type=Scalable

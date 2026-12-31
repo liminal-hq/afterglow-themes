@@ -17,7 +17,7 @@ The notes keep one shape:
 
 - **A bold lead.** The first line is one bold sentence that says what the release is about, such as `**Afterglow 0.4.0** adds …`.
 - **`## Downloads`.** A table of every release asset: the file, what it is for and how to install it in one line. The same section carries the ReactOS desktop notice: the files are unofficial, Afterglow is not affiliated with or endorsed by the ReactOS project, and a file patched from ReactOS stays under ReactOS's own licences (GPL and LGPL) with its notices (see [desktop-release-assets.md](desktop-release-assets.md)).
-- **`## What is new`.** A `###` sub-section for each target that changed: OpenCode, VS Code, Midnight Commander, Claude Code, Codex, bat and delta, Forgejo, Firefox, and Chrome and Edge, and the ReactOS desktop and wallpapers. Delete the targets that did not change.
+- **`## What is new`.** A `###` sub-section for each target that changed: OpenCode, VS Code, Midnight Commander, Claude Code, Codex, bat and delta, Forgejo, Firefox, and Chrome and Edge, the Cinnamon desktop, and the ReactOS desktop and wallpapers. Delete the targets that did not change.
 - **`## Fixes`.** What was broken and is not any more.
 - **`## Known limits`.** What was not checked or does not work yet, such as unsigned Firefox themes or a theme not yet tried in a real tool.
 
