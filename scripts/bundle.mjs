@@ -114,13 +114,15 @@ execFileSync('zip', [
 	join(root, 'LICENSE-MIT'),
 ]);
 
-// The Cinnamon themes ship as one zip of two folders, unpacked straight into a themes folder
+// The Cinnamon themes ship as one zip, unpacked straight into a themes folder. The text editor schemes
+// sit beside them in `editor/`, because they go in a folder of their own.
 const cinnamonThemes = readdirSync(join(root, 'cinnamon', 'themes'));
 if (!cinnamonThemes.length) throw new Error('No Cinnamon themes found. Run `bun run build` first.');
 const cinnamonZip = join(out, `afterglow-cinnamon-v${version}.zip`);
 execFileSync('zip', ['-q', '-r', cinnamonZip, ...cinnamonThemes], {
 	cwd: join(root, 'cinnamon', 'themes'),
 });
+execFileSync('zip', ['-q', '-r', cinnamonZip, 'editor'], { cwd: join(root, 'cinnamon') });
 execFileSync('zip', [
 	'-q',
 	'-j',

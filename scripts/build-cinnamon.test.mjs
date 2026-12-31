@@ -7,7 +7,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { inflateSync } from 'node:zlib';
-import { cinnamonFiles, cinnamonIconFiles, iconThemes } from './build-cinnamon.mjs';
+import { cinnamonFiles, cinnamonIconFiles, editorFiles, iconThemes } from './build-cinnamon.mjs';
+import { editorSchemes, editorStyles } from './cinnamon-editor.mjs';
 import {
 	FOLDERS,
 	FOLDER_TONES,
@@ -20,7 +21,7 @@ import { cinnamonVariants, RAMPS, retint } from './cinnamon-roles.mjs';
 import { contrast, toRgb } from './colour.mjs';
 import { orderSelectors, specificity } from './cinnamon-shell.mjs';
 import { png } from './cinnamon-thumbnails.mjs';
-import { validateCinnamon, validateIcons } from './validate-cinnamon.mjs';
+import { validateCinnamon, validateEditor, validateIcons } from './validate-cinnamon.mjs';
 
 const names = Object.keys(cinnamonVariants);
 const SHELL = 'cinnamon/cinnamon.css';
@@ -71,6 +72,33 @@ test('a light desktop gives an app that asks for a dark window the dark theme', 
 			cinnamonFiles(name.replace('-Light', ''))['gtk-3.0/gtk.css'],
 			name,
 		);
+	}
+});
+
+test('libadwaita apps get the palette, and its dark theme when they ask for a dark window', () => {
+	const file = 'libadwaita-1.9/gtk.css';
+	for (const name of names) {
+		const css = cinnamonFiles(name)[file];
+		const [own, dark] = css.split('@media (prefers-color-scheme: dark)');
+		assert.ok(own.includes(`--accent-bg-color: ${cinnamonVariants[name].gold};`), name);
+		assert.equal(dark !== undefined, name.endsWith('-Light'), name);
+		if (dark) assert.ok(dark.includes(cinnamonVariants[name.replace('-Light', '')].ramp[0]), name);
+	}
+	assert.match(
+		errorsFor(names[0], file, (css) => css.replace(/@import.*\n/, '')),
+		/does not import libadwaita/,
+	);
+});
+
+test('the editor schemes read clearly, and the checks reject a faint or malformed colour', () => {
+	assert.deepEqual(Object.keys(editorFiles()), ['afterglow-dark.xml', 'afterglow-light.xml']);
+	for (const id of Object.keys(editorSchemes)) {
+		const styles = editorStyles(id);
+		assert.deepEqual(validateEditor(id, styles).errors, []);
+		const { background } = Object.fromEntries(styles).text;
+		const errorsWith = (style) => validateEditor(id, [...styles, ['extra', style]]).errors.join();
+		assert.match(errorsWith({ foreground: background }), /extra is 1\.00:1/);
+		assert.match(errorsWith({ foreground: '#60a5fa4d' }), /malformed foreground/);
 	}
 });
 
