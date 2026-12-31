@@ -10,6 +10,7 @@ import { gtk3Css } from './cinnamon-gtk3.mjs';
 import { folderColours, folderFiles, ICON_THEME, iconFiles } from './cinnamon-icons.mjs';
 import { cinnamonVariants } from './cinnamon-roles.mjs';
 import { shellArt, shellCss } from './cinnamon-shell.mjs';
+import { thumbnails } from './cinnamon-thumbnails.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -35,6 +36,7 @@ export const cinnamonFiles = (name) => {
 		'cinnamon/cinnamon.css': shellCss(t),
 		...Object.fromEntries(art),
 		'gtk-3.0/gtk.css': gtk3Css(t),
+		...thumbnails(t),
 		// GTK loads this one for an app that asks for a dark window, so a light desktop gives it Dusk
 		...(t.mode === 'light' && {
 			'gtk-3.0/gtk-dark.css': gtk3Css(cinnamonVariants['Afterglow-Dusk']),
