@@ -28,6 +28,7 @@ A theme is a folder, with a subfolder for each toolkit:
 - `cinnamon/cinnamon.css` is the shell stylesheet, next to the SVG art it uses.
 - `gtk-3.0/gtk.css` styles GTK 3 apps and the window borders. Cinnamon 6.8 draws a window border as a GTK header bar, so there is no separate border theme.
 - `gtk-3.0/gtk-dark.css`, in the light themes only, is a copy of the same palette's dark theme for an app that asks for a dark window.
+- `thumbnail.png`, in each of those folders, is the preview that System Settings > Themes shows. `scripts/cinnamon-thumbnails.mjs` draws it from the theme's own colours.
 
 Both stylesheets start with an `@import` of the stock one (Cinnamon's `/usr/share/cinnamon/theme/cinnamon.css`, and the Adwaita theme inside the GTK library) and then override what Afterglow recolours. Nothing is copied from either, and a class that a later version adds still gets the stock style.
 

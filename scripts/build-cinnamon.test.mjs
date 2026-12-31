@@ -6,11 +6,13 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { inflateSync } from 'node:zlib';
 import { cinnamonFiles, cinnamonIconFiles, iconThemes } from './build-cinnamon.mjs';
 import { FOLDER_TONES, folderColours, iconFiles, recolourFolder } from './cinnamon-icons.mjs';
 import { cinnamonVariants, RAMPS, retint } from './cinnamon-roles.mjs';
 import { contrast, toRgb } from './colour.mjs';
 import { orderSelectors, specificity } from './cinnamon-shell.mjs';
+import { png } from './cinnamon-thumbnails.mjs';
 import { validateCinnamon, validateIcons } from './validate-cinnamon.mjs';
 
 const names = Object.keys(cinnamonVariants);
@@ -72,6 +74,50 @@ test('a retinted colour keeps its lightness and takes the new hue', () => {
 	assert.equal(r + b, 0x28 + 0x18);
 });
 
+// Undo the picture's compression and its difference from the row above
+const decode = (file) => {
+	const [width, height] = [file.readUInt32BE(16), file.readUInt32BE(20)];
+	const data = file.subarray(41, 41 + file.readUInt32BE(33));
+	const rows = inflateSync(data);
+	const stride = width * 3;
+	const pixels = Buffer.alloc(stride * height);
+	for (let y = 0; y < height; y++) {
+		for (let x = 0; x < stride; x++) {
+			const above = y ? pixels[(y - 1) * stride + x] : 0;
+			pixels[y * stride + x] = rows[y * (stride + 1) + 1 + x] + above;
+		}
+	}
+	return { width, height, pixels };
+};
+
+test('the PNG writer round-trips every length of repeat', () => {
+	const parts = Array.from({ length: 300 }, (_, n) => Buffer.alloc(n, n * 7));
+	const all = Buffer.concat(parts);
+	const pixels = all.subarray(0, all.length - (all.length % 3));
+	const width = pixels.length / 3;
+	assert.deepEqual(decode(png(width, 1, pixels)), { width, height: 1, pixels });
+});
+
+test('every theme has its own pictures for System Settings, in its own colours', () => {
+	const seen = new Set();
+	for (const name of names) {
+		const t = cinnamonVariants[name];
+		const files = cinnamonFiles(name);
+		for (const [part, colours] of [
+			['cinnamon', [t.panelBase, t.gold, t.select]],
+			['gtk-3.0', [t.raised, t.control, t.gold]],
+		]) {
+			const { width, height, pixels } = decode(files[`${part}/thumbnail.png`]);
+			assert.equal(pixels.length, width * height * 3);
+			const found = new Set();
+			for (let i = 0; i < pixels.length; i += 3) found.add(pixels.toString('hex', i, i + 3));
+			for (const colour of colours) assert.ok(found.has(colour.slice(1)), `${name} ${colour}`);
+			seen.add(pixels.toString('base64'));
+		}
+	}
+	assert.equal(seen.size, names.length * 2);
+});
+
 test('selector lists are written weakest first', () => {
 	assert.ok(specificity('#Tooltip') > specificity('.a .b:hover'));
 	assert.ok(specificity('.a .b') > specificity('.a StBin'));
@@ -88,6 +134,8 @@ test('the validator rejects bad stylesheets', () => {
 		[SHELL, (css) => `${css}.popup-menu .menu, .menu { color: #fff; }\n`, /out of order/],
 		['gtk-3.0/gtk.css', (css) => css.replace('#1f2554', '#1f255'), /malformed colour #1f255/],
 		['gtk-3.0/gtk.css', (css) => css.replace('}', ''), /unbalanced/],
+		['gtk-3.0/gtk.css', (css) => `${css}check, .radio { color: red; }\n`, /check or radio class/],
+		['gtk-3.0/thumbnail.png', () => undefined, /thumbnail\.png is missing/],
 		['gtk-3.0/gtk.css', (css) => css.replace(/@import.*\n/, ''), /does not import GTK/],
 	];
 	for (const [file, edit, expected] of cases) {

@@ -8,7 +8,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cinnamonFiles, cinnamonIconFiles, iconThemes } from './build-cinnamon.mjs';
 import { cinnamonVariants } from './cinnamon-roles.mjs';
-import { BASE_SHEET, orderSelectors } from './cinnamon-shell.mjs';
+import { BASE_SHEET, orderSelectors, panelHighlight } from './cinnamon-shell.mjs';
 import { contrast, over } from './colour.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -45,6 +45,7 @@ export const contrastPairs = (t) => {
 	text('ink', t.ink, { ...surfaces, control: t.control, entry: t.entry, glow: lit });
 	text('ink', t.ink, { panel: t.panelBase, 'control hover': t.controlHover });
 	text('ink', t.ink, { 'active task': flat(t.activeHover, t.panelBase) });
+	text('ink', t.ink, { 'highlighted panel': panelHighlight(t) });
 	text('muted', t.muted, { ...surfaces, entry: t.entry });
 	text('dim', t.dim, surfaces);
 	text('gold text', t.goldText, { ...surfaces, 'popup hover': flat(t.hover, t.popupBase) });
@@ -88,6 +89,9 @@ export const validateCinnamon = (name, files = cinnamonFiles(name)) => {
 	for (const file of sheets.filter((f) => f.startsWith('gtk-3.0/'))) {
 		if (!files[file].includes('@import url("resource:///org/gtk/libgtk/theme/Adwaita/'))
 			fail(`${file} does not import GTK’s own stylesheet`);
+		// GTK puts these classes on whole buttons too, such as the tabs of a stack switcher
+		if (/^[^@/\n{}]*\.(check|radio)\b[^{}\n]* \{/m.test(files[file]))
+			fail(`${file} styles the check or radio class, which would hide the text of some buttons`);
 	}
 	if (orderSelectors(shell) !== shell) fail('cinnamon.css has a selector list out of order');
 
@@ -106,6 +110,13 @@ export const validateCinnamon = (name, files = cinnamonFiles(name)) => {
 		.map((f) => f.replace('cinnamon/', ''));
 	for (const file of wanted) if (!drawn.includes(file)) fail(`${file} is missing`);
 	for (const file of drawn) if (!wanted.has(file)) fail(`${file} is not used`);
+
+	// Without its picture, System Settings shows a theme as a blank
+	for (const part of ['cinnamon', 'gtk-3.0']) {
+		const picture = files[`${part}/thumbnail.png`];
+		if (!picture?.subarray(1, 4).equals(Buffer.from('PNG')))
+			fail(`${part}/thumbnail.png is missing or not a PNG`);
+	}
 
 	const pairs = contrastPairs(cinnamonVariants[name]);
 	for (const [what, ink, ground, minimum] of pairs) {
@@ -145,7 +156,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 	const report = (folder, files, errors, summary) => {
 		for (const [file, text] of Object.entries(files)) {
 			const path = join(root, folder, file);
-			if (!existsSync(path) || readFileSync(path, 'utf8') !== text)
+			if (!existsSync(path) || !readFileSync(path).equals(Buffer.from(text)))
 				errors.push(`${folder}/${file} is out of date, run \`bun run build\``);
 		}
 		const count = readdirSync(join(root, folder), { recursive: true, withFileTypes: true }).filter(

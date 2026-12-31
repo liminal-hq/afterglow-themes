@@ -101,6 +101,10 @@ button.suggested-action:hover, headerbar button.suggested-action:hover, .titleba
 button.destructive-action, headerbar button.destructive-action, .titlebar:not(headerbar) button.destructive-action, button.destructive-action:backdrop, button.destructive-action:active { color: #ffffff; background-color: #b5473f; background-image: none; border-color: #b5473f; font-weight: 600; box-shadow: none; text-shadow: none; -gtk-icon-shadow: none; }
 button.destructive-action:hover, headerbar button.destructive-action:hover, .titlebar:not(headerbar) button.destructive-action:hover { color: #ffffff; background-color: #bb564e; background-image: none; }
 button.suggested-action:disabled, button.destructive-action:disabled { color: #a1a2a5; background-color: transparent; border-color: #2d2e30; }
+/* System Settings puts this class on its picture buttons, and stock GTK paints it grey */
+button.gtkstyle-fallback, button.gtkstyle-fallback:backdrop { color: #eaeaeb; background-color: #323336; }
+button.gtkstyle-fallback:hover { color: #eaeaeb; background-color: #3f4042; }
+button.gtkstyle-fallback:active, button.gtkstyle-fallback:checked { color: #ffffff; background-color: #48494c; }
 button.link, button.link:hover, button.link:backdrop { background-color: transparent; border-color: transparent; }
 
 /* Entries, spin buttons and combo boxes */
@@ -115,16 +119,17 @@ spinbutton:not(.vertical) button, spinbutton:not(.vertical) button:backdrop { co
 spinbutton:not(.vertical) button:hover { color: #eaeaeb; background-color: rgba(255, 255, 255, 0.07); }
 combobox arrow { color: #babbbc; }
 
-/* Switches, check boxes and radio buttons: gold is on */
+/* Switches, check boxes and radio buttons: gold is on. The dots and boxes are matched by node name only, because GTK gives the
+   check and radio classes to whole buttons drawn without one, such as the tabs of a stack switcher. */
 switch, switch:backdrop { min-height: 24px; font-size: 0; color: transparent; text-shadow: none; background-color: #424345; background-image: none; border: 1px solid #414243; border-radius: 9999px; box-shadow: none; }
 switch:checked, switch:backdrop:checked { color: transparent; background-color: #ffaa40; border-color: #ffaa40; text-shadow: none; box-shadow: none; }
 switch:disabled { background-color: transparent; border-color: #2d2e30; }
 switch slider, switch slider:backdrop, switch:hover slider { min-width: 20px; min-height: 20px; margin: 1px; background-color: #ebebec; background-image: none; border: none; border-radius: 9999px; box-shadow: none; }
 switch:checked > slider, switch:backdrop:checked > slider, switch:checked:hover > slider { background-color: #141008; }
 switch:disabled slider { background-color: #424345; }
-check, radio, check:backdrop, radio:backdrop, .check, .radio { min-width: 16px; min-height: 16px; color: transparent; background-color: #0d0e0f; background-image: none; border: 1px solid #696a6c; box-shadow: none; -gtk-icon-shadow: none; }
-check, .check { border-radius: 5px; }
-radio, .radio { border-radius: 9999px; }
+check, radio, check:backdrop, radio:backdrop { min-width: 16px; min-height: 16px; color: transparent; background-color: #0d0e0f; background-image: none; border: 1px solid #696a6c; box-shadow: none; -gtk-icon-shadow: none; }
+check { border-radius: 5px; }
+radio { border-radius: 9999px; }
 check:hover, radio:hover { background-color: #0d0e0f; background-image: none; border-color: #ffaa40; }
 check:checked, radio:checked, check:indeterminate, radio:indeterminate, check:checked:hover, radio:checked:hover, check:backdrop:checked, radio:backdrop:checked, check:backdrop:indeterminate { color: #141008; background-color: #ffaa40; background-image: none; border-color: #ffaa40; box-shadow: none; }
 check:disabled, radio:disabled { background-color: transparent; border-color: #2d2e30; }

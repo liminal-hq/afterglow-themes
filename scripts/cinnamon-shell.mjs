@@ -3,6 +3,8 @@
 // (c) Copyright 2026 Liminal HQ, Scott Morris
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
+import { mix } from './colour.mjs';
+
 // Cinnamon's own stylesheet, loaded at run time. Afterglow only restyles it, so sizes and any class
 // a later Cinnamon adds keep working, and none of that file is copied here.
 export const BASE_SHEET = '/usr/share/cinnamon/theme/cinnamon.css';
@@ -20,6 +22,9 @@ const glow = (t, w, h, cx, cy, rx, ry) => {
 		`<defs><radialGradient id="g" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(${cx} ${cy}) scale(${rx} ${ry})"><stop offset="0" stop-color="${colour}" stop-opacity="${strength}"/><stop offset="0.5" stop-color="${colour}" stop-opacity="${strength * 0.38}"/><stop offset="1" stop-color="${colour}" stop-opacity="0"/></radialGradient></defs><rect width="${w}" height="${h}" fill="url(#g)"/>`,
 	);
 };
+
+// The panel while its settings are open: tinted enough to notice, and still a ground for its own text
+export const panelHighlight = (t) => mix(t.panelBase, t.gold, t.mode === 'dark' ? 0.22 : 0.36);
 
 const horizon = ([near, middle, far]) =>
 	svg(
@@ -147,7 +152,7 @@ ${each(panels)} { color: ${t.ink}; background-color: ${t.panel}; font-weight: no
 .panel-top { box-shadow: inset 0 -1px ${t.panelLine}; }
 .panel-left { box-shadow: inset -1px 0 ${t.panelLine}; }
 .panel-right { box-shadow: inset 1px 0 ${t.panelLine}; }
-#panel:highlight { background-color: ${t.select}; }
+#panel:highlight { background-color: ${panelHighlight(t)}; }
 .panelLeft:dnd, .panelCenter:dnd, .panelRight:dnd { background-color: ${t.active}; }
 .applet-box { border-radius: 8px; transition-duration: 150ms; }
 .applet-box:hover { background-color: ${t.hover}; }
