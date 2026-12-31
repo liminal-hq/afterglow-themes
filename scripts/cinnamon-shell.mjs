@@ -21,11 +21,11 @@ const glow = (t, w, h, cx, cy, rx, ry) => {
 	);
 };
 
-const horizon = () =>
+const horizon = ([near, middle, far]) =>
 	svg(
 		900,
 		1,
-		'<defs><linearGradient id="h"><stop offset="0" stop-color="#ffaa40"/><stop offset="0.2" stop-color="#f43f5e" stop-opacity="0.65"/><stop offset="0.52" stop-color="#a78bfa" stop-opacity="0.28"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></linearGradient></defs><rect width="900" height="1" fill="url(#h)"/>',
+		`<defs><linearGradient id="h"><stop offset="0" stop-color="${near}"/><stop offset="0.2" stop-color="${middle}" stop-opacity="0.65"/><stop offset="0.52" stop-color="${far}" stop-opacity="0.28"/><stop offset="1" stop-color="${far}" stop-opacity="0"/></linearGradient></defs><rect width="900" height="1" fill="url(#h)"/>`,
 	);
 
 const chevron = (colour, d) =>
@@ -58,7 +58,7 @@ export const shellArt = (t) => ({
 	'glow-menu.svg': glow(t, 1200, 430, 0, 430, 380, 270),
 	'glow-calendar.svg': glow(t, 632, 408, 632, 408, 330, 230),
 	'glow-notification.svg': glow(t, 460, 140, 460, 0, 240, 120),
-	'horizon.svg': horizon(),
+	'horizon.svg': horizon(t.horizon),
 	'arrow-left.svg': chevron(t.muted, LEFT),
 	'arrow-left-hover.svg': chevron(t.goldText, LEFT),
 	'arrow-right.svg': chevron(t.muted, RIGHT),
@@ -295,7 +295,7 @@ ${each(flat, ':insensitive')} { color: ${t.dim}; background-color: transparent; 
 .calendar-work-day, .calendar-nonwork-day { color: ${t.ink}; }
 .calendar-other-month-day { color: ${t.dim}; }
 .calendar-not-today:selected { color: ${t.selectInk}; background-color: ${t.select}; }
-.calendar-today, .calendar-today:hover, .calendar-today:selected { color: ${t.goldInk}; background-color: ${t.gold}; font-weight: bold; box-shadow: 0 0 8px rgba(255, 170, 64, 0.6); }
+.calendar-today, .calendar-today:hover, .calendar-today:selected { color: ${t.goldInk}; background-color: ${t.gold}; font-weight: bold; box-shadow: 0 0 8px ${t.halo}; }
 .calendar-events-no-events-button, .calendar-event-summary, .calendar-event-countdown { color: ${t.muted}; }
 .calendar-events-no-events-button:hover { color: ${t.ink}; }
 .calendar-events-no-events-icon, .calendar-event-time-past { color: ${t.dim}; }
@@ -340,7 +340,7 @@ StScrollBar StButton#vhandle:hover, StScrollBar StButton#hhandle:hover { backgro
 .desklet-with-borders, .desklet-with-borders-and-header, .desklet-header, .photoframe-box { color: ${t.ink}; background-color: ${t.popup}; border-color: ${t.popupEdge}; }
 .desklet:highlight { border-color: ${t.gold}; }
 .desklet-drag-placeholder, .magnifier-zoom-region { border-color: ${t.gold}; }
-.ripple-pointer-location { background-color: ${t.gold}; box-shadow: 0 0 6px 2px rgba(255, 170, 64, 0.6); }
+.ripple-pointer-location { background-color: ${t.gold}; box-shadow: 0 0 6px 2px ${t.halo}; }
 .candidate-popup-boxpointer { -arrow-background-color: ${t.popupBase}; -arrow-border-color: ${t.edge}; }
 .candidate-index { color: ${t.muted}; }
 .candidate-box { color: ${t.ink}; }

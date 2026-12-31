@@ -35,9 +35,10 @@ export const cinnamonFiles = (name) => {
 		'cinnamon/cinnamon.css': shellCss(t),
 		...Object.fromEntries(art),
 		'gtk-3.0/gtk.css': gtk3Css(t),
-		// GTK loads this one for an app that asks for a dark window, so a light desktop gives it Dusk
+		// GTK loads this one for an app that asks for a dark window, so a light desktop gives it the
+		// dark theme of the same palette
 		...(t.mode === 'light' && {
-			'gtk-3.0/gtk-dark.css': gtk3Css(cinnamonVariants['Afterglow-Dusk']),
+			'gtk-3.0/gtk-dark.css': gtk3Css(cinnamonVariants[name.replace('-Light', '')]),
 		}),
 	};
 };

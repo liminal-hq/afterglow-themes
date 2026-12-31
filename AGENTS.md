@@ -19,7 +19,7 @@
 
 ## Project Status
 
-Afterglow is the Liminal HQ colour theme family for the OpenCode terminal UI. It ships three themes (`afterglow`, `afterglow-dark` and `afterglow-light`) for OpenCode, in the V2 theme format, the same three as a VS Code extension, as Midnight Commander skins, as Claude Code custom themes, as Forgejo themes, as Cinnamon desktop and GTK 3 themes (two, `Afterglow-Dusk` and `Afterglow-Dusk-Light`, with an `Afterglow` icon theme), as TextMate `.tmTheme` files for the Codex CLI, bat and delta, and as Firefox and Chrome and Edge browser themes, all generated from one palette. The repository is in **early development**.
+Afterglow is the Liminal HQ colour theme family for the OpenCode terminal UI. It ships three themes (`afterglow`, `afterglow-dark` and `afterglow-light`) for OpenCode, in the V2 theme format, the same three as a VS Code extension, as Midnight Commander skins, as Claude Code custom themes, as Forgejo themes, as Cinnamon desktop and GTK 3 themes (five palettes, each dark and light, such as `Afterglow-Dusk` and `Afterglow-Dusk-Light`, with an `Afterglow` icon theme), as TextMate `.tmTheme` files for the Codex CLI, bat and delta, and as Firefox and Chrome and Edge browser themes, all generated from one palette. The repository is in **early development**.
 
 ## Localization and Spelling
 

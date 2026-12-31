@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Afterglow-Ember
+Comment=Afterglow Ember, a Liminal HQ theme for Cinnamon
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Afterglow-Ember
+MetacityTheme=Afterglow-Ember
+IconTheme=Afterglow
+ButtonLayout=:minimize,maximize,close

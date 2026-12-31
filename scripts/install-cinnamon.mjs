@@ -53,5 +53,5 @@ for (const [kind, name] of themes) {
 }
 
 console.log(
-	'Choose Afterglow-Dusk or Afterglow-Dusk-Light, and an Afterglow icon theme, in System Settings > Themes.',
+	'Choose an Afterglow theme, such as Afterglow-Dusk, and an Afterglow icon theme in System Settings > Themes.',
 );

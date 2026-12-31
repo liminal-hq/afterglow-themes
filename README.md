@@ -75,12 +75,15 @@ Each theme imports one of Forgejo's own themes and recolours its grey ramp and p
 
 ## The Cinnamon themes
 
-| Theme                  | Mode  | What it is                                                                   |
-| ---------------------- | ----- | ---------------------------------------------------------------------------- |
-| `Afterglow-Dusk`       | Dark  | Indigo-black, with a navy-to-rose ramp on the focused window's title bar.    |
-| `Afterglow-Dusk-Light` | Light | Warm paper, with a peach-to-lavender ramp on the focused window's title bar. |
+| Palette              | What it is                                                                    |
+| -------------------- | ----------------------------------------------------------------------------- |
+| `Afterglow-Dusk`     | Indigo-black, with a navy-to-rose title bar and gold accents.                 |
+| `Afterglow-Ember`    | Warm brown-black, with an aubergine-to-coral title bar and pale gold accents. |
+| `Afterglow-Aurora`   | Blue-black, with a teal-to-violet title bar and mint accents.                 |
+| `Afterglow-Graphite` | Near-neutral grey, with a charcoal title bar and gold accents.                |
+| `Afterglow-Indigo`   | Violet-blue black, with an indigo-to-blue title bar and peach accents.        |
 
-Each theme covers the Cinnamon shell, the window borders and GTK 3 apps, with the character of Afterglow's ReactOS desktop. The `Afterglow` icon theme goes with both, with gold folders, or red, purple, blue, cyan, green or grey ones as `Afterglow-Red` and so on. GTK 4 and `libadwaita` apps are not themed yet. See [docs/cinnamon-theme.md](docs/cinnamon-theme.md).
+Each palette also has a light theme, with `-Light` on the end of its name. Each theme covers the Cinnamon shell, the window borders and GTK 3 apps, with the character of Afterglow's ReactOS desktop. The `Afterglow` icon theme goes with all of them, with gold folders, or red, purple, blue, cyan, green or grey ones as `Afterglow-Red` and so on. GTK 4 and `libadwaita` apps are not themed yet. See [docs/cinnamon-theme.md](docs/cinnamon-theme.md).
 
 ## The Firefox, Chrome and Edge themes
 
@@ -209,7 +212,7 @@ mkdir -p ~/.local/share/themes
 unzip afterglow-cinnamon-v*.zip 'Afterglow-*' -d ~/.local/share/themes
 ```
 
-For the icons, unpack `afterglow-icons-vX.Y.Z.zip` the same way into `~/.local/share/icons`. Then choose **Afterglow-Dusk** or **Afterglow-Dusk-Light**, and the **Afterglow** icons (or a folder colour such as **Afterglow-Red**), in System Settings > Themes. `bun run install:cinnamon` does the copying from a checkout.
+For the icons, unpack `afterglow-icons-vX.Y.Z.zip` the same way into `~/.local/share/icons`. Then choose a theme such as **Afterglow-Dusk**, and the **Afterglow** icons (or a folder colour such as **Afterglow-Red**), in System Settings > Themes. `bun run install:cinnamon` does the copying from a checkout.
 
 ### Firefox
 

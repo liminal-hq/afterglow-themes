@@ -8,8 +8,8 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { cinnamonFiles, cinnamonIconFiles, iconThemes } from './build-cinnamon.mjs';
 import { FOLDER_TONES, folderColours, iconFiles, recolourFolder } from './cinnamon-icons.mjs';
-import { cinnamonVariants, RAMPS } from './cinnamon-roles.mjs';
-import { contrast } from './colour.mjs';
+import { cinnamonVariants, RAMPS, retint } from './cinnamon-roles.mjs';
+import { contrast, toRgb } from './colour.mjs';
 import { orderSelectors, specificity } from './cinnamon-shell.mjs';
 import { validateCinnamon, validateIcons } from './validate-cinnamon.mjs';
 
@@ -20,8 +20,12 @@ const errorsFor = (name, file, edit) => {
 	return validateCinnamon(name, { ...files, [file]: edit(files[file]) }).errors.join('\n');
 };
 
-test('both themes pass the validator', () => {
-	assert.deepEqual(names, ['Afterglow-Dusk', 'Afterglow-Dusk-Light']);
+test('there are five palettes, each dark and light, and all pass the validator', () => {
+	const palettes = ['Dusk', 'Ember', 'Aurora', 'Graphite', 'Indigo'];
+	assert.deepEqual(
+		names,
+		palettes.flatMap((palette) => [`Afterglow-${palette}`, `Afterglow-${palette}-Light`]),
+	);
 	for (const name of names) assert.deepEqual(validateCinnamon(name).errors, []);
 });
 
@@ -52,10 +56,20 @@ test('the focused title bar holds every step of the ramp and the unfocused one h
 });
 
 test('a light desktop gives an app that asks for a dark window the dark theme', () => {
-	assert.equal(
-		cinnamonFiles('Afterglow-Dusk-Light')['gtk-3.0/gtk-dark.css'],
-		cinnamonFiles('Afterglow-Dusk')['gtk-3.0/gtk.css'],
-	);
+	for (const name of names.filter((id) => id.endsWith('-Light'))) {
+		assert.equal(
+			cinnamonFiles(name)['gtk-3.0/gtk-dark.css'],
+			cinnamonFiles(name.replace('-Light', ''))['gtk-3.0/gtk.css'],
+			name,
+		);
+	}
+});
+
+test('a retinted colour keeps its lightness and takes the new hue', () => {
+	assert.equal(retint('#808080', 200, 1.5), '#808080');
+	const [r, g, b] = toRgb(retint('#1a1828', 14, 1));
+	assert.ok(r > g && g > b);
+	assert.equal(r + b, 0x28 + 0x18);
 });
 
 test('selector lists are written weakest first', () => {
