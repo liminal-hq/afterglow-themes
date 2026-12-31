@@ -8,7 +8,14 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { inflateSync } from 'node:zlib';
 import { cinnamonFiles, cinnamonIconFiles, iconThemes } from './build-cinnamon.mjs';
-import { FOLDER_TONES, folderColours, iconFiles, recolourFolder } from './cinnamon-icons.mjs';
+import {
+	FOLDERS,
+	FOLDER_TONES,
+	folderColours,
+	iconFiles,
+	iconMap,
+	recolourFolder,
+} from './cinnamon-icons.mjs';
 import { cinnamonVariants, RAMPS, retint } from './cinnamon-roles.mjs';
 import { contrast, toRgb } from './colour.mjs';
 import { orderSelectors, specificity } from './cinnamon-shell.mjs';
@@ -168,6 +175,17 @@ test('the icon checks reject a missing master, an unlisted folder and outside co
 	assert.match(errorsWith({ 'places/scalable/folder.svg': linked }), /from outside/);
 });
 
+test('every icon named after a folder or a file manager follows the folder colour', () => {
+	for (const [context, masters] of Object.entries(iconMap)) {
+		const follows = (FOLDERS[context] ?? '').split(' ');
+		for (const [master, icons] of Object.entries(masters)) {
+			// Home is a house under each of its names
+			if (master === 'home' || !/folder|directory|file-?manager/.test(icons)) continue;
+			assert.ok(follows.includes(master), `${context} ${master}`);
+		}
+	}
+});
+
 test('each folder colour recolours every gold, keeps its badges and reads clearly', () => {
 	assert.equal(iconThemes.length, 1 + Object.keys(folderColours).length);
 	for (const [name, colour] of Object.entries(folderColours)) {
@@ -178,6 +196,10 @@ test('each folder colour recolours every gold, keeps its badges and reads clearl
 			for (const gold of Object.keys(FOLDER_TONES))
 				assert.ok(!svg.includes(gold), `${name} ${file}`);
 		}
+		// The taskbar and System Settings follow the folders, and the file manager keeps its dusk tile
+		const manager = files['apps/scalable/system-file-manager.svg'];
+		assert.ok(manager.includes('#1f2554') && manager.includes(recolourFolder('#ffc980', colour)));
+		assert.ok(files['categories/scalable/cs-workspaces.svg']);
 		// The Public folder's violet badge is not part of the folder
 		assert.ok(files['places/scalable/folder-publicshare.svg'].includes('#a78bfa'));
 		const [front, glyph] = ['#ffc980', '#a56f2b'].map((tone) => recolourFolder(tone, colour));

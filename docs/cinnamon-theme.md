@@ -75,7 +75,7 @@ The folders are gold. To have another colour, choose one of these icon themes in
 | `Afterglow-Green`  | Green, `#2ec66a`                |
 | `Afterglow-Grey`   | Slate grey, `#94a3b8`           |
 
-Each holds only the folders and takes every other icon from `Afterglow`, so install that one too. The shading is the gold folder's: a table in `scripts/cinnamon-icons.mjs` turns each gold tone into a lighter or darker version of the new colour, and leaves badges and paper alone.
+Each holds only the icons that show a folder: the folders themselves, the file manager on the panel and in the menu, and Workspaces in System Settings. It takes every other icon from `Afterglow`, so install that one too. The shading is the gold folder's: a table in `scripts/cinnamon-icons.mjs` turns each gold tone into a lighter or darker version of the new colour, and leaves badges and paper alone.
 
 ### The menu button
 
