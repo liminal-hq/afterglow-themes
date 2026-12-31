@@ -76,10 +76,10 @@ row:selected label, row:selected image, row:selected:backdrop label { color: ${t
 row.activatable:hover, row:hover { background-color: ${t.hover}; }
 .content-view rubberband, rubberband, .rubberband, treeview.view rubberband { background-color: ${t.active}; border: 1px solid ${t.mark}; }
 
-/* Title bars and header bars: the full ramp, on the focused window only. Muffin draws a window
+/* Title bars and header bars: the full ramp on the focused window, and a faint one or a flat tint on the rest. Muffin draws a window
    border as a header bar with the default-decoration class, so both come from these rules. */
 ${bars.join(', ')} { min-height: 46px; padding: 0 8px; color: ${t.titleInk}; background-color: ${t.ramp[3]}; background-image: ${rampGradient(t.ramp)}; border: none; box-shadow: inset 0 1px ${t.titleEdge}; }
-${bars.map((b) => `${b}:backdrop`).join(', ')} { color: ${t.idleInk}; background-color: ${t.idle}; background-image: none; box-shadow: none; }
+${bars.map((b) => `${b}:backdrop`).join(', ')} { color: ${t.idleInk}; background-color: ${t.idle}; background-image: ${t.idleRamp ? rampGradient(t.idleRamp) : 'none'}; box-shadow: none; }
 headerbar.default-decoration, .default-decoration.titlebar:not(headerbar) { min-height: 32px; padding: 0 8px; }
 headerbar.titlebar headerbar:not(.titlebar) { background: none; box-shadow: none; }
 ${inBars('.title')} { font-weight: 600; }

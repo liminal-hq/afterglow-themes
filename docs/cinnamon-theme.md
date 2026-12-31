@@ -27,7 +27,7 @@ Both stylesheets start with an `@import` of the stock one (Cinnamon's `/usr/shar
 - **Gold is "on" or "go".** The active window on the panel, a switch, a tick, the default button, today in the calendar.
 - **Violet is "selected".** A row, a menu item, highlighted text.
 - **Rose is "careful".** A destructive button, the close button and the power button under the pointer.
-- **The ramp marks the focused window.** It appears on title bars and header bars and nowhere else, and an unfocused window has none.
+- **The ramp marks the focused window.** It appears on title bars and header bars and nowhere else. An unfocused window keeps only a hint of it: a faint copy of the ramp in the dark theme, and a flat lavender tint in the light one.
 
 Pop-ups are nearly opaque, so they stay readable without background blur. The light theme draws thin gold shapes (sliders, progress bars, focus rings) in the deep orange `#b45309`, because plain gold is too faint on paper.
 
@@ -82,7 +82,7 @@ Unpack `afterglow-icons-vX.Y.Z.zip` into `~/.local/share/icons` in the same way;
 
 ## Checking changes
 
-`bun run validate:themes` checks that both imports are there, that every class name is one Cinnamon has, that each picture exists and is used, that selector lists are in order, and 64 contrast pairs per theme. The class names are in `scripts/cinnamon-theme-names.json`, read from Cinnamon 6.8.7; refresh the list when Cinnamon changes.
+`bun run validate:themes` checks that both imports are there, that every class name is one Cinnamon has, that each picture exists and is used, that selector lists are in order, and at least 64 contrast pairs per theme. The class names are in `scripts/cinnamon-theme-names.json`, read from Cinnamon 6.8.7; refresh the list when Cinnamon changes.
 
 The validator cannot see how a theme looks. Check changes by eye in a nested session, never in your own: run `cinnamon` under `dbus-run-session` inside a `Xephyr` window, with a scratch `HOME`, `XDG_CONFIG_HOME`, `XDG_DATA_HOME`, `XDG_CACHE_HOME` and `XDG_RUNTIME_DIR`. Start `csd-xsettings` in it too, or GTK apps ignore the theme setting.
 

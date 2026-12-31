@@ -51,10 +51,10 @@ row:selected label, row:selected image, row:selected:backdrop label { color: #ff
 row.activatable:hover, row:hover { background-color: rgba(255, 255, 255, 0.07); }
 .content-view rubberband, rubberband, .rubberband, treeview.view rubberband { background-color: rgba(255, 170, 64, 0.14); border: 1px solid #ffaa40; }
 
-/* Title bars and header bars: the full ramp, on the focused window only. Muffin draws a window
+/* Title bars and header bars: the full ramp on the focused window, and a faint one or a flat tint on the rest. Muffin draws a window
    border as a header bar with the default-decoration class, so both come from these rules. */
 headerbar, .titlebar:not(headerbar) { min-height: 46px; padding: 0 8px; color: #ffffff; background-color: #42396c; background-image: linear-gradient(to right, #1f2554 0.0%, #2a3164 16.7%, #35366a 33.3%, #42396c 50.0%, #523d6c 66.7%, #643f68 83.3%, #7a4562 100.0%); border: none; box-shadow: inset 0 1px rgba(255, 255, 255, 0.16); }
-headerbar:backdrop, .titlebar:not(headerbar):backdrop { color: #a3a1b6; background-color: #1a1828; background-image: none; box-shadow: none; }
+headerbar:backdrop, .titlebar:not(headerbar):backdrop { color: #a3a1b6; background-color: #1a1828; background-image: linear-gradient(to right, #1c1d3a 0.0%, #202240 16.7%, #252442 33.3%, #2a2543 50.0%, #302743 66.7%, #382842 83.3%, #402a3f 100.0%); box-shadow: none; }
 headerbar.default-decoration, .default-decoration.titlebar:not(headerbar) { min-height: 32px; padding: 0 8px; }
 headerbar.titlebar headerbar:not(.titlebar) { background: none; box-shadow: none; }
 headerbar .title, .titlebar:not(headerbar) .title { font-weight: 600; }

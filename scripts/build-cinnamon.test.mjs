@@ -37,14 +37,17 @@ test('the title bar ramps are the ones the ReactOS visual style draws', () => {
 	}
 });
 
-test('the focused title bar holds every step of the ramp and the unfocused one holds none', () => {
+test('the focused title bar holds every step of the ramp and the unfocused one holds none of them', () => {
 	for (const name of names) {
 		const css = cinnamonFiles(name)['gtk-3.0/gtk.css'];
 		const rule = (selector) => css.split('\n').find((line) => line.startsWith(selector));
 		for (const step of cinnamonVariants[name].ramp) {
+			assert.ok(!rule('headerbar:backdrop').includes(step), `${name} ${step} unfocused`);
 			assert.ok(rule('headerbar, .titlebar').includes(step), `${name} ${step}`);
 		}
-		assert.match(rule('headerbar:backdrop'), /background-image: none/);
+		for (const step of cinnamonVariants[name].idleRamp ?? []) {
+			assert.ok(rule('headerbar:backdrop').includes(step), `${name} ${step} faint`);
+		}
 	}
 });
 

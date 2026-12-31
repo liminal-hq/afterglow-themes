@@ -3,6 +3,7 @@
 // (c) Copyright 2026 Liminal HQ, Scott Morris
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
+import { mix } from './colour.mjs';
 import { brand, deep, neutrals } from './palette.mjs';
 
 // The seven-step Dusk ramps of the ReactOS visual style (`desktop/style/agdraw.py`), which a test
@@ -32,6 +33,8 @@ export const cinnamonVariants = {
 		titleButtonHover: alpha('#ffffff', 26),
 		titleField: 'rgba(9, 10, 30, 0.34)',
 		idle: indigo[800],
+		// The unfocused title bar keeps a faint ramp, so losing focus dims the bar and does not switch it off
+		idleRamp: RAMPS.dusk.map((step) => mix(indigo[800], step, 0.4)),
 		idleInk: '#a3a1b6',
 		ink: '#e8e6ef',
 		muted: '#b4b2c4',
@@ -86,6 +89,8 @@ export const cinnamonVariants = {
 		titleButtonHover: 'rgba(31, 37, 84, 0.2)',
 		titleField: alpha('#ffffff', 55),
 		idle: '#ece7ef',
+		// The flat colour already carries the ramp's lavender
+		idleRamp: null,
 		idleInk: '#625f6d',
 		ink: paper[200],
 		muted: '#55525f',

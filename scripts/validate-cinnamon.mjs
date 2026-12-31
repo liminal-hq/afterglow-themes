@@ -54,7 +54,9 @@ export const contrastPairs = (t) => {
 	text('gold ink', t.goldInk, { gold: t.gold, 'gold hover': t.goldHover });
 	text('white', '#ffffff', { danger: t.danger, 'danger hover': t.dangerHover });
 	text('tooltip text', t.tooltipInk, { tooltip: t.tooltip });
-	text('idle title', t.idleInk, { 'idle title bar': t.idle });
+	for (const step of [t.idle, ...(t.idleRamp ?? [])]) {
+		text('idle title', t.idleInk, { [`idle title bar ${step}`]: step });
+	}
 	for (const step of t.ramp) {
 		text('title', t.titleInk, {
 			[`ramp ${step}`]: step,
