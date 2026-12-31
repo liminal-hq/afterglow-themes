@@ -86,7 +86,9 @@ export const iconMap = {
 			'application-xml text-xml application-json application-javascript application-x-javascript text-css text-x-source text-x-csrc text-x-c++src text-x-chdr text-x-python text-x-python3 text-x-java text-x-java-source text-x-go application-x-php application-x-ruby',
 		batch: 'text-x-script application-x-shellscript shellscript',
 		inifile: 'text-x-makefile text-x-cmake text-x-meson application-toml application-x-yaml',
-		library: 'application-x-object application-x-sharedlib',
+		// Windows programs and libraries share one type, and a folder of them is mostly libraries
+		library:
+			'application-x-object application-x-sharedlib application-vnd.microsoft.portable-executable',
 		program: 'application-x-executable exec binary application-x-desktop',
 		font: 'font-x-generic font-ttf font-otf application-x-font-ttf application-x-font-otf',
 		certificate: 'application-certificate application-pgp-signature application-x-pem-key',
