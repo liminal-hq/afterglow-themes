@@ -14,8 +14,10 @@ const INHERITS = 'Mint-Y,Adwaita,gnome,hicolor';
 // Context, then master in `desktop/icons/svg/`, then every icon name it answers to
 export const iconMap = {
 	places: {
-		folder: 'folder inode-directory gtk-directory stock_folder folder-drag-accept',
-		folderopen: 'folder-open',
+		folder:
+			'folder inode-directory gtk-directory stock_folder folder-drag-accept org.xfce.panel.directorymenu',
+		folderopen: 'folder-open folder-visiting',
+		newfolder: 'folder-new',
 		mydocs: 'folder-documents',
 		mymusic: 'folder-music library-music',
 		mypictures: 'folder-pictures',
@@ -28,7 +30,7 @@ export const iconMap = {
 		explorer: 'folder-saved-search',
 		favorites: 'user-bookmarks xapp-user-favorites',
 		home: 'user-home folder-home folder_home gnome-fs-home',
-		desktop: 'user-desktop desktop gnome-fs-desktop',
+		desktop: 'user-desktop desktop gnome-fs-desktop org.xfce.xfdesktop org.xfce.panel.showdesktop',
 		recycle: 'user-trash',
 		recyclefull: 'user-trash-full',
 		server: 'network-server',
@@ -150,7 +152,9 @@ export const iconMap = {
 		cmd: 'utilities-terminal org.gnome.Terminal gnome-terminal terminal',
 		wordpad: 'accessories-text-editor xed',
 		charmap: 'accessories-character-map',
-		folderopts: 'system-file-manager nemo file-manager',
+		// Mint-Y draws every file manager as its own folder, which would clash with these
+		folderopts:
+			'system-file-manager nemo file-manager nautilus thunar org.xfce.thunar org.xfce.filemanager xfce-filemanager redhat-filemanager kfm',
 		taskmgr: 'utilities-system-monitor org.gnome.SystemMonitor gnome-system-monitor',
 		eventvwr: 'utilities-log-viewer org.gnome.Logs',
 		snapshot: 'applets-screenshooter org.gnome.Screenshot gnome-screenshot',
@@ -201,6 +205,9 @@ const drawSmall = (rows) =>
 
 const FIXED = (context) => `Context=${context}\nSize=16\nType=Fixed`;
 const SCALABLE = (context) => `Context=${context}\nSize=48\nMinSize=16\nMaxSize=512\nType=Scalable`;
+const contextLabel = (context) =>
+	({ mimetypes: 'MimeTypes', apps: 'Applications' })[context] ??
+	context[0].toUpperCase() + context.slice(1);
 const indexFile = (name, comment, inherits, directories) => `[Icon Theme]
 Name=${name}
 Comment=${comment}
@@ -228,8 +235,7 @@ export const iconFiles = (read) => {
 				if (small) files[`${context}/16/${name}.svg`] = small;
 			}
 		}
-		const Context = { mimetypes: 'MimeTypes', apps: 'Applications' }[context];
-		const label = Context ?? context[0].toUpperCase() + context.slice(1);
+		const label = contextLabel(context);
 		if (Object.keys(files).some((f) => f.startsWith(`${context}/16/`))) {
 			directories.push([`${context}/16`, FIXED(label)]);
 		}
@@ -253,10 +259,13 @@ export const folderColours = {
 	'Afterglow-Green': brand.green,
 	'Afterglow-Grey': brand.gray,
 };
-const FOLDERS =
-	'folder folderopen mydocs mymusic mypictures myvideos folder-download folder-templates sharedfolder recent network explorer favorites desktop'.split(
-		' ',
-	);
+// Every master that shows a folder, by context: the folders themselves, the file manager and Workspaces
+export const FOLDERS = {
+	places:
+		'folder folderopen newfolder mydocs mymusic mypictures myvideos folder-download folder-templates sharedfolder recent network explorer favorites desktop',
+	apps: 'folderopts',
+	categories: 'fo-newwindow',
+};
 
 // Every gold a folder is drawn with, as how far the new colour goes towards white (above zero) or
 // black (below). The order from light to dark is the gold folder's own, so its shading carries over.
@@ -264,6 +273,7 @@ export const FOLDER_TONES = {
 	'#ffe7c4': 0.58,
 	'#ffd096': 0.42,
 	'#ffd8a1': 0.32,
+	'#ffd79e': 0.31,
 	'#ffd08e': 0.26,
 	'#ffc980': 0.2,
 	'#ffb55a': -0.08,
@@ -274,6 +284,7 @@ export const FOLDER_TONES = {
 	'#b1864d': -0.45,
 	'#b1762e': -0.48,
 	'#a56f2b': -0.58,
+	'#8c5e26': -0.64,
 	'#7d5422': -0.68,
 };
 
@@ -287,11 +298,18 @@ export const recolourFolder = (svg, colour) =>
 export const folderFiles = (name, read) => {
 	const all = iconFiles(read);
 	const files = {};
-	for (const master of FOLDERS) {
-		for (const icon of iconMap.places[master].split(' ')) {
-			for (const folder of ['places/16', 'places/scalable']) {
-				const svg = all[`${folder}/${icon}.svg`];
-				if (svg) files[`${folder}/${icon}.svg`] = recolourFolder(svg, folderColours[name]);
+	const directories = [];
+	for (const [context, masters] of Object.entries(FOLDERS)) {
+		const icons = masters.split(' ').flatMap((master) => iconMap[context][master].split(' '));
+		for (const [folder, section] of [
+			[`${context}/16`, FIXED],
+			[`${context}/scalable`, SCALABLE],
+		]) {
+			const drawn = icons.filter((icon) => all[`${folder}/${icon}.svg`]);
+			if (drawn.length) directories.push([folder, section(contextLabel(context))]);
+			for (const icon of drawn) {
+				const path = `${folder}/${icon}.svg`;
+				files[path] = recolourFolder(all[path], folderColours[name]);
 			}
 		}
 	}
@@ -299,10 +317,7 @@ export const folderFiles = (name, read) => {
 		name,
 		`Afterglow icons by Liminal HQ, with ${name.split('-')[1].toLowerCase()} folders`,
 		`${ICON_THEME},${INHERITS}`,
-		[
-			['places/16', FIXED('Places')],
-			['places/scalable', SCALABLE('Places')],
-		],
+		directories,
 	);
 	return files;
 };
