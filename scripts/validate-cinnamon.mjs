@@ -8,7 +8,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cinnamonFiles, cinnamonIconFiles, iconThemes } from './build-cinnamon.mjs';
 import { cinnamonVariants } from './cinnamon-roles.mjs';
-import { BASE_SHEET, orderSelectors } from './cinnamon-shell.mjs';
+import { BASE_SHEET, orderSelectors, panelHighlight } from './cinnamon-shell.mjs';
 import { contrast, over } from './colour.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -45,6 +45,7 @@ export const contrastPairs = (t) => {
 	text('ink', t.ink, { ...surfaces, control: t.control, entry: t.entry, glow: lit });
 	text('ink', t.ink, { panel: t.panelBase, 'control hover': t.controlHover });
 	text('ink', t.ink, { 'active task': flat(t.activeHover, t.panelBase) });
+	text('ink', t.ink, { 'highlighted panel': panelHighlight(t) });
 	text('muted', t.muted, { ...surfaces, entry: t.entry });
 	text('dim', t.dim, surfaces);
 	text('gold text', t.goldText, { ...surfaces, 'popup hover': flat(t.hover, t.popupBase) });
