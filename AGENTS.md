@@ -85,7 +85,7 @@ Under `## Summary`, use flat bullets with **bold** lead-ins. Under `## Test plan
 
 - Add at least one primary category label: `enhancement`, `bug`, `documentation`, `testing`, `ci`, `build` or `chore`.
 - Add shared operational labels where they help: `infrastructure`, `internal`, `release`, `blocked` or `skip-changelog`.
-- Add scope labels where helpful: `afterglow`, `dark` or `light` for a specific theme, `vscode` for the VS Code extension, `midnight-commander` for the mc skins, `claude-code` for the Claude Code themes, `forgejo` for the Forgejo themes, `codex` for the TextMate themes used by Codex, bat and delta, `firefox` for the Firefox themes, `chromium` for the Chrome and Edge themes, `reactos` for the ReactOS desktop assets, `palette`, `accessibility`, `transparency`, `opencode`, `tooling`, `developer-experience` or `security`.
+- Add scope labels where helpful: `afterglow`, `dark` or `light` for a specific theme, `vscode` for the VS Code extension, `midnight-commander` for the mc skins, `claude-code` for the Claude Code themes, `forgejo` for the Forgejo themes, `cinnamon` for the Cinnamon, GTK and icon themes, `codex` for the TextMate themes used by Codex, bat and delta, `firefox` for the Firefox themes, `chromium` for the Chrome and Edge themes, `reactos` for the ReactOS desktop assets, `palette`, `accessibility`, `transparency`, `opencode`, `tooling`, `developer-experience` or `security`.
 - Prefer the broader Liminal HQ label style over Conventional Commit terms. Use `enhancement` and `bug`, not `feat` or `fix`.
 - Use `skip-changelog` only when a change should be excluded from generated release notes (the categories are defined in `.github/release.yml`).
 
