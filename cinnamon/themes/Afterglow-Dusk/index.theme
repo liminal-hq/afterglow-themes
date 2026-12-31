@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Afterglow-Dusk
+Comment=Afterglow Dusk, a Liminal HQ theme for Cinnamon
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Afterglow-Dusk
+MetacityTheme=Afterglow-Dusk
+IconTheme=Afterglow
+ButtonLayout=:minimize,maximize,close
