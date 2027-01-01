@@ -1,15 +1,13 @@
-// Add the Afterglow themes to LibreOffice as an extension, without choosing one
+// Add the Afterglow themes and icons to LibreOffice as an extension, without choosing one
 //
 // (c) Copyright 2026 Liminal HQ, Scott Morris
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
-import { execFileSync, spawnSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-const source = fileURLToPath(new URL('../libreoffice/extension', import.meta.url));
+import { packExtension } from './libreoffice-icons.mjs';
 
 // `--profile <dir>` uses another LibreOffice profile, such as a scratch one for a test
 const at = process.argv.indexOf('--profile');
@@ -26,7 +24,7 @@ if (spawnSync('which', ['unopkg'], { stdio: 'ignore' }).status !== 0) {
 const scratch = mkdtempSync(join(tmpdir(), 'afterglow-libreoffice-'));
 try {
 	const oxt = join(scratch, 'afterglow-libreoffice.oxt');
-	execFileSync('zip', ['-q', '-r', oxt, '.'], { cwd: source });
+	packExtension(oxt);
 	// `-f` replaces an older copy of this extension and touches no other
 	const added = spawnSync('unopkg', ['add', '-f', ...profile, oxt], { stdio: 'inherit' });
 	if (added.status !== 0) {
@@ -34,7 +32,7 @@ try {
 		process.exitCode = 1;
 	} else {
 		console.log(
-			'Added the Afterglow themes. Choose one in Tools > Options > LibreOffice > Appearance.',
+			'Added the Afterglow themes and icons. Choose them in Tools > Options > LibreOffice > Appearance, with the dark icons for a dark theme.',
 		);
 	}
 } finally {
