@@ -1,4 +1,4 @@
-// Copy the Afterglow Cinnamon themes, icons, pointers, editor schemes and applet into the user's folders, without switching to them
+// Copy the Afterglow Cinnamon themes, icons, pointers, sounds, editor schemes and applet into the user's folders, without switching to them
 //
 // (c) Copyright 2026 Liminal HQ, Scott Morris
 // SPDX-License-Identifier: Apache-2.0 OR MIT
@@ -55,6 +55,12 @@ const folders = [
 		'index.theme',
 		'Liminal HQ',
 	]),
+	[
+		join(root, 'cinnamon', 'sounds', 'Afterglow'),
+		join(data, 'sounds', 'Afterglow'),
+		'index.theme',
+		'afterglow-themes',
+	],
 	...applets.map((name) => [
 		join(root, 'cinnamon', 'applets', name),
 		join(data, 'cinnamon', 'applets', name),
@@ -124,4 +130,7 @@ for (const name of shared ? [] : names) {
 
 console.log(
 	'Choose an Afterglow theme, such as Afterglow-Dusk, an Afterglow icon theme and the Afterglow-Pointers in System Settings > Themes. The text editor has its own setting: Preferences > Theme. To change from light to dark with the sun, add Afterglow Day and Night in System Settings > Applets.',
+);
+console.log(
+	`For the sounds, run ${join(data, 'sounds', 'Afterglow', 'use-sounds.sh')}, and with --undo to go back.`,
 );

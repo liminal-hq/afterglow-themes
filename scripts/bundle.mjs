@@ -139,6 +139,17 @@ execFileSync('zip', ['-q', '-r', iconZip, ...readdirSync(join(root, 'cinnamon', 
 });
 execFileSync('zip', ['-q', '-j', iconZip, join(root, 'LICENSE-APACHE'), join(root, 'LICENSE-MIT')]);
 
+// The sound theme goes into a sounds folder
+const soundZip = join(out, `afterglow-linux-sounds-v${version}.zip`);
+execFileSync('zip', ['-q', '-r', soundZip, 'Afterglow'], { cwd: join(root, 'cinnamon', 'sounds') });
+execFileSync('zip', [
+	'-q',
+	'-j',
+	soundZip,
+	join(root, 'LICENSE-APACHE'),
+	join(root, 'LICENSE-MIT'),
+]);
+
 // The day and night applet goes into Cinnamon's applets folder
 const appletZip = join(out, `afterglow-day-night-applet-v${version}.zip`);
 execFileSync('zip', ['-q', '-r', appletZip, ...readdirSync(join(root, 'cinnamon', 'applets'))], {
