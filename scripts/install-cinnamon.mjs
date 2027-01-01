@@ -1,10 +1,18 @@
-// Copy the Afterglow Cinnamon themes, icons, pointers and editor schemes into the user's folders, without switching to them
+// Copy the Afterglow Cinnamon themes, icons, pointers, editor schemes and applet into the user's folders, without switching to them
 //
 // (c) Copyright 2026 Liminal HQ, Scott Morris
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
 import { execFileSync, spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import {
+	cpSync,
+	existsSync,
+	mkdirSync,
+	mkdtempSync,
+	readFileSync,
+	readdirSync,
+	rmSync,
+} from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,6 +37,7 @@ const pointersFolder = shared ? join(data, 'icons') : join(homedir(), '.icons');
 const scratch = mkdtempSync(join(tmpdir(), 'afterglow-pointers-'));
 process.on('exit', () => rmSync(scratch, { recursive: true, force: true }));
 const pointerThemes = ['Afterglow-Pointers', 'Afterglow-Pointers-Outline'];
+const applets = readdirSync(join(root, 'cinnamon', 'applets'));
 const canDraw = spawnSync('python3', ['-c', 'import PIL, numpy'], { stdio: 'ignore' }).status === 0;
 
 // [source, target, a file in it, text that shows the folder was written by Afterglow]
@@ -45,6 +54,12 @@ const folders = [
 		join(data, 'icons', name),
 		'index.theme',
 		'Liminal HQ',
+	]),
+	...applets.map((name) => [
+		join(root, 'cinnamon', 'applets', name),
+		join(data, 'cinnamon', 'applets', name),
+		'metadata.json',
+		'afterglow-themes',
 	]),
 	...(canDraw ? pointerThemes : []).map((name) => [
 		join(scratch, name),
@@ -102,5 +117,5 @@ for (const name of shared ? [] : names) {
 }
 
 console.log(
-	'Choose an Afterglow theme, such as Afterglow-Dusk, an Afterglow icon theme and the Afterglow-Pointers in System Settings > Themes. The text editor has its own setting: Preferences > Theme.',
+	'Choose an Afterglow theme, such as Afterglow-Dusk, an Afterglow icon theme and the Afterglow-Pointers in System Settings > Themes. The text editor has its own setting: Preferences > Theme. To change from light to dark with the sun, add Afterglow Day and Night in System Settings > Applets.',
 );

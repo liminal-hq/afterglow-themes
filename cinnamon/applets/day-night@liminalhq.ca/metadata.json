@@ -1,0 +1,9 @@
+{
+	"uuid": "day-night@liminalhq.ca",
+	"name": "Afterglow Day and Night",
+	"description": "Changes the Afterglow theme from light to dark after sunset, and back at sunrise",
+	"icon": "weather-clear-night",
+	"max-instances": "1",
+	"url": "https://github.com/liminal-hq/afterglow-themes",
+	"version": "1.0"
+}
