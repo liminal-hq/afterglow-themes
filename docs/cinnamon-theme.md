@@ -124,7 +124,7 @@ _By day, by night, and the applet's settings._
 - **A theme chosen by hand** in System Settings also stays until the next change.
 - **The place** is the one that Cinnamon's Night Light last found, or else the city of the time zone, or one set by hand. The applet works out the sun itself and never uses the network. Without a place it uses the fixed times. Where the sun does not rise or set that day, the theme stays dark or light all day.
 
-The icon is `icon.svg`. System Settings > Applets reads only `icon.png`, a 96 px render of it, so render that again after a change to the drawing.
+The icon is `icon.svg`. System Settings > Applets reads only `icon.png`, a 96 px render of it, so render that again after a change to the drawing. An alternative, one disc that is half sun and half moon, is kept in `assets/day-night-disc.svg` and is not used.
 
 `sun.js` works out the times and `applet.js` does the rest. It looks at the clock once a minute, which also covers a computer that was asleep, a new time zone and a changed clock.
 
