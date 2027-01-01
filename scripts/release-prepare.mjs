@@ -62,6 +62,7 @@ Every file is on this page, and \`SHA256SUMS\` covers all of them.
 | \`afterglow-cinnamon-${v}.zip\` | Cinnamon desktop, GTK 3 and \`libadwaita\` apps, and the text editor | unzip into \`~/.themes\`, then System Settings > Themes |
 | \`afterglow-icons-${v}.zip\` | Icons for Cinnamon and other Linux desktops | unzip into \`~/.local/share/icons\`, then System Settings > Themes |
 | \`afterglow-linux-pointers-${v}.zip\` | Mouse pointers for Linux desktops | unzip into \`~/.icons\`, then System Settings > Themes |
+| \`afterglow-libreoffice-${v}.oxt\` | LibreOffice 26.2 or later | Tools > Extensions > Add, then Tools > Options > LibreOffice > Appearance |
 | \`<theme>-firefox-${v}.xpi\` | Firefox | load temporarily from \`about:debugging\`; the themes are unsigned |
 | \`afterglow-chromium-themes-${v}.zip\` | Chrome and Edge | unzip, then **Load unpacked** on \`chrome://extensions\` |
 | \`afterglow-wallpapers-${v}.zip\` | Desktop backgrounds | unzip and set an SVG as the wallpaper |
@@ -99,6 +100,10 @@ Keep a sub-section for each target that changed and delete the rest.
 - …
 
 ### Cinnamon desktop
+
+- …
+
+### LibreOffice
 
 - …
 
