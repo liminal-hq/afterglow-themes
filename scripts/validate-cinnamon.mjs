@@ -6,7 +6,9 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { cinnamonFiles, cinnamonIconFiles, iconThemes } from './build-cinnamon.mjs';
+import { cinnamonFiles, cinnamonIconFiles, editorFiles, iconThemes } from './build-cinnamon.mjs';
+import { adwaitaColours } from './cinnamon-adwaita.mjs';
+import { editorSchemes, editorStyles } from './cinnamon-editor.mjs';
 import { cinnamonVariants } from './cinnamon-roles.mjs';
 import { BASE_SHEET, orderSelectors, panelHighlight } from './cinnamon-shell.mjs';
 import { contrast, over } from './colour.mjs';
@@ -65,6 +67,15 @@ export const contrastPairs = (t) => {
 			[`field on ramp ${step}`]: flat(t.titleField, step),
 		});
 	}
+	// libadwaita pairs a `fg` with each `bg`, and writes some words in the plain colour
+	const adwaita = adwaitaColours(t);
+	for (const [name, ground] of Object.entries(adwaita)) {
+		const ink = adwaita[name.replace(/-bg$/, '-fg')];
+		if (name.endsWith('-bg')) text(`libadwaita ${name.slice(0, -3)}`, ink, { itself: ground });
+	}
+	for (const name of ['accent', 'destructive', 'success', 'warning', 'error']) {
+		text(`libadwaita ${name} text`, adwaita[name], { window: t.raised, view: t.window });
+	}
 	// Thin shapes and control outlines need 3:1
 	text('mark', t.mark, surfaces, 3);
 	return pairs;
@@ -92,6 +103,10 @@ export const validateCinnamon = (name, files = cinnamonFiles(name)) => {
 		// GTK puts these classes on whole buttons too, such as the tabs of a stack switcher
 		if (/^[^@/\n{}]*\.(check|radio)\b[^{}\n]* \{/m.test(files[file]))
 			fail(`${file} styles the check or radio class, which would hide the text of some buttons`);
+	}
+	for (const file of sheets.filter((f) => f.startsWith('libadwaita-'))) {
+		if (!files[file].includes('@import url("resource:///org/gnome/Adwaita/styles/gtk.css");'))
+			fail(`${file} does not import libadwaita’s own stylesheet`);
 	}
 	if (orderSelectors(shell) !== shell) fail('cinnamon.css has a selector list out of order');
 
@@ -151,6 +166,29 @@ export const validateIcons = (name, files = cinnamonIconFiles(name)) => {
 	return { errors, icons: icons.length };
 };
 
+// The editor schemes: every colour is opaque hex, and code reads clearly on the page and the current line
+export const validateEditor = (id, styles = editorStyles(id)) => {
+	const errors = [];
+	const named = Object.fromEntries(styles);
+	if (Object.keys(named).length !== styles.length) errors.push(`${id}: a style is set twice`);
+	const quiet = ['line-numbers', 'draw-spaces', 'right-margin', 'cursor'];
+	for (const [name, style] of styles) {
+		for (const key of ['foreground', 'background']) {
+			if (style[key] !== undefined && !/^#[\da-f]{6}$/i.test(style[key]))
+				errors.push(`${id}: ${name} has a malformed ${key} ${style[key]}`);
+		}
+		if (!style.foreground || quiet.includes(name)) continue;
+		const grounds = style.background
+			? [style.background]
+			: [named.text.background, named['current-line'].background];
+		for (const ground of grounds) {
+			const ratio = contrast(style.foreground, ground);
+			if (!(ratio >= 4.5)) errors.push(`${id}: ${name} is ${ratio.toFixed(2)}:1 on ${ground}`);
+		}
+	}
+	return { errors, styles: styles.length };
+};
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
 	let failed = false;
 	const report = (folder, files, errors, summary) => {
@@ -175,5 +213,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 		const { errors, icons } = validateIcons(name);
 		report(`cinnamon/icons/${name}`, cinnamonIconFiles(name), errors, `${icons} icon files`);
 	}
+	const editors = Object.keys(editorSchemes).map((id) => validateEditor(id));
+	report(
+		'cinnamon/editor',
+		editorFiles(),
+		editors.flatMap(({ errors }) => errors),
+		`${editors.map(({ styles }) => styles).join(' and ')} styles`,
+	);
 	if (failed) process.exit(1);
 }

@@ -83,7 +83,7 @@ Each theme imports one of Forgejo's own themes and recolours its grey ramp and p
 | `Afterglow-Graphite` | Near-neutral grey, with a charcoal title bar and gold accents.                |
 | `Afterglow-Indigo`   | Violet-blue black, with an indigo-to-blue title bar and peach accents.        |
 
-Each palette also has a light theme, with `-Light` on the end of its name. Each theme covers the Cinnamon shell, the window borders and GTK 3 apps, with the character of Afterglow's ReactOS desktop. The `Afterglow` icon theme goes with all of them, with gold folders, or red, purple, blue, cyan, green or grey ones as `Afterglow-Red` and so on. GTK 4 and `libadwaita` apps are not themed yet. See [docs/cinnamon-theme.md](docs/cinnamon-theme.md).
+Each palette also has a light theme, with `-Light` on the end of its name. Each theme covers the Cinnamon shell, the window borders, GTK 3 apps, and the `libadwaita` apps on Linux Mint (such as Calculator and Ghostty), with the character of Afterglow's ReactOS desktop. The `Afterglow` icon theme goes with all of them, with gold folders, or red, purple, blue, cyan, green or grey ones as `Afterglow-Red` and so on. There are two colour schemes for the text editor as well. See [docs/cinnamon-theme.md](docs/cinnamon-theme.md).
 
 ## The Firefox, Chrome and Edge themes
 
@@ -212,7 +212,7 @@ mkdir -p ~/.local/share/themes
 unzip afterglow-cinnamon-v*.zip 'Afterglow-*' -d ~/.local/share/themes
 ```
 
-For the icons, unpack `afterglow-icons-vX.Y.Z.zip` the same way into `~/.local/share/icons`. Then choose a theme such as **Afterglow-Dusk**, and the **Afterglow** icons (or a folder colour such as **Afterglow-Red**), in System Settings > Themes. `bun run install:cinnamon` does the copying from a checkout.
+For the icons, unpack `afterglow-icons-vX.Y.Z.zip` the same way into `~/.local/share/icons`. Then choose a theme such as **Afterglow-Dusk**, and the **Afterglow** icons (or a folder colour such as **Afterglow-Red**), in System Settings > Themes. For the text editor, copy the two files in the zip's `editor` folder into `~/.local/share/gtksourceview-4/styles` and choose one in the editor's Preferences > Theme. `bun run install:cinnamon` does all the copying from a checkout.
 
 ### Firefox
 
@@ -286,7 +286,7 @@ The themes are generated, so edit the palette and rebuild rather than editing th
 
 ```sh
 bun install
-bun run build            # regenerate themes/, vscode/themes/, mc/skins/, claude/themes/, tmtheme/, forgejo/themes/, cinnamon/themes/, cinnamon/icons/, firefox/themes/ and chromium/themes/
+bun run build            # regenerate themes/, vscode/themes/, mc/skins/, claude/themes/, tmtheme/, forgejo/themes/, cinnamon/themes/, cinnamon/icons/, cinnamon/editor/, firefox/themes/ and chromium/themes/
 bun run validate:themes  # check the schema rules and 4.5:1 text contrast
 bun run validate         # the full local gate that mirrors CI
 bun run bundle           # build the release assets (including the .vsix and the desktop zips) into dist/release; needs llvm-rc, lld-link, rsvg-convert and Pillow, or AFTERGLOW_SKIP_REACTOS=1
@@ -298,7 +298,7 @@ bun run bundle           # build the release assets (including the .vsix and the
 - `scripts/build-mc.mjs` builds the Midnight Commander skins (truecolour and 256-colour) from the same palette, and `scripts/validate-mc.mjs` checks every section and key against `scripts/mc-skin-keys.json`, the colour syntax and about 80 contrast pairs per skin.
 - `scripts/build-claude.mjs` builds the Claude Code themes (all 72 tokens, listed in `scripts/claude-theme-tokens.json`) and `scripts/validate-claude.mjs` checks the file schema, the tokens, the colour syntax and about 80 contrast pairs per theme.
 - `scripts/build-forgejo.mjs` builds the Forgejo themes (a grey ramp, a primary colour ramp and an `@import` of Forgejo's own theme each) and `scripts/validate-forgejo.mjs` checks every variable against `scripts/forgejo-theme-variables.json`, the imports and about 60 contrast pairs per theme.
-- `scripts/build-cinnamon.mjs` builds the Cinnamon themes (the shell stylesheet and its art, and the GTK 3 stylesheet that also draws the window borders) from `scripts/cinnamon-roles.mjs`, and `scripts/validate-cinnamon.mjs` checks the class names against `scripts/cinnamon-theme-names.json`, the imports, the art and at least 64 contrast pairs per theme. `scripts/cinnamon-icons.mjs` maps the ReactOS icon masters onto Linux icon names for the `Afterglow` icon theme.
+- `scripts/build-cinnamon.mjs` builds the Cinnamon themes (the shell stylesheet and its art, and the GTK 3 stylesheet that also draws the window borders) from `scripts/cinnamon-roles.mjs`, and `scripts/validate-cinnamon.mjs` checks the class names against `scripts/cinnamon-theme-names.json`, the imports, the art and at least 64 contrast pairs per theme. `scripts/cinnamon-icons.mjs` maps the ReactOS icon masters onto Linux icon names for the `Afterglow` icon theme. `scripts/cinnamon-adwaita.mjs` writes the `libadwaita` stylesheet, and `scripts/cinnamon-editor.mjs` the text editor schemes, from the VS Code themes.
 - `scripts/build-tmtheme.mjs` converts the recoloured VS Code token colours into `.tmTheme` files, so the syntax colours have one source, and `scripts/validate-tmtheme.mjs` checks the plist, the global settings, the scopes against the VS Code themes and the contrast.
 - `scripts/browser-roles.mjs` maps the ramps onto the roles both browsers need. `scripts/build-firefox.mjs` and `scripts/build-chromium.mjs` build the Firefox and the Chrome and Edge theme manifests from it, and `scripts/validate-firefox.mjs` and `scripts/validate-chromium.mjs` check the keys (`scripts/firefox-theme-keys.json`, `scripts/chromium-theme-keys.json`), the colour syntax and the contrast.
 - `scripts/build-wallpapers.mjs` draws the desktop wallpapers from a palette table, `scripts/validate-wallpapers.mjs` checks their colours, structure and contrast, and `scripts/render-wallpapers.mjs` renders and dithers the PNGs and BMPs.

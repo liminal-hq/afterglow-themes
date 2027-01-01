@@ -1,6 +1,6 @@
 # Cinnamon and GTK 3 themes, and the icons
 
-Afterglow ships ten desktop themes for [Cinnamon](https://github.com/linuxmint/cinnamon), the Linux Mint desktop: the five palettes of the ReactOS desktop in `desktop/`, each dark and light. Every theme covers the shell (panel, menus, calendar, notifications and dialogs), the window borders and GTK 3 apps. They bring the character of the ReactOS desktop to Cinnamon, built from Cinnamon's own parts.
+Afterglow ships ten desktop themes for [Cinnamon](https://github.com/linuxmint/cinnamon), the Linux Mint desktop: the five palettes of the ReactOS desktop in `desktop/`, each dark and light. Every theme covers the shell (panel, menus, calendar, notifications and dialogs), the window borders, GTK 3 apps, and `libadwaita` apps on Linux Mint. They bring the character of the ReactOS desktop to Cinnamon, built from Cinnamon's own parts.
 
 | Theme                | Focused title bar                   | Accent    | Surfaces          |
 | -------------------- | ----------------------------------- | --------- | ----------------- |
@@ -28,9 +28,18 @@ A theme is a folder, with a subfolder for each toolkit:
 - `cinnamon/cinnamon.css` is the shell stylesheet, next to the SVG art it uses.
 - `gtk-3.0/gtk.css` styles GTK 3 apps and the window borders. Cinnamon 6.8 draws a window border as a GTK header bar, so there is no separate border theme.
 - `gtk-3.0/gtk-dark.css`, in the light themes only, is a copy of the same palette's dark theme for an app that asks for a dark window.
-- `thumbnail.png`, in each of those folders, is the preview that System Settings > Themes shows. `scripts/cinnamon-thumbnails.mjs` draws it from the theme's own colours.
+- `libadwaita-1.9/gtk.css` styles apps built on `libadwaita`, such as Calculator, Document Scanner and Ghostty.
+- `thumbnail.png`, in the `cinnamon` and `gtk-3.0` folders, is the preview that System Settings > Themes shows. `scripts/cinnamon-thumbnails.mjs` draws it from the theme's own colours.
 
-Both stylesheets start with an `@import` of the stock one (Cinnamon's `/usr/share/cinnamon/theme/cinnamon.css`, and the Adwaita theme inside the GTK library) and then override what Afterglow recolours. Nothing is copied from either, and a class that a later version adds still gets the stock style.
+Every stylesheet starts with an `@import` of the stock one (Cinnamon's `/usr/share/cinnamon/theme/cinnamon.css`, and the Adwaita themes inside the GTK and `libadwaita` libraries) and then overrides what Afterglow recolours. Nothing is copied from them, and a class that a later version adds still gets the stock style.
+
+### Apps built on `libadwaita`
+
+`libadwaita` has no themes of its own. Linux Mint's build of it adds them: it looks in the current theme for a folder named after its version, `libadwaita-1.9` in Linux Mint with Cinnamon 6.8, and follows a change of theme while an app is open. On a distribution without that change, these apps keep their stock look.
+
+The stylesheet sets `libadwaita`'s named colours and puts the ramp on header bars. An app can ask for a dark window on a light desktop, so each light theme also holds the dark colours of its palette. When Linux Mint moves to a new version of `libadwaita`, add its folder to `ADWAITA_FOLDERS` in `scripts/cinnamon-adwaita.mjs` and check it by eye.
+
+A terminal's own colours are its own setting, so Ghostty's title bar follows the theme and its text area does not.
 
 ## What the colours mean
 
@@ -81,6 +90,12 @@ Each holds only the icons that show a folder: the folders themselves, the file m
 
 The menu button's picture is a setting of the menu applet and not part of a theme. To use the Afterglow sun there, set the applet's icon to `afterglow-mark`.
 
+## The text editor
+
+`cinnamon/editor/` holds two colour schemes, **Afterglow Dark** and **Afterglow Light**, for Linux Mint's text editor (xed) and other editors built on GtkSourceView. `scripts/cinnamon-editor.mjs` takes every colour from the [VS Code themes](vscode-theme.md), so a file looks the same in both. The highlight on the current line is half as strong as in VS Code, which keeps the code on it at 4.5:1.
+
+A scheme is chosen in the editor, in Preferences > Theme, and does not change with the desktop theme.
+
 ## Installing
 
 Download `afterglow-cinnamon-vX.Y.Z.zip` from the [releases page](https://github.com/liminal-hq/afterglow-themes/releases) and unpack it into your themes folder, or run `bun run install:cinnamon` from a checkout:
@@ -90,11 +105,11 @@ mkdir -p ~/.local/share/themes
 unzip afterglow-cinnamon-v*.zip 'Afterglow-*' -d ~/.local/share/themes
 ```
 
-Unpack `afterglow-icons-vX.Y.Z.zip` into `~/.local/share/icons` in the same way; the installer copies it too. Then choose a theme, such as **Afterglow-Dusk**, in System Settings > Themes, for both the applications and the desktop, and **Afterglow** or a folder colour for the icons. The installer copies files and never changes the current theme. To install for every user, unpack into `/usr/share/themes` and `/usr/share/icons`.
+Unpack `afterglow-icons-vX.Y.Z.zip` into `~/.local/share/icons` in the same way; the installer copies it too. For the text editor, copy the two files in the zip's `editor` folder into `~/.local/share/gtksourceview-4/styles`, or `gtksourceview-5` for a GTK 4 editor; the installer copies them to both. Then choose a theme, such as **Afterglow-Dusk**, in System Settings > Themes, for both the applications and the desktop, and **Afterglow** or a folder colour for the icons. The installer copies files and never changes the current theme. To install for every user, unpack into `/usr/share/themes` and `/usr/share/icons`.
 
 ## Checking changes
 
-`bun run validate:themes` checks that both imports are there, that every class name is one Cinnamon has, that each picture exists and is used, that selector lists are in order, and at least 64 contrast pairs per theme. The class names are in `scripts/cinnamon-theme-names.json`, read from Cinnamon 6.8.7; refresh the list when Cinnamon changes.
+`bun run validate:themes` checks that the imports are there, that every class name is one Cinnamon has, that each picture exists and is used, that selector lists are in order, and at least 64 contrast pairs per theme. It also checks the editor schemes' colours, on the page and on the current line. The class names are in `scripts/cinnamon-theme-names.json`, read from Cinnamon 6.8.7; refresh the list when Cinnamon changes.
 
 The validator cannot see how a theme looks. Check changes by eye in a nested session, never in your own: run `cinnamon` under `dbus-run-session` inside a `Xephyr` window, with a scratch `HOME`, `XDG_CONFIG_HOME`, `XDG_DATA_HOME`, `XDG_CACHE_HOME` and `XDG_RUNTIME_DIR`. Start `csd-xsettings` in it too, or GTK apps ignore the theme setting.
 
@@ -104,4 +119,6 @@ Both Dusk themes were checked by eye in a nested Cinnamon 6.8.7 session with GTK
 
 The other eight were checked by eye in the same kind of session: the panel, main menu, calendar, focused and unfocused title bars and header bars, Nemo and the window of common widgets.
 
-Not checked yet: Alt-Tab, Expo and Scale, the on-screen keyboard, desklets, panels on the other three edges, high-density displays, and right-to-left layouts. GTK 4 and `libadwaita` apps are not themed.
+`libadwaita` 1.9.1 apps were checked by eye in the same way: Calculator, Document Scanner, Zenity and Ghostty in Dusk and Dusk Light, with focused title bars in Calculator and Ghostty and Ghostty's tabs, Calculator in Graphite, Indigo and Ember Light, a dark Ghostty window on the Ember Light desktop, and a change from Dusk to Aurora while Calculator and Ghostty were open. Both editor schemes were checked in xed with a Python file.
+
+Not checked yet: `libadwaita` apps in Ember, Aurora Light, Graphite Light and Indigo Light, the editor schemes in a GTK 4 editor, Alt-Tab, Expo and Scale, the on-screen keyboard, desklets, panels on the other three edges, high-density displays, and right-to-left layouts. GTK 4 apps that do not use `libadwaita` are not themed, because GTK 4's own stylesheet has its colours written in.

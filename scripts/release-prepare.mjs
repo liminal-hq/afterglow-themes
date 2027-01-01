@@ -59,7 +59,7 @@ Every file is on this page, and \`SHA256SUMS\` covers all of them.
 | \`afterglow-claude-code-themes-${v}.zip\` | Claude Code | unzip the \`.json\` files into \`~/.claude/themes\`, then \`/theme\` |
 | \`afterglow-tmthemes-${v}.zip\` | Codex, bat and delta | unzip the \`.tmTheme\` files into \`~/.codex/themes\` (bat: its \`themes\` directory, then \`bat cache --build\`) |
 | \`afterglow-forgejo-${v}.zip\` | Forgejo | copy the \`.css\` files into \`public/assets/css\`, then list the themes in \`app.ini\` |
-| \`afterglow-cinnamon-${v}.zip\` | Cinnamon desktop and GTK 3 apps | unzip into \`~/.local/share/themes\`, then System Settings > Themes |
+| \`afterglow-cinnamon-${v}.zip\` | Cinnamon desktop, GTK 3 and \`libadwaita\` apps, and the text editor | unzip into \`~/.local/share/themes\`, then System Settings > Themes |
 | \`afterglow-icons-${v}.zip\` | Icons for Cinnamon and other Linux desktops | unzip into \`~/.local/share/icons\`, then System Settings > Themes |
 | \`<theme>-firefox-${v}.xpi\` | Firefox | load temporarily from \`about:debugging\`; the themes are unsigned |
 | \`afterglow-chromium-themes-${v}.zip\` | Chrome and Edge | unzip, then **Load unpacked** on \`chrome://extensions\` |

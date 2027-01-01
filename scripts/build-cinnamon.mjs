@@ -6,6 +6,8 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ADWAITA_FOLDERS, adwaitaCss } from './cinnamon-adwaita.mjs';
+import { editorScheme, editorSchemes } from './cinnamon-editor.mjs';
 import { gtk3Css } from './cinnamon-gtk3.mjs';
 import { folderColours, folderFiles, ICON_THEME, iconFiles } from './cinnamon-icons.mjs';
 import { cinnamonVariants } from './cinnamon-roles.mjs';
@@ -30,6 +32,7 @@ ButtonLayout=:minimize,maximize,close
 // Every file of one theme, keyed by its path inside the theme folder
 export const cinnamonFiles = (name) => {
 	const t = cinnamonVariants[name];
+	const dark = t.mode === 'light' ? cinnamonVariants[name.replace('-Light', '')] : null;
 	const art = Object.entries(shellArt(t)).map(([file, svg]) => [`cinnamon/${file}`, svg]);
 	return {
 		'index.theme': indexTheme(name, t),
@@ -39,9 +42,10 @@ export const cinnamonFiles = (name) => {
 		...thumbnails(t),
 		// GTK loads this one for an app that asks for a dark window, so a light desktop gives it the
 		// dark theme of the same palette
-		...(t.mode === 'light' && {
-			'gtk-3.0/gtk-dark.css': gtk3Css(cinnamonVariants[name.replace('-Light', '')]),
-		}),
+		...(dark && { 'gtk-3.0/gtk-dark.css': gtk3Css(dark) }),
+		...Object.fromEntries(
+			ADWAITA_FOLDERS.map((folder) => [`${folder}/gtk.css`, adwaitaCss(t, dark)]),
+		),
 	};
 };
 
@@ -54,6 +58,10 @@ const readMaster = (name) => {
 export const iconThemes = [ICON_THEME, ...Object.keys(folderColours)];
 export const cinnamonIconFiles = (name = ICON_THEME) =>
 	name === ICON_THEME ? iconFiles(readMaster) : folderFiles(name, readMaster);
+
+// The text editor's colour schemes, which are chosen in the editor and not in System Settings
+export const editorFiles = () =>
+	Object.fromEntries(Object.keys(editorSchemes).map((id) => [`${id}.xml`, editorScheme(id)]));
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
 	const write = (folder, files) => {
@@ -72,4 +80,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 		write(`cinnamon/themes/${name}`, cinnamonFiles(name));
 	}
 	for (const name of iconThemes) write(`cinnamon/icons/${name}`, cinnamonIconFiles(name));
+	write('cinnamon/editor', editorFiles());
 }
