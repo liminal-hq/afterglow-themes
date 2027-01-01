@@ -85,6 +85,10 @@ Each theme imports one of Forgejo's own themes and recolours its grey ramp and p
 
 Each palette also has a light theme, with `-Light` on the end of its name. Each theme covers the Cinnamon shell, the window borders, GTK 3 apps, and the `libadwaita` apps on Linux Mint (such as Calculator and Ghostty), with the character of Afterglow's ReactOS desktop. The `Afterglow` icon theme goes with all of them, with gold folders, or red, purple, blue, cyan, green or grey ones as `Afterglow-Red` and so on. There are two colour schemes for the text editor as well. The ReactOS pointers come along as `Afterglow-Pointers` and `Afterglow-Pointers-Outline`, with animated busy pointers. See [docs/cinnamon-theme.md](docs/cinnamon-theme.md).
 
+## The LibreOffice themes
+
+An extension for LibreOffice 26.2 and later with the same ten palettes, for the page, the desk around it, Calc's grid and the code editors. See [docs/libreoffice-theme.md](docs/libreoffice-theme.md).
+
 ## The Firefox, Chrome and Edge themes
 
 | Theme             | Mode  | What it is                                                       |
@@ -214,6 +218,10 @@ unzip afterglow-cinnamon-v*.zip 'Afterglow-*' -d ~/.themes
 
 For the icons, unpack `afterglow-icons-vX.Y.Z.zip` the same way into `~/.local/share/icons`, and for the mouse pointers, `afterglow-linux-pointers-vX.Y.Z.zip` into `~/.icons`. Then choose a theme such as **Afterglow-Dusk**, and the **Afterglow** icons (or a folder colour such as **Afterglow-Red**), in System Settings > Themes. For the text editor, copy the two files in the zip's `editor` folder into `~/.local/share/gtksourceview-4/styles` and choose one in the editor's Preferences > Theme. `bun run install:cinnamon` does all the copying from a checkout.
 
+### LibreOffice
+
+Download `afterglow-libreoffice-vX.Y.Z.oxt` from the [releases page](https://github.com/liminal-hq/afterglow-themes/releases), add it in **Tools > Extensions**, then choose a theme such as **Afterglow Dusk** in **Tools > Options > LibreOffice > Appearance**. Clear **Use white document background** there to colour the page too. `bun run install:libreoffice` adds it from a checkout.
+
 ### Firefox
 
 Afterglow's Firefox themes are unsigned, and Firefox only keeps signed add-ons, so load one temporarily: open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and pick the `manifest.json` in a theme's folder under `firefox/themes/` (or the release's `.xpi`). It lasts until Firefox restarts. Firefox Developer Edition, Nightly and ESR can install the `.xpi` for good once `xpinstall.signatures.required` is `false`.
@@ -286,7 +294,7 @@ The themes are generated, so edit the palette and rebuild rather than editing th
 
 ```sh
 bun install
-bun run build            # regenerate themes/, vscode/themes/, mc/skins/, claude/themes/, tmtheme/, forgejo/themes/, cinnamon/themes/, cinnamon/icons/, cinnamon/editor/, firefox/themes/ and chromium/themes/
+bun run build            # regenerate themes/, vscode/themes/, mc/skins/, claude/themes/, tmtheme/, forgejo/themes/, cinnamon/themes/, cinnamon/icons/, cinnamon/editor/, libreoffice/extension/, firefox/themes/ and chromium/themes/
 bun run validate:themes  # check the schema rules and 4.5:1 text contrast
 bun run validate         # the full local gate that mirrors CI
 bun run bundle           # build the release assets (including the .vsix and the desktop zips) into dist/release; needs llvm-rc, lld-link, rsvg-convert and Pillow, or AFTERGLOW_SKIP_REACTOS=1
@@ -308,7 +316,7 @@ CI runs the format check, the licence-header check, the theme build and validati
 
 ## Releases
 
-Releases are tagged `vX.Y.Z` on `main`, and the tag must match the `version` in `package.json`. The release workflow runs the full validation, then attaches the three OpenCode theme files, a zip bundle, the VS Code `.vsix`, the Midnight Commander skins zip, the Claude Code themes zip, the Forgejo themes zip, the Cinnamon themes zip, the icons zip, the Linux pointers zip, the TextMate themes zip, a Firefox `.xpi` per theme, the Chrome and Edge themes zip, the wallpapers zip (`afterglow-wallpapers-vX.Y.Z.zip`), the ReactOS desktop zip (`afterglow-reactos-desktop-vX.Y.Z.zip`: both styles, the eight colour schemes, the pointers, the logon banner, the boot logo, the Start orb and menu banner, the icon set and the shortcut arrow, with no patched binary) and a `SHA256SUMS` file to a GitHub release with generated notes.
+Releases are tagged `vX.Y.Z` on `main`, and the tag must match the `version` in `package.json`. The release workflow runs the full validation, then attaches the three OpenCode theme files, a zip bundle, the VS Code `.vsix`, the Midnight Commander skins zip, the Claude Code themes zip, the Forgejo themes zip, the Cinnamon themes zip, the icons zip, the Linux pointers zip, the LibreOffice extension, the TextMate themes zip, a Firefox `.xpi` per theme, the Chrome and Edge themes zip, the wallpapers zip (`afterglow-wallpapers-vX.Y.Z.zip`), the ReactOS desktop zip (`afterglow-reactos-desktop-vX.Y.Z.zip`: both styles, the eight colour schemes, the pointers, the logon banner, the boot logo, the Start orb and menu banner, the icon set and the shortcut arrow, with no patched binary) and a `SHA256SUMS` file to a GitHub release with generated notes.
 
 ## Contributing
 
