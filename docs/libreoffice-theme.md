@@ -23,7 +23,7 @@ LibreOffice may ask to restart. The installer adds the extension and never choos
 A theme colours what you see while you work, and never the document. Text with an automatic colour is light on a dark page and prints black on white. Text that a document gives a colour of its own keeps it, so dark text can be hard to read on a dark page.
 
 - **The page** is the palette's window colour, on a desk one step away from it.
-- **Gold** marks fields, the cell cursor and the headers of the selected cell. In the light themes the cursor is a deeper orange, as close to gold as 3:1 on the page allows.
+- **Gold** marks fields, the cell cursor and the headers of the selected cell. The cursor is a deeper orange, as close to gold as the contrast of the cursor on the page and of the header text on the cursor allows.
 - **Links** take the theme's link colour. Without that a link keeps the navy of its document style, which is lost on a dark page.
 - **Code**, in the Basic, SQL and HTML editors, has the syntax colours of the [VS Code themes](vscode-theme.md), moved towards the text colour where a palette's page needs it for 4.5:1.
 

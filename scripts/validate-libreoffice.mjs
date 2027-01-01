@@ -56,7 +56,9 @@ export const validateColours = (label, colours) => {
 			3,
 		]),
 	];
-	const header = contrast('#000000', colours.CalcCellFocus);
+	// Calc writes a selected header in light text on a dark theme and in black on a light one
+	const light = contrast(colours.FontColor, '#000000') > contrast(colours.DocColor, '#000000');
+	const header = contrast(light ? colours.FontColor : '#000000', colours.CalcCellFocus);
 	if (!(header >= 4.5))
 		errors.push(`${label}: a selected Calc header is ${header.toFixed(2)}:1, under 4.5:1`);
 	for (const [text, ground, least] of pairs) {

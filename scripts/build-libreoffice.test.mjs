@@ -58,7 +58,7 @@ test('the checks reject a faint, unknown, malformed or missing colour', () => {
 	const errors = (changes) => validateColours('Dusk', { ...colours, ...changes }).errors.join('\n');
 	assert.equal(errors({}), '');
 	assert.match(errors({ CalcText: '#3a384c' }), /CalcText on DocColor is/);
-	assert.match(errors({ CalcCellFocus: '#3a2050' }), /selected Calc header/);
+	assert.match(errors({ CalcCellFocus: '#ffaa40' }), /selected Calc header/);
 	assert.match(errors({ PageColor: '#ffffff' }), /PageColor is not a LibreOffice colour/);
 	assert.match(errors({ Links: 'red' }), /Links is malformed/);
 	assert.match(errors({ Links: undefined }), /Links is missing/);

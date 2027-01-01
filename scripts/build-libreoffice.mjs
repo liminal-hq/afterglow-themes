@@ -22,14 +22,18 @@ const readable = (colour, page, ink) => {
 	throw new Error(`${colour} cannot be made readable on ${page}`);
 };
 
-// Calc draws the cell cursor in this colour and fills the selected headers with it, behind dark text.
-// So it is as close to the accent as 3:1 on the page allows.
+// Calc draws the cell cursor in this colour and fills the selected headers with it, behind light text
+// in a dark theme and dark text in a light one. So it is as close to the accent as 4.5:1 for that text
+// and 3:1 on the page allow.
+const headerText = (t) => (t.mode === 'dark' ? t.ink : '#000000');
 const cellFocus = (t) => {
-	for (let step = 20; step > 0; step--) {
-		const candidate = mix(t.mark, t.gold, step / 20);
-		if (contrast(candidate, t.window) >= 3) return candidate;
+	const away = t.mode === 'dark' ? '#000000' : t.mark;
+	for (let step = 0; step <= 50; step++) {
+		const candidate = mix(t.gold, away, step / 50);
+		if (contrast(candidate, t.window) >= 3 && contrast(headerText(t), candidate) >= 4.5)
+			return candidate;
 	}
-	return t.mark;
+	throw new Error(`${t.label} has no colour for the cell cursor`);
 };
 
 // Every colour LibreOffice reads from a theme. The page is the palette's window colour, and the
