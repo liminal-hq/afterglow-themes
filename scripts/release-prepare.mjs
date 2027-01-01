@@ -62,6 +62,7 @@ Every file is on this page, and \`SHA256SUMS\` covers all of them.
 | \`afterglow-cinnamon-${v}.zip\` | Cinnamon desktop, GTK 3 and \`libadwaita\` apps, and the text editor | unzip into \`~/.themes\`, then System Settings > Themes |
 | \`afterglow-icons-${v}.zip\` | Icons for Cinnamon and other Linux desktops | unzip into \`~/.local/share/icons\`, then System Settings > Themes |
 | \`afterglow-linux-pointers-${v}.zip\` | Mouse pointers for Linux desktops | unzip into \`~/.icons\`, then System Settings > Themes |
+| \`afterglow-linux-sounds-${v}.zip\` | Sounds for Cinnamon and other Linux desktops, in Ogg Vorbis | unzip into \`~/.local/share/sounds\`, then run \`Afterglow/use-sounds.sh\` |
 | \`afterglow-day-night-applet-${v}.zip\` | Cinnamon applet that changes from light to dark with the sun | unzip into \`~/.local/share/cinnamon/applets\`, then System Settings > Applets |
 | \`afterglow-libreoffice-${v}.oxt\` | LibreOffice 26.2 or later | Tools > Extensions > Add, then Tools > Options > LibreOffice > Appearance |
 | \`<theme>-firefox-${v}.xpi\` | Firefox | load temporarily from \`about:debugging\`; the themes are unsigned |

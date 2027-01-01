@@ -1,4 +1,4 @@
-# Cinnamon and GTK 3 themes, the icons, the pointers and the applet
+# Cinnamon and GTK 3 themes, the icons, the pointers, the sounds and the applet
 
 Afterglow ships ten desktop themes for [Cinnamon](https://github.com/linuxmint/cinnamon), the Linux Mint desktop: the five palettes of the ReactOS desktop in `desktop/`, each dark and light. Every theme covers the shell (panel, menus, calendar, notifications and dialogs), the window borders, GTK 3 apps, and `libadwaita` apps on Linux Mint. They bring the character of the ReactOS desktop to Cinnamon, built from Cinnamon's own parts.
 
@@ -111,6 +111,18 @@ Both come in 24, 32, 48, 64 and 96 px, each drawn at its own size and not enlarg
 
 A scheme is chosen in the editor, in Preferences > Theme, and does not change with the desktop theme.
 
+## The sounds
+
+`cinnamon/sounds/Afterglow/` is a sound theme with 26 sounds, in [Ogg Vorbis](https://xiph.org/vorbis/), a free and open format. They are the [ReactOS sounds](reactos-desktop-sounds.md) made again for Linux: warm, glassy notes in D major, which rise when something arrives and fall when it leaves.
+
+- **For Cinnamon:** login and logout, switching workspaces, new, closed, minimized, maximized, restored and tiled windows, a device plugged in or removed, notifications, and the volume.
+- **For apps that use the system sounds:** information, question, warning and error dialogs, the bell, a finished task, the emptied trash, a screenshot, an alarm and an incoming call. Anything else falls back to the freedesktop.org sounds.
+- **Levels:** what you hear all day is the quietest, with windows at −22 to −24 dBFS, and only the alarm and the call are loud, at −9 dBFS.
+
+Cinnamon has a setting for each sound and none for a whole theme, so `use-sounds.sh` in the theme's folder sets them all. It chooses the sounds only, so an event that is silent stays silent: turn events on and off in **System Settings > Sound > Sounds**. `use-sounds.sh --undo` goes back to the system's own sounds.
+
+`cinnamon/sounds/gen_sounds.py` makes every sound with the instruments in `desktop/sounds/render.py`, at 48 kHz, so there is no recording and no sample. It needs `ffmpeg` for the encoding. `cinnamon/sounds/SHA256SUMS` records each file, and each sound's samples from before the encoding, so that `gen_sounds.py --check` gives the same answer with any version of `ffmpeg`.
+
 ## Day and night
 
 ![The same desktop by day in Afterglow Dusk Light and by night in Afterglow Aurora, with a sun and a moon in the panel, and the applet's settings window.](images/afterglow-day-night.png)
@@ -142,6 +154,8 @@ mkdir -p ~/.themes ~/.icons ~/.local/share/icons
 unzip afterglow-cinnamon-v*.zip 'Afterglow-*' -d ~/.themes
 unzip afterglow-icons-v*.zip 'Afterglow*' -d ~/.local/share/icons
 unzip afterglow-linux-pointers-v*.zip 'Afterglow-*' -d ~/.icons
+mkdir -p ~/.local/share/sounds
+unzip afterglow-linux-sounds-v*.zip 'Afterglow/*' -d ~/.local/share/sounds
 mkdir -p ~/.local/share/cinnamon/applets
 unzip afterglow-day-night-applet-v*.zip 'day-night@*' -d ~/.local/share/cinnamon/applets
 mkdir -p ~/.local/share/backgrounds/afterglow
@@ -150,7 +164,7 @@ unzip afterglow-wallpapers-v*.zip '*.svg' -d ~/.local/share/backgrounds/afterglo
 
 The folders matter. System Settings shows the preview of the current theme only from `~/.themes`, and pointers load only from `~/.icons`. The installer uses the same folders, and removes the copies that it made in `~/.local/share/themes` before.
 
-For the text editor, copy the two files in the zip's `editor` folder into `~/.local/share/gtksourceview-4/styles`, or `gtksourceview-5` for a GTK 4 editor; the installer copies them to both. Then choose a theme, such as **Afterglow-Dusk**, in System Settings > Themes, for both the applications and the desktop, and **Afterglow** or a folder colour for the icons, and **Afterglow-Pointers** for the mouse pointer. Apps that are already open may keep the old pointer until they restart. To use the applet, add **Afterglow Day and Night** to the panel in System Settings > Applets. The installer copies files and never changes the current theme or the panel. To install for every user, unpack into `/usr/share/themes` and `/usr/share/icons`.
+For the text editor, copy the two files in the zip's `editor` folder into `~/.local/share/gtksourceview-4/styles`, or `gtksourceview-5` for a GTK 4 editor; the installer copies them to both. Then choose a theme, such as **Afterglow-Dusk**, in System Settings > Themes, for both the applications and the desktop, and **Afterglow** or a folder colour for the icons, and **Afterglow-Pointers** for the mouse pointer. Apps that are already open may keep the old pointer until they restart. To use the applet, add **Afterglow Day and Night** to the panel in System Settings > Applets. For the sounds, run `~/.local/share/sounds/Afterglow/use-sounds.sh`. The installer copies files and never changes the current theme, the sounds or the panel. To install for every user, unpack into `/usr/share/themes` and `/usr/share/icons`.
 
 ## Checking changes
 
@@ -170,4 +184,6 @@ The pointers were checked in a nested Cinnamon session by reading back what the 
 
 The applet was checked in a nested Cinnamon 6.8.7 session: a change at a fixed time, clicks, a theme chosen by hand that stays through a restart of Cinnamon, a theme that is not installed, its settings window, and the wallpaper setting with a scene, two pictures, a picture chosen by hand, a slideshow, a missing scene, and turned off again. The sunrise and sunset times are checked against published ones by `scripts/day-night.test.mjs`.
 
-Not checked yet: the applet through a real sunset or with more than one monitor, the pointers on a real screen, in a Wayland session or at sizes above 24 px, `libadwaita` apps in Ember, Aurora Light, Graphite Light and Indigo Light, the editor schemes in a GTK 4 editor, Alt-Tab, Expo and Scale, the on-screen keyboard, desklets, panels on the other three edges, high-density displays, and right-to-left layouts. GTK 4 apps that do not use `libadwaita` are not themed, because GTK 4's own stylesheet has its colours written in.
+The sounds were measured for level, clipping and harsh high tones, decoded with `ffmpeg` and with `libvorbisfile`, which Cinnamon's player uses, and the script was run against scratch settings.
+
+Not checked yet: the sounds by ear in a running session, the applet through a real sunset or with more than one monitor, the pointers on a real screen, in a Wayland session or at sizes above 24 px, `libadwaita` apps in Ember, Aurora Light, Graphite Light and Indigo Light, the editor schemes in a GTK 4 editor, Alt-Tab, Expo and Scale, the on-screen keyboard, desklets, panels on the other three edges, high-density displays, and right-to-left layouts. GTK 4 apps that do not use `libadwaita` are not themed, because GTK 4's own stylesheet has its colours written in.

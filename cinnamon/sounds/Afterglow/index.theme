@@ -1,0 +1,11 @@
+# The Afterglow sound theme, from https://github.com/liminal-hq/afterglow-themes
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+[Sound Theme]
+Name=Afterglow
+Comment=Warm, glassy sounds in D major
+Inherits=freedesktop
+Directories=stereo
+
+[stereo]
+OutputProfile=stereo
