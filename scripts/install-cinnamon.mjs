@@ -1,10 +1,11 @@
-// Copy the Afterglow Cinnamon themes, icons and editor schemes into the user's data folder, without switching to them
+// Copy the Afterglow Cinnamon themes, icons, pointers and editor schemes into the user's folders, without switching to them
 //
 // (c) Copyright 2026 Liminal HQ, Scott Morris
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
-import { homedir } from 'node:os';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { homedir, tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { editorFiles, iconThemes } from './build-cinnamon.mjs';
@@ -14,24 +15,43 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 // `--data <dir>` installs somewhere else, such as /usr/share for every user
 const at = process.argv.indexOf('--data');
-const data =
-	at === -1
-		? process.env.XDG_DATA_HOME || join(homedir(), '.local', 'share')
-		: process.argv[at + 1];
-if (!data) {
+const shared = at === -1 ? null : process.argv[at + 1];
+if (at !== -1 && !shared) {
 	console.error('Pass a folder after --data.');
 	process.exit(1);
 }
+const data = shared ?? (process.env.XDG_DATA_HOME || join(homedir(), '.local', 'share'));
+// In a home folder, System Settings looks for the preview of the current theme in ~/.themes only, and
+// the library that loads pointers looks in ~/.icons only
+const themesFolder = shared ? join(data, 'themes') : join(homedir(), '.themes');
+const pointersFolder = shared ? join(data, 'icons') : join(homedir(), '.icons');
 
-// [kind, theme, a file in it, text that shows the folder was written by Afterglow]
-const themes = [
-	...Object.keys(cinnamonVariants).map((name) => [
-		'themes',
-		name,
-		'cinnamon/cinnamon.css',
+const scratch = mkdtempSync(join(tmpdir(), 'afterglow-pointers-'));
+process.on('exit', () => rmSync(scratch, { recursive: true, force: true }));
+const pointerThemes = ['Afterglow-Pointers', 'Afterglow-Pointers-Outline'];
+const canDraw = spawnSync('python3', ['-c', 'import PIL, numpy'], { stdio: 'ignore' }).status === 0;
+
+// [source, target, a file in it, text that shows the folder was written by Afterglow]
+const names = Object.keys(cinnamonVariants);
+const stylesheet = ['cinnamon/cinnamon.css', 'afterglow-themes'];
+const folders = [
+	...names.map((name) => [
+		join(root, 'cinnamon', 'themes', name),
+		join(themesFolder, name),
+		...stylesheet,
+	]),
+	...iconThemes.map((name) => [
+		join(root, 'cinnamon', 'icons', name),
+		join(data, 'icons', name),
+		'index.theme',
+		'Liminal HQ',
+	]),
+	...(canDraw ? pointerThemes : []).map((name) => [
+		join(scratch, name),
+		join(pointersFolder, name),
+		'index.theme',
 		'afterglow-themes',
 	]),
-	...iconThemes.map((name) => ['icons', name, 'index.theme', 'Liminal HQ']),
 ];
 
 // GtkSourceView keeps a folder per version: Linux Mint's text editor uses 4, and GTK 4 editors use 5
@@ -40,35 +60,47 @@ const schemes = ['gtksourceview-4', 'gtksourceview-5'].flatMap((version) =>
 );
 
 // Look at every target before changing any, and never replace a folder that is not ours
-for (const [kind, name, file, marker] of themes) {
-	const target = join(data, kind, name);
-	const proof = join(target, file);
-	if (existsSync(target) && !(existsSync(proof) && readFileSync(proof, 'utf8').includes(marker))) {
-		console.error(`${target} exists and was not written by Afterglow, so nothing was installed.`);
-		process.exit(1);
-	}
+const refuse = (target) => {
+	console.error(`${target} exists and was not written by Afterglow, so nothing was installed.`);
+	process.exit(1);
+};
+const isOurs = (folder, file, marker) =>
+	existsSync(join(folder, file)) && readFileSync(join(folder, file), 'utf8').includes(marker);
+for (const [, target, file, marker] of folders) {
+	if (existsSync(target) && !isOurs(target, file, marker)) refuse(target);
 }
 for (const [, target] of schemes) {
-	if (existsSync(target) && !readFileSync(target, 'utf8').includes('afterglow-themes')) {
-		console.error(`${target} exists and was not written by Afterglow, so nothing was installed.`);
-		process.exit(1);
-	}
-}
-for (const [kind, name] of themes) {
-	const target = join(data, kind, name);
-	// Replace an older copy whole, so no stale file stays
-	rmSync(target, { recursive: true, force: true });
-	mkdirSync(join(data, kind), { recursive: true });
-	cpSync(join(root, 'cinnamon', kind, name), target, { recursive: true });
-	console.log(`installed ${target}`);
+	if (existsSync(target) && !readFileSync(target, 'utf8').includes('afterglow-themes'))
+		refuse(target);
 }
 
+if (canDraw) {
+	execFileSync('python3', [join(root, 'cinnamon', 'pointers', 'gen_xcursor.py'), scratch]);
+} else {
+	console.warn(
+		'The pointers need python3 with numpy and Pillow to draw them, so they are left out.',
+	);
+}
+for (const [source, target] of folders) {
+	// Replace an older copy whole, so no stale file stays. The pointers hold links, which stay relative.
+	rmSync(target, { recursive: true, force: true });
+	mkdirSync(dirname(target), { recursive: true });
+	cpSync(source, target, { recursive: true, verbatimSymlinks: true });
+	console.log(`installed ${target}`);
+}
 for (const [file, target] of schemes) {
 	mkdirSync(dirname(target), { recursive: true });
 	cpSync(join(root, 'cinnamon', 'editor', file), target);
 	console.log(`installed ${target}`);
 }
+// A second copy in the other themes folder would show every theme twice
+for (const name of shared ? [] : names) {
+	const older = join(data, 'themes', name);
+	if (!isOurs(older, ...stylesheet)) continue;
+	rmSync(older, { recursive: true });
+	console.log(`removed ${older}, now in ${themesFolder}`);
+}
 
 console.log(
-	'Choose an Afterglow theme, such as Afterglow-Dusk, and an Afterglow icon theme in System Settings > Themes. The text editor has its own setting: Preferences > Theme.',
+	'Choose an Afterglow theme, such as Afterglow-Dusk, an Afterglow icon theme and the Afterglow-Pointers in System Settings > Themes. The text editor has its own setting: Preferences > Theme.',
 );

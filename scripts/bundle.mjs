@@ -3,7 +3,7 @@
 // (c) Copyright 2026 Liminal HQ, Scott Morris
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import {
 	copyFileSync,
@@ -137,6 +137,30 @@ execFileSync('zip', ['-q', '-r', iconZip, ...readdirSync(join(root, 'cinnamon', 
 	cwd: join(root, 'cinnamon', 'icons'),
 });
 execFileSync('zip', ['-q', '-j', iconZip, join(root, 'LICENSE-APACHE'), join(root, 'LICENSE-MIT')]);
+
+// The pointers are drawn here and never committed. `-y` keeps the links that give one pointer its many names.
+const canDraw = spawnSync('python3', ['-c', 'import PIL, numpy'], { stdio: 'ignore' }).status === 0;
+if (canDraw) {
+	const scratch = mkdtempSync(join(tmpdir(), 'afterglow-pointers-'));
+	try {
+		execFileSync('python3', [join(root, 'cinnamon', 'pointers', 'gen_xcursor.py'), scratch]);
+		const pointerZip = join(out, `afterglow-linux-pointers-v${version}.zip`);
+		execFileSync('zip', ['-q', '-r', '-y', pointerZip, ...readdirSync(scratch)], { cwd: scratch });
+		execFileSync('zip', [
+			'-q',
+			'-j',
+			pointerZip,
+			join(root, 'LICENSE-APACHE'),
+			join(root, 'LICENSE-MIT'),
+		]);
+	} finally {
+		rmSync(scratch, { recursive: true, force: true });
+	}
+} else if (process.env.AFTERGLOW_SKIP_REACTOS === '1') {
+	console.warn('warning: python3 has no numpy and Pillow, so the Linux pointers zip is not built.');
+} else {
+	throw new Error('The Linux pointers zip needs python3 with numpy and Pillow.');
+}
 
 // A Firefox theme is an .xpi (a zip with the manifest and images at its root), one per theme. These
 // are unsigned, so release Firefox only loads them as temporary add-ons until they are signed.

@@ -149,6 +149,11 @@ jobs:
         id: cards
         run: node --test scripts/render-cards.test.mjs
 
+      # The Linux pointer tests skip in the plain unit test run, which has no Pillow; here they run for real.
+      - name: Test the Linux pointers
+        id: pointers
+        run: node --test scripts/cinnamon-pointers.test.mjs
+
       - name: Job summary
         if: always()
         run: |
@@ -163,6 +168,7 @@ jobs:
             echo "- Icon renderer tests: \`${{ steps.icons.outcome }}\`"
             echo "- Dialog renderer tests: \`${{ steps.dialogs.outcome }}\`"
             echo "- Card renderer tests: \`${{ steps.cards.outcome }}\`"
+            echo "- Linux pointer tests: \`${{ steps.pointers.outcome }}\`"
           } >> "${GITHUB_STEP_SUMMARY}"
 
   bundle:
