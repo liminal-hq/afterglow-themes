@@ -27,6 +27,33 @@
 		},
 		"description": "By night, the dark version of"
 	},
+	"pictures": {
+		"type": "section",
+		"description": "Wallpaper"
+	},
+	"wallpaper": {
+		"type": "combobox",
+		"default": "keep",
+		"options": {
+			"Leave it alone": "keep",
+			"The Afterglow scene for each theme": "afterglow",
+			"My own two pictures": "own"
+		},
+		"description": "Change the wallpaper",
+		"tooltip": "Your own wallpaper comes back when you choose to leave it alone again. A slideshow is never changed."
+	},
+	"day-picture": {
+		"type": "filechooser",
+		"default": "",
+		"description": "By day",
+		"dependency": "wallpaper=own"
+	},
+	"night-picture": {
+		"type": "filechooser",
+		"default": "",
+		"description": "By night",
+		"dependency": "wallpaper=own"
+	},
 	"times": {
 		"type": "section",
 		"description": "When to change"
@@ -115,5 +142,13 @@
 	"held-until": {
 		"type": "generic",
 		"default": 0
+	},
+	"own-wallpaper": {
+		"type": "generic",
+		"default": ""
+	},
+	"set-wallpaper": {
+		"type": "generic",
+		"default": ""
 	}
 }

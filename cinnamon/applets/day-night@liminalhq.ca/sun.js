@@ -92,6 +92,11 @@ function zonePlace(table, zone) {
 	return [degrees(...parts.slice(1, 5)), degrees(...parts.slice(5, 9))];
 }
 
+// The Afterglow wallpaper that goes with a palette and a period
+function sceneName(palette, period) {
+	return `afterglow-${palette.toLowerCase()}-${period === 'day' ? 'light' : 'dark'}-smooth`;
+}
+
 // The theme a palette uses for a period
 function themeName(palette, period) {
 	return `Afterglow-${palette}${period === 'day' ? '-Light' : ''}`;

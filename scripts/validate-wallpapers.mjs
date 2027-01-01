@@ -69,6 +69,8 @@ export const validateWallpaper = (id, svg) => {
 		errors.push(`${id}: differs from what the palette generates (run bun run build)`);
 	if (!svg.includes(`viewBox="0 0 ${WIDTH} ${HEIGHT}"`))
 		errors.push(`${id}: canvas is not ${WIDTH}x${HEIGHT}`);
+	if (!svg.startsWith('<svg '))
+		errors.push(`${id}: must start with <svg, or GNOME and Cinnamon cannot open it`);
 	if (!svg.includes('SPDX-License-Identifier: Apache-2.0 OR MIT'))
 		errors.push(`${id}: no licence header`);
 	if (/<(image|script|foreignObject|use)\b|href=|@import|url\((?!#)/.test(svg))

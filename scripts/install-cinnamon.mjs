@@ -61,6 +61,12 @@ const folders = [
 		'metadata.json',
 		'afterglow-themes',
 	]),
+	[
+		join(root, 'assets', 'wallpapers'),
+		join(data, 'backgrounds', 'afterglow'),
+		'afterglow-dusk-dark-smooth.svg',
+		'scripts/build-wallpapers.mjs',
+	],
 	...(canDraw ? pointerThemes : []).map((name) => [
 		join(scratch, name),
 		join(pointersFolder, name),
