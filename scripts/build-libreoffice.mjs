@@ -187,10 +187,24 @@ ${schemes()}
 	</node>
 </oor:component-data>
 `,
+		// Where LibreOffice finds the icon themes, which are added when the extension is packed
+		'Paths.xcu': `<?xml version="1.0" encoding="UTF-8"?>
+${NOTICE}
+<oor:component-data xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema" oor:name="Paths" oor:package="org.openoffice.Office">
+	<node oor:name="Paths">
+		<node oor:name="Iconset" oor:op="fuse">
+			<node oor:name="InternalPaths">
+				<node oor:name="%origin%/iconsets" oor:op="fuse"/>
+			</node>
+		</node>
+	</node>
+</oor:component-data>
+`,
 		'META-INF/manifest.xml': `<?xml version="1.0" encoding="UTF-8"?>
 ${NOTICE}
 <manifest:manifest xmlns:manifest="http://openoffice.org/2001/manifest">
 	<manifest:file-entry manifest:media-type="application/vnd.sun.star.configuration-data" manifest:full-path="Afterglow.xcu"/>
+	<manifest:file-entry manifest:media-type="application/vnd.sun.star.configuration-data" manifest:full-path="Paths.xcu"/>
 </manifest:manifest>
 `,
 		'description.xml': `<?xml version="1.0" encoding="UTF-8"?>

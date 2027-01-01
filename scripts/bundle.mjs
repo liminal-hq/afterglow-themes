@@ -19,6 +19,7 @@ import {
 import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { packExtension } from './libreoffice-icons.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'dist', 'release');
@@ -162,18 +163,8 @@ if (canDraw) {
 	throw new Error('The Linux pointers zip needs python3 with numpy and Pillow.');
 }
 
-// The LibreOffice themes are an extension, which is a zip named .oxt
-const libreoffice = join(out, `afterglow-libreoffice-v${version}.oxt`);
-execFileSync('zip', ['-q', '-r', libreoffice, '.'], {
-	cwd: join(root, 'libreoffice', 'extension'),
-});
-execFileSync('zip', [
-	'-q',
-	'-j',
-	libreoffice,
-	join(root, 'LICENSE-APACHE'),
-	join(root, 'LICENSE-MIT'),
-]);
+// The LibreOffice themes and icons are an extension, which is a zip named .oxt
+packExtension(join(out, `afterglow-libreoffice-v${version}.oxt`));
 
 // A Firefox theme is an .xpi (a zip with the manifest and images at its root), one per theme. These
 // are unsigned, so release Firefox only loads them as temporary add-ons until they are signed.

@@ -87,7 +87,7 @@ Each palette also has a light theme, with `-Light` on the end of its name. Each 
 
 ## The LibreOffice themes
 
-An extension for LibreOffice 26.2 and later with the same ten palettes, for the page, the desk around it, Calc's grid and the code editors. See [docs/libreoffice-theme.md](docs/libreoffice-theme.md).
+An extension for LibreOffice 26.2 and later with the same ten palettes, for the page, the desk around it, Calc's grid and the code editors. It brings Afterglow icons too, in a light and a dark version. See [docs/libreoffice-theme.md](docs/libreoffice-theme.md).
 
 ## The Firefox, Chrome and Edge themes
 
@@ -220,7 +220,7 @@ For the icons, unpack `afterglow-icons-vX.Y.Z.zip` the same way into `~/.local/s
 
 ### LibreOffice
 
-Download `afterglow-libreoffice-vX.Y.Z.oxt` from the [releases page](https://github.com/liminal-hq/afterglow-themes/releases), add it in **Tools > Extensions**, then choose a theme such as **Afterglow Dusk** in **Tools > Options > LibreOffice > Appearance**. Clear **Use white document background** there to colour the page too. `bun run install:libreoffice` adds it from a checkout.
+Download `afterglow-libreoffice-vX.Y.Z.oxt` from the [releases page](https://github.com/liminal-hq/afterglow-themes/releases), add it in **Tools > Extensions**, then choose a theme such as **Afterglow Dusk** in **Tools > Options > LibreOffice > Appearance**. Clear **Use white document background** there to colour the page too, and choose the Afterglow icons under **Icons**. `bun run install:libreoffice` adds it from a checkout.
 
 ### Firefox
 
