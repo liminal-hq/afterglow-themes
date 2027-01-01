@@ -1,4 +1,4 @@
-# Cinnamon and GTK 3 themes, the icons and the pointers
+# Cinnamon and GTK 3 themes, the icons, the pointers and the applet
 
 Afterglow ships ten desktop themes for [Cinnamon](https://github.com/linuxmint/cinnamon), the Linux Mint desktop: the five palettes of the ReactOS desktop in `desktop/`, each dark and light. Every theme covers the shell (panel, menus, calendar, notifications and dialogs), the window borders, GTK 3 apps, and `libadwaita` apps on Linux Mint. They bring the character of the ReactOS desktop to Cinnamon, built from Cinnamon's own parts.
 
@@ -111,6 +111,23 @@ Both come in 24, 32, 48, 64 and 96 px, each drawn at its own size and not enlarg
 
 A scheme is chosen in the editor, in Preferences > Theme, and does not change with the desktop theme.
 
+## Day and night
+
+![The same desktop by day in Afterglow Dusk Light and by night in Afterglow Aurora, with a sun and a moon in the panel, and the applet's settings window.](images/afterglow-day-night.png)
+
+_By day, by night, and the applet's settings._
+
+**Afterglow Day and Night** is a panel applet in `cinnamon/applets/day-night@liminalhq.ca/`. It changes from a light theme to a dark one 30 minutes after sunset, and back at sunrise. Its settings choose the palette for each, a different delay, fixed times, or no schedule at all.
+
+- **What it changes:** the theme of the applications and of the desktop, the light or dark preference that `libadwaita` apps and web pages follow, and the text editor's scheme if that is already an Afterglow one. Icons, pointers and the wallpaper stay.
+- **A click** on the sun or the moon changes to the other theme, which then stays until the next scheduled change.
+- **A theme chosen by hand** in System Settings also stays until the next change.
+- **The place** is the one that Cinnamon's Night Light last found, or else the city of the time zone, or one set by hand. The applet works out the sun itself and never uses the network. Without a place it uses the fixed times. Where the sun does not rise or set that day, the theme stays dark or light all day.
+
+The icon is `icon.svg`. System Settings > Applets reads only `icon.png`, a 96 px render of it, so render that again after a change to the drawing. An alternative, one disc that is half sun and half moon, is kept in `assets/day-night-disc.svg` and is not used.
+
+`sun.js` works out the times and `applet.js` does the rest. It looks at the clock once a minute, which also covers a computer that was asleep, a new time zone and a changed clock.
+
 ## Installing
 
 Download `afterglow-cinnamon-vX.Y.Z.zip` from the [releases page](https://github.com/liminal-hq/afterglow-themes/releases) and unpack it into `~/.themes`, or run `bun run install:cinnamon` from a checkout:
@@ -120,11 +137,13 @@ mkdir -p ~/.themes ~/.icons ~/.local/share/icons
 unzip afterglow-cinnamon-v*.zip 'Afterglow-*' -d ~/.themes
 unzip afterglow-icons-v*.zip 'Afterglow*' -d ~/.local/share/icons
 unzip afterglow-linux-pointers-v*.zip 'Afterglow-*' -d ~/.icons
+mkdir -p ~/.local/share/cinnamon/applets
+unzip afterglow-day-night-applet-v*.zip 'day-night@*' -d ~/.local/share/cinnamon/applets
 ```
 
 The folders matter. System Settings shows the preview of the current theme only from `~/.themes`, and pointers load only from `~/.icons`. The installer uses the same folders, and removes the copies that it made in `~/.local/share/themes` before.
 
-For the text editor, copy the two files in the zip's `editor` folder into `~/.local/share/gtksourceview-4/styles`, or `gtksourceview-5` for a GTK 4 editor; the installer copies them to both. Then choose a theme, such as **Afterglow-Dusk**, in System Settings > Themes, for both the applications and the desktop, and **Afterglow** or a folder colour for the icons, and **Afterglow-Pointers** for the mouse pointer. Apps that are already open may keep the old pointer until they restart. The installer copies files and never changes the current theme. To install for every user, unpack into `/usr/share/themes` and `/usr/share/icons`.
+For the text editor, copy the two files in the zip's `editor` folder into `~/.local/share/gtksourceview-4/styles`, or `gtksourceview-5` for a GTK 4 editor; the installer copies them to both. Then choose a theme, such as **Afterglow-Dusk**, in System Settings > Themes, for both the applications and the desktop, and **Afterglow** or a folder colour for the icons, and **Afterglow-Pointers** for the mouse pointer. Apps that are already open may keep the old pointer until they restart. To use the applet, add **Afterglow Day and Night** to the panel in System Settings > Applets. The installer copies files and never changes the current theme or the panel. To install for every user, unpack into `/usr/share/themes` and `/usr/share/icons`.
 
 ## Checking changes
 
@@ -142,4 +161,6 @@ The other eight were checked by eye in the same kind of session: the panel, main
 
 The pointers were checked in a nested Cinnamon session by reading back what the display shows: the arrow, text, hand and open hand, and all eight frames of the two busy pointers.
 
-Not checked yet: the pointers on a real screen, in a Wayland session or at sizes above 24 px, `libadwaita` apps in Ember, Aurora Light, Graphite Light and Indigo Light, the editor schemes in a GTK 4 editor, Alt-Tab, Expo and Scale, the on-screen keyboard, desklets, panels on the other three edges, high-density displays, and right-to-left layouts. GTK 4 apps that do not use `libadwaita` are not themed, because GTK 4's own stylesheet has its colours written in.
+The applet was checked in a nested Cinnamon 6.8.7 session: a change at a fixed time, clicks, a theme chosen by hand that stays through a restart of Cinnamon, a theme that is not installed, and its settings window. The sunrise and sunset times are checked against published ones by `scripts/day-night.test.mjs`.
+
+Not checked yet: the applet through a real sunset, the pointers on a real screen, in a Wayland session or at sizes above 24 px, `libadwaita` apps in Ember, Aurora Light, Graphite Light and Indigo Light, the editor schemes in a GTK 4 editor, Alt-Tab, Expo and Scale, the on-screen keyboard, desklets, panels on the other three edges, high-density displays, and right-to-left layouts. GTK 4 apps that do not use `libadwaita` are not themed, because GTK 4's own stylesheet has its colours written in.

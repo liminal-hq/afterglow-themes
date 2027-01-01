@@ -1,0 +1,13 @@
+<!--
+An alternative day and night icon: one disc, half sun and half moon
+
+(c) Copyright 2026 Liminal HQ, Scott Morris
+SPDX-License-Identifier: Apache-2.0 OR MIT
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1"/></filter><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc372"/><stop offset="1" stop-color="#f7a53e"/></linearGradient><linearGradient id="day" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfaf6"/><stop offset="1" stop-color="#f3dfd0"/></linearGradient><linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4580"/><stop offset="1" stop-color="#262755"/></linearGradient><clipPath id="disc"><circle cx="24" cy="24" r="19"/></clipPath><clipPath id="left"><path d="M0 0 H37.5 L10.5 48 H0 Z"/></clipPath><clipPath id="right"><path d="M37.5 0 H48 V48 H10.5 Z"/></clipPath></defs>
+<ellipse cx="25" cy="43.4" rx="15.5" ry="1.5" fill="#0a1230" opacity="0.3" filter="url(#soft)"/>
+<g clip-path="url(#disc)"><path d="M0 0 H48 V48 H0 Z" fill="url(#day)"/><path d="M37.5 0 H48 V48 H10.5 Z" fill="url(#night)"/><circle cx="24" cy="24" r="19" fill="none" stroke="#2a2840" stroke-width="2" stroke-opacity="0.45"/></g>
+<g clip-path="url(#left)"><path d="M35.80 24.00 L38.60 24.00" stroke="#f7a53e" stroke-width="2.4" stroke-linecap="round"/><path d="M32.34 15.66 L34.32 13.68" stroke="#f7a53e" stroke-width="2.4" stroke-linecap="round"/><path d="M24.00 12.20 L24.00 9.40" stroke="#f7a53e" stroke-width="2.4" stroke-linecap="round"/><path d="M15.66 15.66 L13.68 13.68" stroke="#f7a53e" stroke-width="2.4" stroke-linecap="round"/><path d="M12.20 24.00 L9.40 24.00" stroke="#f7a53e" stroke-width="2.4" stroke-linecap="round"/><path d="M15.66 32.34 L13.68 34.32" stroke="#f7a53e" stroke-width="2.4" stroke-linecap="round"/><path d="M24.00 35.80 L24.00 38.60" stroke="#f7a53e" stroke-width="2.4" stroke-linecap="round"/><path d="M32.34 32.34 L34.32 34.32" stroke="#f7a53e" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="24" r="8.6" fill="url(#gold)"/></g>
+<g clip-path="url(#right)"><circle cx="24" cy="24" r="8.6" fill="#fbfaf6"/></g><path d="M36.5 21.6 Q36.5 24 38.9 24 Q36.5 24 36.5 26.4 Q36.5 24 34.1 24 Q36.5 24 36.5 21.6 Z" fill="#fbfaf6"/><path d="M30 34 Q30 36 32 36 Q30 36 30 38 Q30 36 28 36 Q30 36 30 34 Z" fill="#fbfaf6"/>
+</svg>

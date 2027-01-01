@@ -1,0 +1,119 @@
+{
+	"themes": {
+		"type": "section",
+		"description": "Themes"
+	},
+	"day-palette": {
+		"type": "combobox",
+		"default": "Dusk",
+		"options": {
+			"Dusk": "Dusk",
+			"Ember": "Ember",
+			"Aurora": "Aurora",
+			"Graphite": "Graphite",
+			"Indigo": "Indigo"
+		},
+		"description": "By day, the light version of"
+	},
+	"night-palette": {
+		"type": "combobox",
+		"default": "Dusk",
+		"options": {
+			"Dusk": "Dusk",
+			"Ember": "Ember",
+			"Aurora": "Aurora",
+			"Graphite": "Graphite",
+			"Indigo": "Indigo"
+		},
+		"description": "By night, the dark version of"
+	},
+	"times": {
+		"type": "section",
+		"description": "When to change"
+	},
+	"schedule": {
+		"type": "combobox",
+		"default": "sun",
+		"options": {
+			"At sunrise and after sunset": "sun",
+			"At fixed times": "clock",
+			"Only when I click": "manual"
+		},
+		"description": "Change the theme"
+	},
+	"after-sunset": {
+		"type": "spinbutton",
+		"default": 30,
+		"min": -60,
+		"max": 120,
+		"step": 5,
+		"units": "minutes",
+		"description": "Turn dark this long after sunset",
+		"tooltip": "The light lasts a while after the sun is down. A negative number turns dark before sunset.",
+		"dependency": "schedule=sun"
+	},
+	"day-start": {
+		"type": "timechooser",
+		"default": {
+			"h": 7,
+			"m": 0,
+			"s": 0
+		},
+		"description": "Turn light at",
+		"dependency": "schedule=clock"
+	},
+	"night-start": {
+		"type": "timechooser",
+		"default": {
+			"h": 19,
+			"m": 0,
+			"s": 0
+		},
+		"description": "Turn dark at",
+		"dependency": "schedule=clock"
+	},
+	"where": {
+		"type": "section",
+		"description": "Where you are",
+		"dependency": "schedule=sun"
+	},
+	"own-place": {
+		"type": "switch",
+		"default": false,
+		"description": "Set the place myself",
+		"tooltip": "Otherwise the applet uses the place that Night Light last found, or the city of your time zone. Nothing is sent anywhere.",
+		"dependency": "schedule=sun"
+	},
+	"latitude": {
+		"type": "spinbutton",
+		"default": 43.65,
+		"min": -90,
+		"max": 90,
+		"step": 0.5,
+		"units": "degrees north",
+		"description": "Latitude",
+		"dependency": "own-place"
+	},
+	"longitude": {
+		"type": "spinbutton",
+		"default": -79.38,
+		"min": -180,
+		"max": 180,
+		"step": 0.5,
+		"units": "degrees east",
+		"description": "Longitude",
+		"dependency": "own-place"
+	},
+	"applied": {
+		"type": "generic",
+		"default": ""
+	},
+	"held": {
+		"type": "generic",
+		"default": ""
+	},
+	"held-until": {
+		"type": "generic",
+		"default": 0
+	}
+}
