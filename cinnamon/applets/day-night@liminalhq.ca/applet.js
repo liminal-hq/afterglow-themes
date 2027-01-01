@@ -16,6 +16,7 @@ const Sun = Extension.getCurrentExtension().imports.sun;
 const UUID = 'day-night@liminalhq.ca';
 const ICONS = { day: 'xsi-weather-clear-symbolic', night: 'xsi-weather-clear-night-symbolic' };
 const MODE = { day: 'prefer-light', night: 'prefer-dark' };
+const LIST = 'picture-uri-list';
 // A look at the clock each minute also covers sleep, a new time zone and a changed clock
 const EVERY = 60;
 
@@ -25,6 +26,14 @@ const isInstalled = (theme) =>
 		`${GLib.get_user_data_dir()}/themes`,
 		...GLib.get_system_data_dirs().map((folder) => `${folder}/themes`),
 	].some((folder) => GLib.file_test(`${folder}/${theme}/index.theme`, GLib.FileTest.EXISTS));
+
+// The Afterglow wallpaper for a palette and a period as a URI, or null if it is not installed
+const sceneUri = (name) => {
+	const file = [GLib.get_user_data_dir(), ...GLib.get_system_data_dirs()]
+		.map((folder) => `${folder}/backgrounds/afterglow/${name}.svg`)
+		.find((path) => GLib.file_test(path, GLib.FileTest.EXISTS));
+	return file ? GLib.filename_to_uri(file, null) : null;
+};
 
 // Settings of a program that may not be installed
 const optionalSettings = (schema) =>
@@ -37,6 +46,7 @@ class DayNight extends Applet.IconApplet {
 		super(orientation, panelHeight, instanceId);
 		this.desktop = new Gio.Settings({ schema_id: 'org.cinnamon.desktop.interface' });
 		this.shell = new Gio.Settings({ schema_id: 'org.cinnamon.theme' });
+		this.background = new Gio.Settings({ schema_id: 'org.cinnamon.desktop.background' });
 		this.portal = optionalSettings('org.x.apps.portal');
 		this.editor = optionalSettings('org.x.editor.preferences.editor');
 		this.night = optionalSettings('org.cinnamon.settings-daemon.plugins.color');
@@ -61,6 +71,12 @@ class DayNight extends Applet.IconApplet {
 		]) {
 			this.settings.bind(key, property, again);
 		}
+		const repaint = () => this.paint(this.applied);
+		this.settings.bind('wallpaper', 'wallpaper', repaint);
+		this.settings.bind('day-picture', 'dayPicture', repaint);
+		this.settings.bind('night-picture', 'nightPicture', repaint);
+		this.settings.bind('own-wallpaper', 'ownWallpaper');
+		this.settings.bind('set-wallpaper', 'setWallpaper');
 		// What the applet last did, kept so that a restart does not undo a choice made since
 		this.settings.bind('applied', 'applied');
 		this.settings.bind('held', 'held');
@@ -125,6 +141,45 @@ class DayNight extends Applet.IconApplet {
 		if (this.editor && /^afterglow-(dark|light)$/.test(this.editor.get_string('scheme')))
 			this.editor.set_string('scheme', period === 'day' ? 'afterglow-light' : 'afterglow-dark');
 		this.applied = period;
+		this.paint(period);
+	}
+
+	// The wallpaper for a period. Cinnamon 6.8 and later keep the wallpaper in `picture-uri-list`, with an
+	// entry for each monitor, and take a new one from `picture-uri`, which they then empty. So the list is
+	// what the applet keeps, to put it back when the setting is turned off.
+	paint(period) {
+		if (!this.background.settings_schema.has_key(LIST)) return;
+		const list = this.background.get_value(LIST);
+		const entries = list.recursiveUnpack();
+		const isOurs =
+			entries.length > 0 && entries.every((entry) => entry['picture-uri'] === this.setWallpaper);
+		if (this.wallpaper === 'keep') {
+			if (isOurs && this.ownWallpaper) {
+				const own = JSON.parse(this.ownWallpaper);
+				const type = new GLib.VariantType('aa{sv}');
+				this.background.set_string('background-mode', own.mode);
+				this.background.set_value(LIST, GLib.Variant.parse(type, own.list, null, null));
+			}
+			this.setWallpaper = '';
+			this.ownWallpaper = '';
+			return;
+		}
+		// A slideshow changes the wallpaper by itself
+		if (!period || entries.some((entry) => entry.slideshow)) return;
+		let picture = period === 'day' ? this.dayPicture : this.nightPicture;
+		if (this.wallpaper === 'afterglow') {
+			const name = Sun.sceneName(period === 'day' ? this.dayPalette : this.nightPalette, period);
+			picture = sceneUri(name);
+			if (!picture)
+				Main.notify('Afterglow Day and Night', `The wallpaper ${name} is not installed.`);
+		}
+		if (!picture) return;
+		if (!isOurs) {
+			const mode = this.background.get_string('background-mode');
+			this.ownWallpaper = JSON.stringify({ mode, list: list.print(true) });
+		}
+		this.background.set_string('picture-uri', picture);
+		this.setWallpaper = picture;
 	}
 
 	show(period, until) {

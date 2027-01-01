@@ -119,10 +119,15 @@ _By day, by night, and the applet's settings._
 
 **Afterglow Day and Night** is a panel applet in `cinnamon/applets/day-night@liminalhq.ca/`. It changes from a light theme to a dark one 30 minutes after sunset, and back at sunrise. Its settings choose the palette for each, a different delay, fixed times, or no schedule at all.
 
-- **What it changes:** the theme of the applications and of the desktop, the light or dark preference that `libadwaita` apps and web pages follow, and the text editor's scheme if that is already an Afterglow one. Icons, pointers and the wallpaper stay.
+- **What it changes:** the theme of the applications and of the desktop, the light or dark preference that `libadwaita` apps and web pages follow, and the text editor's scheme if that is already an Afterglow one. Icons and pointers stay.
+- **The wallpaper** stays too, unless you choose otherwise in the settings: the [Afterglow scene](desktop-wallpapers.md) for each theme, by day and at dusk, or two pictures of your own. Choose **Leave it alone** again and the wallpaper from before comes back, with its options for each monitor. A slideshow is never changed. This needs Cinnamon 6.8 or later.
 - **A click** on the sun or the moon changes to the other theme, which then stays until the next scheduled change.
 - **A theme chosen by hand** in System Settings also stays until the next change.
 - **The place** is the one that Cinnamon's Night Light last found, or else the city of the time zone, or one set by hand. The applet works out the sun itself and never uses the network. Without a place it uses the fixed times. Where the sun does not rise or set that day, the theme stays dark or light all day.
+
+![The same desktop by day, with a high sun over lilac hills, and at dusk, with a low sun under a dark sky.](images/afterglow-day-night-wallpaper.png)
+
+_The Dusk scene by day and by night._
 
 The icon is `icon.svg`. System Settings > Applets reads only `icon.png`, a 96 px render of it, so render that again after a change to the drawing. An alternative, one disc that is half sun and half moon, is kept in `assets/day-night-disc.svg` and is not used.
 
@@ -139,6 +144,8 @@ unzip afterglow-icons-v*.zip 'Afterglow*' -d ~/.local/share/icons
 unzip afterglow-linux-pointers-v*.zip 'Afterglow-*' -d ~/.icons
 mkdir -p ~/.local/share/cinnamon/applets
 unzip afterglow-day-night-applet-v*.zip 'day-night@*' -d ~/.local/share/cinnamon/applets
+mkdir -p ~/.local/share/backgrounds/afterglow
+unzip afterglow-wallpapers-v*.zip '*.svg' -d ~/.local/share/backgrounds/afterglow
 ```
 
 The folders matter. System Settings shows the preview of the current theme only from `~/.themes`, and pointers load only from `~/.icons`. The installer uses the same folders, and removes the copies that it made in `~/.local/share/themes` before.
@@ -161,6 +168,6 @@ The other eight were checked by eye in the same kind of session: the panel, main
 
 The pointers were checked in a nested Cinnamon session by reading back what the display shows: the arrow, text, hand and open hand, and all eight frames of the two busy pointers.
 
-The applet was checked in a nested Cinnamon 6.8.7 session: a change at a fixed time, clicks, a theme chosen by hand that stays through a restart of Cinnamon, a theme that is not installed, and its settings window. The sunrise and sunset times are checked against published ones by `scripts/day-night.test.mjs`.
+The applet was checked in a nested Cinnamon 6.8.7 session: a change at a fixed time, clicks, a theme chosen by hand that stays through a restart of Cinnamon, a theme that is not installed, its settings window, and the wallpaper setting with a scene, two pictures, a picture chosen by hand, a slideshow, a missing scene, and turned off again. The sunrise and sunset times are checked against published ones by `scripts/day-night.test.mjs`.
 
-Not checked yet: the applet through a real sunset, the pointers on a real screen, in a Wayland session or at sizes above 24 px, `libadwaita` apps in Ember, Aurora Light, Graphite Light and Indigo Light, the editor schemes in a GTK 4 editor, Alt-Tab, Expo and Scale, the on-screen keyboard, desklets, panels on the other three edges, high-density displays, and right-to-left layouts. GTK 4 apps that do not use `libadwaita` are not themed, because GTK 4's own stylesheet has its colours written in.
+Not checked yet: the applet through a real sunset or with more than one monitor, the pointers on a real screen, in a Wayland session or at sizes above 24 px, `libadwaita` apps in Ember, Aurora Light, Graphite Light and Indigo Light, the editor schemes in a GTK 4 editor, Alt-Tab, Expo and Scale, the on-screen keyboard, desklets, panels on the other three edges, high-density displays, and right-to-left layouts. GTK 4 apps that do not use `libadwaita` are not themed, because GTK 4's own stylesheet has its colours written in.

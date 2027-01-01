@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import vm from 'node:vm';
+import { wallpaperIds } from './build-wallpapers.mjs';
 import { cinnamonVariants } from './cinnamon-roles.mjs';
 
 const folder = new URL('../cinnamon/applets/day-night@liminalhq.ca/', import.meta.url);
@@ -84,12 +85,15 @@ test('a time zone gives a place', () => {
 	assert.equal(sun.zonePlace(table, 'Etc/UTC'), null);
 });
 
-test('every palette in the settings has a light and a dark theme', () => {
+test('every palette in the settings has a light and a dark theme and wallpaper', () => {
+	const scenes = wallpaperIds();
 	const schema = JSON.parse(read('settings-schema.json'));
 	for (const key of ['day-palette', 'night-palette']) {
 		for (const palette of Object.values(schema[key].options)) {
-			for (const period of ['day', 'night'])
+			for (const period of ['day', 'night']) {
 				assert.ok(sun.themeName(palette, period) in cinnamonVariants, `${palette} ${period}`);
+				assert.ok(scenes.includes(sun.sceneName(palette, period)), `${palette} ${period}`);
+			}
 		}
 	}
 	// Cinnamon's settings window does not open if a number has an option its widget does not take
