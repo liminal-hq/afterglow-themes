@@ -23,15 +23,18 @@ const readable = (colour, page, ink) => {
 };
 
 // Calc draws the cell cursor in this colour and fills the selected headers with it, behind light text
-// in a dark theme and dark text in a light one. So it is as close to the accent as 4.5:1 for that text
-// and 3:1 on the page allow.
-const headerText = (t) => (t.mode === 'dark' ? t.ink : '#000000');
+// in a dark theme and dark text in a light one. So a light theme moves from the accent towards its deep
+// accent, and a dark one starts from that deep accent, until the header reads at 4.5:1 and the cursor
+// at 3:1 on the page.
 const cellFocus = (t) => {
-	const away = t.mode === 'dark' ? '#000000' : t.mark;
+	const dark = t.mode === 'dark';
+	const deep = dark
+		? Object.values(cinnamonVariants).find(({ label }) => label === `${t.label} Light`).mark
+		: t.mark;
+	const [from, to, text] = dark ? [deep, '#000000', t.ink] : [t.gold, deep, '#000000'];
 	for (let step = 0; step <= 50; step++) {
-		const candidate = mix(t.gold, away, step / 50);
-		if (contrast(candidate, t.window) >= 3 && contrast(headerText(t), candidate) >= 4.5)
-			return candidate;
+		const candidate = mix(from, to, step / 50);
+		if (contrast(candidate, t.window) >= 3 && contrast(text, candidate) >= 4.5) return candidate;
 	}
 	throw new Error(`${t.label} has no colour for the cell cursor`);
 };
