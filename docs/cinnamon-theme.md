@@ -1,4 +1,4 @@
-# Cinnamon and GTK 3 themes, and the icons
+# Cinnamon and GTK 3 themes, the icons and the pointers
 
 Afterglow ships ten desktop themes for [Cinnamon](https://github.com/linuxmint/cinnamon), the Linux Mint desktop: the five palettes of the ReactOS desktop in `desktop/`, each dark and light. Every theme covers the shell (panel, menus, calendar, notifications and dialogs), the window borders, GTK 3 apps, and `libadwaita` apps on Linux Mint. They bring the character of the ReactOS desktop to Cinnamon, built from Cinnamon's own parts.
 
@@ -90,6 +90,21 @@ Each holds only the icons that show a folder: the folders themselves, the file m
 
 The menu button's picture is a setting of the menu applet and not part of a theme. To use the Afterglow sun there, set the applet's icon to `afterglow-mark`.
 
+## The pointers
+
+![The Afterglow pointers on dark and on light, then the Outline ones: arrows, help, working, busy, crosshair, text, unavailable, resizes, move, hands, drags, dividers, a context menu, zoom, a pencil and a colour picker.](images/afterglow-linux-pointers.png)
+
+_Afterglow Pointers on dark and light, then Afterglow Pointers Outline, at 48 px._
+
+The [ReactOS pointers](reactos-desktop-pointers.md) as two Linux pointer themes, which work on any desktop:
+
+- **Afterglow-Pointers:** dusk navy with a gold rim.
+- **Afterglow-Pointers-Outline:** the same shapes in white with a black edge.
+
+Both come in 24, 32, 48, 64 and 96 px, each drawn at its own size and not enlarged. The 24 px arrow is pixel for pixel the ReactOS one. The busy and working pointers are animated, with a rose arc that travels round the ring in eight frames of a tenth of a second.
+
+`cinnamon/pointers/gen_xcursor.py` draws them from the shapes in `desktop/pointers/gen-cursors.py`, so change a shape there. It adds what ReactOS has no slot for: an open hand, text and divider pointers on their side, zoom in and out, and a context menu. Its `NAMES` table gives each drawing every name that Linux apps use: the CSS names, the older X11 and Qt ones, and the hashes that old toolkits look up. The files are binary, so they are drawn when they are installed or released, and never committed. That needs Python 3 with numpy and Pillow.
+
 ## The text editor
 
 `cinnamon/editor/` holds two colour schemes, **Afterglow Dark** and **Afterglow Light**, for Linux Mint's text editor (xed) and other editors built on GtkSourceView. `scripts/cinnamon-editor.mjs` takes every colour from the [VS Code themes](vscode-theme.md), so a file looks the same in both. The highlight on the current line is half as strong as in VS Code, which keeps the code on it at 4.5:1.
@@ -98,14 +113,18 @@ A scheme is chosen in the editor, in Preferences > Theme, and does not change wi
 
 ## Installing
 
-Download `afterglow-cinnamon-vX.Y.Z.zip` from the [releases page](https://github.com/liminal-hq/afterglow-themes/releases) and unpack it into your themes folder, or run `bun run install:cinnamon` from a checkout:
+Download `afterglow-cinnamon-vX.Y.Z.zip` from the [releases page](https://github.com/liminal-hq/afterglow-themes/releases) and unpack it into `~/.themes`, or run `bun run install:cinnamon` from a checkout:
 
 ```sh
-mkdir -p ~/.local/share/themes
-unzip afterglow-cinnamon-v*.zip 'Afterglow-*' -d ~/.local/share/themes
+mkdir -p ~/.themes ~/.icons ~/.local/share/icons
+unzip afterglow-cinnamon-v*.zip 'Afterglow-*' -d ~/.themes
+unzip afterglow-icons-v*.zip 'Afterglow*' -d ~/.local/share/icons
+unzip afterglow-linux-pointers-v*.zip 'Afterglow-*' -d ~/.icons
 ```
 
-Unpack `afterglow-icons-vX.Y.Z.zip` into `~/.local/share/icons` in the same way; the installer copies it too. For the text editor, copy the two files in the zip's `editor` folder into `~/.local/share/gtksourceview-4/styles`, or `gtksourceview-5` for a GTK 4 editor; the installer copies them to both. Then choose a theme, such as **Afterglow-Dusk**, in System Settings > Themes, for both the applications and the desktop, and **Afterglow** or a folder colour for the icons. The installer copies files and never changes the current theme. To install for every user, unpack into `/usr/share/themes` and `/usr/share/icons`.
+The folders matter. System Settings shows the preview of the current theme only from `~/.themes`, and pointers load only from `~/.icons`. The installer uses the same folders, and removes the copies that it made in `~/.local/share/themes` before.
+
+For the text editor, copy the two files in the zip's `editor` folder into `~/.local/share/gtksourceview-4/styles`, or `gtksourceview-5` for a GTK 4 editor; the installer copies them to both. Then choose a theme, such as **Afterglow-Dusk**, in System Settings > Themes, for both the applications and the desktop, and **Afterglow** or a folder colour for the icons, and **Afterglow-Pointers** for the mouse pointer. Apps that are already open may keep the old pointer until they restart. The installer copies files and never changes the current theme. To install for every user, unpack into `/usr/share/themes` and `/usr/share/icons`.
 
 ## Checking changes
 
@@ -121,4 +140,6 @@ The other eight were checked by eye in the same kind of session: the panel, main
 
 `libadwaita` 1.9.1 apps were checked by eye in the same way: Calculator, Document Scanner, Zenity and Ghostty in Dusk and Dusk Light, with focused title bars in Calculator and Ghostty and Ghostty's tabs, Calculator in Graphite, Indigo and Ember Light, a dark Ghostty window on the Ember Light desktop, and a change from Dusk to Aurora while Calculator and Ghostty were open. Both editor schemes were checked in xed with a Python file.
 
-Not checked yet: `libadwaita` apps in Ember, Aurora Light, Graphite Light and Indigo Light, the editor schemes in a GTK 4 editor, Alt-Tab, Expo and Scale, the on-screen keyboard, desklets, panels on the other three edges, high-density displays, and right-to-left layouts. GTK 4 apps that do not use `libadwaita` are not themed, because GTK 4's own stylesheet has its colours written in.
+The pointers were checked in a nested Cinnamon session by reading back what the display shows: the arrow, text, hand and open hand, and all eight frames of the two busy pointers.
+
+Not checked yet: the pointers on a real screen, in a Wayland session or at sizes above 24 px, `libadwaita` apps in Ember, Aurora Light, Graphite Light and Indigo Light, the editor schemes in a GTK 4 editor, Alt-Tab, Expo and Scale, the on-screen keyboard, desklets, panels on the other three edges, high-density displays, and right-to-left layouts. GTK 4 apps that do not use `libadwaita` are not themed, because GTK 4's own stylesheet has its colours written in.
