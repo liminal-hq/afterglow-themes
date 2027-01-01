@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Afterglow-Aurora-Light
+Comment=Afterglow Aurora Light, a Liminal HQ theme for Cinnamon
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Afterglow-Aurora-Light
+MetacityTheme=Afterglow-Aurora-Light
+IconTheme=Afterglow
+ButtonLayout=:minimize,maximize,close

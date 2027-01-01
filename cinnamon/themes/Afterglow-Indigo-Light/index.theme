@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Afterglow-Indigo-Light
+Comment=Afterglow Indigo Light, a Liminal HQ theme for Cinnamon
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Afterglow-Indigo-Light
+MetacityTheme=Afterglow-Indigo-Light
+IconTheme=Afterglow
+ButtonLayout=:minimize,maximize,close

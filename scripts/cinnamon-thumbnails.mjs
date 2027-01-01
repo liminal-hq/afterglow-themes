@@ -5,10 +5,6 @@
 
 import { crc32 } from 'node:zlib';
 import { mix, toRgb } from './colour.mjs';
-import { brand } from './palette.mjs';
-
-// The panel's top edge
-const HORIZON = [brand.orange, brand.red, brand.purple];
 
 // A compressor is free to change its output between versions and processors, and the drift check
 // compares bytes. So this writes DEFLATE itself: fixed codes, and repeats of the previous byte only,
@@ -189,7 +185,7 @@ const applications = (t) => {
 const desktop = (t) => {
 	const [width, height] = [250, 60];
 	const { fill, png: write } = canvas(width, height, t.panelBase);
-	fill(box(0, 0, width, 2, 0), across(HORIZON, width));
+	fill(box(0, 0, width, 2, 0), across(t.horizon, width));
 	fill(ring(32, 31, 16, 3), t.ink);
 	fill(disc(32, 31, 7.5), t.gold);
 	fill(box(62, 12, 1.5, 38, 0), t.panelLine);

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Afterglow-Graphite
+Comment=Afterglow Graphite, a Liminal HQ theme for Cinnamon
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Afterglow-Graphite
+MetacityTheme=Afterglow-Graphite
+IconTheme=Afterglow
+ButtonLayout=:minimize,maximize,close
