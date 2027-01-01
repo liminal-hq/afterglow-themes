@@ -106,3 +106,10 @@ test('every palette in the settings has a light and a dark theme', () => {
 	assert.ok(bound.length >= 12);
 	for (const key of bound) assert.ok(key in schema, key);
 });
+
+test('the icon is there in both forms, with the PNG at 96 px', () => {
+	assert.match(read('icon.svg'), /<svg [^>]*viewBox="0 0 48 48"/);
+	const png = readFileSync(new URL('icon.png', folder));
+	assert.equal(png.toString('latin1', 1, 4), 'PNG');
+	assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [96, 96]);
+});
