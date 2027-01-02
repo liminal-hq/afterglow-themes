@@ -48,10 +48,17 @@ def shrink_mask(mask, pixels):
 
 gen.grow_mask, gen.shrink_mask = grow_mask, shrink_mask
 
+# The light set, by the roles of gen.PALETTES. The rim is the deep gold of the icons, which keeps its shape on a white page.
+gen.PALETTES["light-gold"] = dict(
+	fill=(255, 240, 208), rim=(177, 118, 46), rim_light=(177, 118, 46), hi=gen.WHITE, crease=(226, 186, 124), halo=gen.INK, edge=(70, 42, 18), mark=gen.GOLD,
+	dot=(177, 118, 46), track=(226, 150, 58), arc=gen.ROSE, nib=gen.NAVY, danger=gen.ROSE, disc=(255, 240, 208),
+)
+
 # theme folder: (the set's colours in gen-cursors.py, its name, its description)
 THEMES = {
-	"Afterglow-Pointers": ("afterglow", "Afterglow Pointers", "Dusk navy with a gold rim"),
-	"Afterglow-Pointers-Outline": ("outline", "Afterglow Pointers Outline", "The Afterglow pointers in white with a black edge"),
+	"Afterglow-Dark-Gold": ("afterglow", "Afterglow Dark Gold", "Dusk navy with a gold rim"),
+	"Afterglow-Light-Gold": ("light-gold", "Afterglow Light Gold", "Warm cream with a deep gold rim"),
+	"Afterglow-White": ("outline", "Afterglow White", "White with a black edge"),
 }
 # The sizes that desktops offer. Linux names a size after the pointer and not its canvas: a 24 px arrow is the 32 x 32 drawing.
 SIZES = (24, 32, 48, 64, 96)

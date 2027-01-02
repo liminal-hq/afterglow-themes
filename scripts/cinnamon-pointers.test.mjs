@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 const generator = fileURLToPath(new URL('../cinnamon/pointers/gen_xcursor.py', import.meta.url));
 const haveTools =
 	spawnSync('python3', ['-c', 'import PIL, numpy'], { stdio: 'ignore' }).status === 0;
-const themes = ['Afterglow-Pointers', 'Afterglow-Pointers-Outline'];
+const themes = ['Afterglow-Dark-Gold', 'Afterglow-Light-Gold', 'Afterglow-White'];
 const sizes = [24, 32, 48, 64, 96];
 
 // Every pointer name in CSS, which GTK, Qt and browsers all ask for

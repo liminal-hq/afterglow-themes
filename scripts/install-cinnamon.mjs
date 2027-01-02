@@ -36,7 +36,7 @@ const pointersFolder = shared ? join(data, 'icons') : join(homedir(), '.icons');
 
 const scratch = mkdtempSync(join(tmpdir(), 'afterglow-pointers-'));
 process.on('exit', () => rmSync(scratch, { recursive: true, force: true }));
-const pointerThemes = ['Afterglow-Pointers', 'Afterglow-Pointers-Outline'];
+const pointerThemes = ['Afterglow-Dark-Gold', 'Afterglow-Light-Gold', 'Afterglow-White'];
 const applets = readdirSync(join(root, 'cinnamon', 'applets'));
 const canDraw = spawnSync('python3', ['-c', 'import PIL, numpy'], { stdio: 'ignore' }).status === 0;
 
@@ -129,7 +129,7 @@ for (const name of shared ? [] : names) {
 }
 
 console.log(
-	'Choose an Afterglow theme, such as Afterglow-Dusk, an Afterglow icon theme and the Afterglow-Pointers in System Settings > Themes. The text editor has its own setting: Preferences > Theme. To change from light to dark with the sun, add Afterglow Day and Night in System Settings > Applets.',
+	'Choose an Afterglow theme, such as Afterglow-Dusk, an Afterglow icon theme and a mouse pointer, such as Afterglow-Dark-Gold, in System Settings > Themes. The text editor has its own setting: Preferences > Theme. To change from light to dark with the sun, add Afterglow Day and Night in System Settings > Applets.',
 );
 console.log(
 	`For the sounds, run ${join(data, 'sounds', 'Afterglow', 'use-sounds.sh')}, and with --undo to go back.`,

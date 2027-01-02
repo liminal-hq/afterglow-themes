@@ -31,14 +31,16 @@ CREAM = (255, 244, 214)
 WHITE = (255, 255, 255)
 BLACK = (0, 0, 0)
 TRACK_GREY = (100, 100, 100)  # the busy ring in the white set: dark enough to read against the white disc, still lighter than the black arc
+CREASE_GREY = (180, 180, 180)  # the lines between the fingers in the white set, where a white highlight cannot show
 
 # The colour roles of a pointer, by set. The shapes never change between sets, and neither does any alpha value: only these colours do.
-# `fill` and `rim` are the body, `hi` the highlight along its upper left, `halo` the faint dark glow round it (the same alpha in every
-# set), `edge` the dark outline of a badge drawn over the body, `mark` a badge's fill, `dot` the crosshair's centre, `track` the busy ring,
-# `arc` the arc that travels round it, `nib` the busy pointer's centre and `danger` the unavailable pointer's body.
+# `fill` and `rim` are the body, `hi` the highlight along its upper left, `crease` the lines between the hand's fingers, `halo` the faint
+# dark glow round it (the same alpha in every set), `edge` the dark outline of a badge drawn over the body, `mark` a badge's fill, `dot` the
+# crosshair's centre, `track` the busy ring, `arc` the arc that travels round it, `nib` the busy pointer's centre and `danger` the
+# unavailable pointer's body.
 PALETTES = {
-	"afterglow": dict(fill=NAVY, rim=GOLD, rim_light=GOLD_LIGHT, hi=NAVY_HI, halo=INK, edge=INK, mark=GOLD, dot=GOLD, track=GOLD, arc=ROSE, nib=CREAM, danger=ROSE, disc=NAVY),
-	"outline": dict(fill=WHITE, rim=BLACK, rim_light=BLACK, hi=WHITE, halo=BLACK, edge=BLACK, mark=WHITE, dot=BLACK, track=TRACK_GREY, arc=BLACK, nib=BLACK, danger=WHITE, disc=WHITE),
+	"afterglow": dict(fill=NAVY, rim=GOLD, rim_light=GOLD_LIGHT, hi=NAVY_HI, crease=NAVY_HI, halo=INK, edge=INK, mark=GOLD, dot=GOLD, track=GOLD, arc=ROSE, nib=CREAM, danger=ROSE, disc=NAVY),
+	"outline": dict(fill=WHITE, rim=BLACK, rim_light=BLACK, hi=WHITE, crease=CREASE_GREY, halo=BLACK, edge=BLACK, mark=WHITE, dot=BLACK, track=TRACK_GREY, arc=BLACK, nib=BLACK, danger=WHITE, disc=WHITE),
 }
 # set name: (palette, size factor); the canvas is 32 x 32 times the factor and every length, position and hot spot scales with it
 VARIANTS = {"afterglow": ("afterglow", 1.0), "outline": ("outline", 1.0), "large": ("afterglow", 1.5)}
@@ -302,17 +304,23 @@ def up_arrow_spec():
 
 
 def hand_spec():
-	placement = (0.62, 12.3, 2.5, 9.5, 2.5)  # about 14 x 19, fingertip and hot spot at (9, 2)
+	# In the 24 px pointer's own pixels, so the edges of the two pixel index finger are crisp there. Fingertip and hot spot at (9, 2).
 	shapes = [
-		("rrect", 10.0, 2.5, 14.6, 20, 2.3),  # index finger
-		("rrect", 14.0, 10.0, 18.4, 21, 2.2),
-		("rrect", 17.8, 11.0, 22.2, 21, 2.2),
-		("rrect", 21.6, 12.5, 25.8, 21, 2.1),
-		("rrect", 10.0, 16, 25.8, 26, 4.0),  # palm
-		[(10.4, 22.5), (5.5, 16.5), (5.0, 14.8), (6.4, 14.0), (10.6, 17.2)],  # thumb
-		("rrect", 11.5, 24, 24.5, 29.5, 1.5),  # wrist
+		("rrect", 8, 2.5, 10, 15, 1),  # index finger
+		("rrect", 11, 7.2, 13, 14, 1),
+		("rrect", 14, 7.8, 16, 14, 1),
+		("rrect", 17, 8.9, 18.6, 14, 0.8),
+		("rrect", 9.5, 8.1, 11.5, 14, 0.3),  # these three join the fingers below the knuckles
+		("rrect", 12.5, 8.5, 14.5, 14, 0.3),
+		("rrect", 15.5, 9.5, 17.5, 14, 0.3),
+		("rrect", 8, 11, 18.6, 17, 2.4),  # palm
+		[(8.3, 14.9), (5.3, 11.2), (5.0, 10.1), (5.9, 9.6), (8.4, 11.8)],  # thumb
+		("rrect", 9.3, 15.5, 17.3, 19.3, 0.9),  # wrist
 	]
-	return spec(placement, shapes, (9, 2))
+	# The pipeline's own highlight would cross the lines between the fingers, so the light edges are drawn here
+	light = [("line", [(8.5, 4.0), (8.5, 11.8)], 0.8), ("line", [(6.3, 11.3), (8.8, 14.4), (9.8, 17.2)], 0.6)]
+	creases = [("line", [(x, top), (x, 11.6)], 0.8) for x, top in ((10.5, 8.3), (13.5, 8.7), (16.5, 9.7))]
+	return spec(IDENTITY, shapes, (9, 2), highlight=False, extras=[layer(IDENTITY, light, PAL["hi"]), layer(IDENTITY, creases, PAL["crease"])])
 
 
 # ---- the pointers of the other slots ---------------------------------------------------------------------------------------------------
@@ -404,9 +412,8 @@ def drag_link_spec():
 
 
 def move_button_spec():
-	placement = (0.62, 12.3, 2.5, 9.5, 2.5)
-	shapes = hand_spec()["body"]["shapes"]
-	return spec(placement, shapes, (9, 2), extras=framed_box(16, 17, 29.5, 29.5))
+	hand = hand_spec()
+	return {**hand, "extras": hand["extras"] + framed_box(16, 17, 29.5, 29.5)}
 
 
 def divider_spec():

@@ -92,16 +92,17 @@ The menu button's picture is a setting of the menu applet and not part of a them
 
 ## The pointers
 
-![The Afterglow pointers on dark and on light, then the Outline ones: arrows, help, working, busy, crosshair, text, unavailable, resizes, move, hands, drags, dividers, a context menu, zoom, a pencil and a colour picker.](images/afterglow-linux-pointers.png)
+![The dark gold, light gold and white pointers, each on dark and on light: arrows, help, working, busy, crosshair, text, unavailable, resizes, move, hands, drags, dividers, a context menu, zoom, a pencil and a colour picker.](images/afterglow-linux-pointers.png)
 
-_Afterglow Pointers on dark and light, then Afterglow Pointers Outline, at 48 px._
+_Afterglow Dark Gold, Afterglow Light Gold and Afterglow White, each on dark and on light, at 48 px._
 
-The [ReactOS pointers](reactos-desktop-pointers.md) as two Linux pointer themes, which work on any desktop:
+The [ReactOS pointers](reactos-desktop-pointers.md) as three Linux pointer themes, which work on any desktop:
 
-- **Afterglow-Pointers:** dusk navy with a gold rim.
-- **Afterglow-Pointers-Outline:** the same shapes in white with a black edge.
+- **Afterglow-Dark-Gold:** dusk navy with a gold rim.
+- **Afterglow-Light-Gold:** the same shapes in warm cream with a deep gold rim.
+- **Afterglow-White:** the same shapes in white with a black edge.
 
-Both come in 24, 32, 48, 64 and 96 px, each drawn at its own size and not enlarged. The 24 px arrow is pixel for pixel the ReactOS one. The busy and working pointers are animated, with a rose arc that travels round the ring in eight frames of a tenth of a second.
+All three come in 24, 32, 48, 64 and 96 px, each drawn at its own size and not enlarged. The 24 px arrow is pixel for pixel the ReactOS one. The busy and working pointers are animated, with a rose arc that travels round the ring in eight frames of a tenth of a second.
 
 `cinnamon/pointers/gen_xcursor.py` draws them from the shapes in `desktop/pointers/gen-cursors.py`, so change a shape there. It adds what ReactOS has no slot for: an open hand, text and divider pointers on their side, zoom in and out, and a context menu. Its `NAMES` table gives each drawing every name that Linux apps use: the CSS names, the older X11 and Qt ones, and the hashes that old toolkits look up. The files are binary, so they are drawn when they are installed or released, and never committed. That needs Python 3 with numpy and Pillow.
 
@@ -164,7 +165,7 @@ unzip afterglow-wallpapers-v*.zip '*.svg' -d ~/.local/share/backgrounds/afterglo
 
 The folders matter. System Settings shows the preview of the current theme only from `~/.themes`, and pointers load only from `~/.icons`. The installer uses the same folders, and removes the copies that it made in `~/.local/share/themes` before.
 
-For the text editor, copy the two files in the zip's `editor` folder into `~/.local/share/gtksourceview-4/styles`, or `gtksourceview-5` for a GTK 4 editor; the installer copies them to both. Then choose a theme, such as **Afterglow-Dusk**, in System Settings > Themes, for both the applications and the desktop, and **Afterglow** or a folder colour for the icons, and **Afterglow-Pointers** for the mouse pointer. Apps that are already open may keep the old pointer until they restart. To use the applet, add **Afterglow Day and Night** to the panel in System Settings > Applets. For the sounds, run `~/.local/share/sounds/Afterglow/use-sounds.sh`. The installer copies files and never changes the current theme, the sounds or the panel. To install for every user, unpack into `/usr/share/themes` and `/usr/share/icons`.
+For the text editor, copy the two files in the zip's `editor` folder into `~/.local/share/gtksourceview-4/styles`, or `gtksourceview-5` for a GTK 4 editor; the installer copies them to both. Then choose a theme, such as **Afterglow-Dusk**, in System Settings > Themes, for both the applications and the desktop, and **Afterglow** or a folder colour for the icons, and **Afterglow-Dark-Gold**, **Afterglow-Light-Gold** or **Afterglow-White** for the mouse pointer. Apps that are already open may keep the old pointer until they restart. To use the applet, add **Afterglow Day and Night** to the panel in System Settings > Applets. For the sounds, run `~/.local/share/sounds/Afterglow/use-sounds.sh`. The installer copies files and never changes the current theme, the sounds or the panel. To install for every user, unpack into `/usr/share/themes` and `/usr/share/icons`.
 
 ## Checking changes
 
